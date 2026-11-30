@@ -975,6 +975,7 @@ const THEME_MAP = {
   NVDA: "AI-客製晶片與高速連接",
   ALGM: "類比與功率半導體",
   NVTS: "類比與功率半導體",
+  AMBQ: "類比與功率半導體",
   STM: "類比與功率半導體",
   INTC: "晶圓代工與CPU",
   TSM: "晶圓代工與CPU",
