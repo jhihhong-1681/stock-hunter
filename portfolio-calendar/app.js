@@ -995,6 +995,7 @@ const THEME_MAP = {
   MSFL: "大型科技",
   MAGS: "大型科技",
   GOOGL: "大型科技",
+  TSLA: "大型科技",
   QUBT: "量子電腦",
   HIVE: "比特幣挖礦",
   CLSK: "比特幣挖礦",
