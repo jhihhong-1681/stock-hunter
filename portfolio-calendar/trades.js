@@ -539,5 +539,10 @@ window.TRADES = [
   { date: "2026-11-12", time: "10:36:10", side: "Sell Close", symbol: "CPRT", type: "option", description: "CPRT 11/20/2026 30.00 Call", qty: 1, price: 2.5 },
   { date: "2026-11-12", time: "10:52:29", side: "買進", symbol: "NBIL", type: "stock", description: null, qty: 100, price: 5.8 },
   { date: "2026-11-12", time: "10:52:56", side: "Sell Close", symbol: "FLEX", type: "option", description: "FLEX 11/20/2026 100.00 Call", qty: 1, price: 0.15 },
-  { date: "2026-11-12", time: "15:55:18", side: "買進", symbol: "FCX", type: "stock", description: null, qty: 15, price: 60.5 }
+  { date: "2026-11-12", time: "15:55:18", side: "買進", symbol: "FCX", type: "stock", description: null, qty: 15, price: 60.5 },
+  { date: "2026-12-01", time: "09:30:00", side: "買進", symbol: "HL", type: "stock", description: null, qty: 50, price: 12.45 },
+  { date: "2026-12-01", time: "10:29:15", side: "Buy Open", symbol: "WMT", type: "option", description: "WMT 12/18/2026 125.00 Put", qty: 1, price: 1.67 },
+  { date: "2026-12-01", time: "10:32:11", side: "賣出", symbol: "MU", type: "stock", description: null, qty: 1, price: 700 },
+  { date: "2026-12-01", time: "10:32:36", side: "賣出", symbol: "VST", type: "stock", description: null, qty: 10, price: 129.3 },
+  { date: "2026-12-01", time: "11:16:17", side: "買進", symbol: "SNDK", type: "stock", description: null, qty: 6, price: 89 }
 ];
