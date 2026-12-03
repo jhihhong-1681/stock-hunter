@@ -544,5 +544,7 @@ window.TRADES = [
   { date: "2026-12-01", time: "10:29:15", side: "Buy Open", symbol: "WMT", type: "option", description: "WMT 12/18/2026 125.00 Put", qty: 1, price: 1.67 },
   { date: "2026-12-01", time: "10:32:11", side: "賣出", symbol: "MU", type: "stock", description: null, qty: 1, price: 700 },
   { date: "2026-12-01", time: "10:32:36", side: "賣出", symbol: "VST", type: "stock", description: null, qty: 10, price: 129.3 },
-  { date: "2026-12-01", time: "11:16:17", side: "買進", symbol: "SNDK", type: "stock", description: null, qty: 6, price: 89 }
+  { date: "2026-12-01", time: "11:16:17", side: "買進", symbol: "SNDK", type: "stock", description: null, qty: 6, price: 89 },
+  { date: "2026-12-02", time: "11:20:32", side: "Buy Open", symbol: "SNDK", type: "option", description: "SNDK 12/04/2026 100.00 Call", qty: 4, price: 0.45 },
+  { date: "2026-12-02", time: "11:41:39", side: "Buy Open", symbol: "RIOT", type: "option", description: "RIOT 12/18/2026 25.00 Call", qty: 10, price: 0.24 }
 ];
