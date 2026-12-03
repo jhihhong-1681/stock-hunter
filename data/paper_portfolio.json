@@ -21,10 +21,10 @@
    ],
    "shares": 46,
    "cost_ntd": 50469.53337728119,
-   "last_px": 31.860000610351562,
+   "last_px": 31.639999389648438,
    "name": "Karman Holdings Inc.",
-   "score": 59.6,
-   "target": 67099,
+   "score": 59.8,
+   "target": 66979,
    "sector": "Industrials",
    "opened": "2026-10-21",
    "peak": 34.79406862258911
@@ -40,13 +40,13 @@
    ],
    "shares": 19,
    "cost_ntd": 22892.221249999995,
-   "last_px": 58.77000045776367,
+   "last_px": 60.849998474121094,
    "name": "Liquidia Corporation",
-   "score": 63.3,
-   "target": 111385,
+   "score": 63.2,
+   "target": 109846,
    "sector": "Healthcare",
    "opened": "2026-10-21",
-   "peak": 58.77000045776367
+   "peak": 60.849998474121094
   },
   "EQX": {
    "kind": "成長型",
@@ -59,10 +59,10 @@
    ],
    "shares": 55,
    "cost_ntd": 18212.724097642895,
-   "last_px": 9.619999885559082,
+   "last_px": 9.710000038146973,
    "name": "Equinox Gold Corp.",
    "score": 63.5,
-   "target": 114069,
+   "target": 113864,
    "sector": "Basic Materials",
    "opened": "2026-10-21",
    "peak": 12.09000015258789
@@ -78,10 +78,10 @@
    ],
    "shares": 25,
    "cost_ntd": 15616.459368610382,
-   "last_px": 20.6299991607666,
+   "last_px": 20.81999969482422,
    "name": "Allied Gold Corporation",
    "score": 56.6,
-   "target": 67099,
+   "target": 66979,
    "sector": "Basic Materials",
    "opened": "2026-10-21",
    "peak": 23.530000686645508
@@ -97,10 +97,10 @@
    ],
    "shares": 83,
    "cost_ntd": 25291.04669223308,
-   "last_px": 10.220000267028809,
+   "last_px": 10.050000190734863,
    "name": "MINISO Group Holding Limited",
    "score": 65.0,
-   "target": 94961,
+   "target": 94790,
    "sector": "Consumer Cyclical",
    "opened": "2026-10-21",
    "peak": 12.180000305175781
@@ -116,10 +116,10 @@
    ],
    "shares": 23,
    "cost_ntd": 22312.337345607757,
-   "last_px": 31.75,
+   "last_px": 32.189998626708984,
    "name": "Clearway Energy, Inc.",
    "score": 63.6,
-   "target": 81666,
+   "target": 81519,
    "sector": "Utilities",
    "opened": "2026-10-21",
    "peak": 35.709999084472656
@@ -135,10 +135,10 @@
    ],
    "shares": 18,
    "cost_ntd": 18424.4670552063,
-   "last_px": 33.599998474121094,
+   "last_px": 33.72999954223633,
    "name": "General Mills, Inc.",
    "score": 68.5,
-   "target": 128197,
+   "target": 127967,
    "sector": "Consumer Defensive",
    "opened": "2026-10-21",
    "peak": 36.459999084472656
@@ -154,10 +154,10 @@
    ],
    "shares": 1,
    "cost_ntd": 10568.821743865965,
-   "last_px": 381.3599853515625,
+   "last_px": 385.7699890136719,
    "name": "Talen Energy Corporation",
    "score": 59.6,
-   "target": 67099,
+   "target": 66979,
    "sector": "Utilities",
    "opened": "2026-10-26",
    "peak": 386.67999267578125
@@ -178,10 +178,10 @@
    ],
    "shares": 271,
    "cost_ntd": 85724.95384712217,
-   "last_px": 10.859999656677246,
+   "last_px": 10.65999984741211,
    "name": "Harmonic Inc.",
-   "score": 66.4,
-   "target": 152987,
+   "score": 66.1,
+   "target": 148693,
    "sector": "Technology",
    "opened": "2026-10-27",
    "peak": 10.859999656677246
@@ -202,10 +202,10 @@
    ],
    "shares": 10,
    "cost_ntd": 51545.97502044677,
-   "last_px": 176.24000549316406,
+   "last_px": 171.58999633789062,
    "name": "Silicon Motion Technology Corporation",
-   "score": 64.8,
-   "target": 131515,
+   "score": 65.2,
+   "target": 136637,
    "sector": "Technology",
    "opened": "2026-11-11",
    "peak": 176.24000549316406
@@ -803,6 +803,18 @@
    "spy": 955969,
    "spy_day_ret": 0.00836,
    "unrealized": 16754,
+   "realized": -676
+  },
+  {
+   "date": "2026-12-02",
+   "equity": 1014254,
+   "cash": 678266,
+   "invested": 335988,
+   "day_pnl": -1824,
+   "day_ret": -0.0018,
+   "spy": 955723,
+   "spy_day_ret": -0.00026,
+   "unrealized": 14930,
    "realized": -676
   }
  ],
@@ -3470,6 +3482,101 @@
      "day_ret": 0.0651
     }
    ]
+  },
+  {
+   "date": "2026-12-02",
+   "positions": [
+    {
+     "symbol": "KRMN",
+     "kind": "成長型",
+     "shares": 46,
+     "price": 31.639999389648438,
+     "value": 45119,
+     "ret": -0.106,
+     "day_ret": -0.0069
+    },
+    {
+     "symbol": "LQDA",
+     "kind": "成長型",
+     "shares": 19,
+     "price": 60.849998474121094,
+     "value": 35841,
+     "ret": 0.5656,
+     "day_ret": 0.0354
+    },
+    {
+     "symbol": "EQX",
+     "kind": "成長型",
+     "shares": 55,
+     "price": 9.710000038146973,
+     "value": 16556,
+     "ret": -0.091,
+     "day_ret": 0.0094
+    },
+    {
+     "symbol": "AAUC",
+     "kind": "成長型",
+     "shares": 25,
+     "price": 20.81999969482422,
+     "value": 16135,
+     "ret": 0.0332,
+     "day_ret": 0.0092
+    },
+    {
+     "symbol": "MNSO",
+     "kind": "成熟型",
+     "shares": 83,
+     "price": 10.050000190734863,
+     "value": 25859,
+     "ret": 0.0224,
+     "day_ret": -0.0166
+    },
+    {
+     "symbol": "CWEN",
+     "kind": "成熟型",
+     "shares": 23,
+     "price": 32.189998626708984,
+     "value": 22951,
+     "ret": 0.0286,
+     "day_ret": 0.0139
+    },
+    {
+     "symbol": "GIS",
+     "kind": "成熟型",
+     "shares": 18,
+     "price": 33.72999954223633,
+     "value": 18821,
+     "ret": 0.0215,
+     "day_ret": 0.0039
+    },
+    {
+     "symbol": "TLN",
+     "kind": "成長型",
+     "shares": 1,
+     "price": 385.7699890136719,
+     "value": 11959,
+     "ret": 0.1315,
+     "day_ret": 0.0116
+    },
+    {
+     "symbol": "HLIT",
+     "kind": "成長型",
+     "shares": 271,
+     "price": 10.65999984741211,
+     "value": 89555,
+     "ret": 0.0447,
+     "day_ret": -0.0184
+    },
+    {
+     "symbol": "SIMO",
+     "kind": "成長型",
+     "shares": 10,
+     "price": 171.58999633789062,
+     "value": 53193,
+     "ret": 0.032,
+     "day_ret": -0.0264
+    }
+   ]
   }
  ],
  "journal": [
@@ -3708,9 +3815,16 @@
    "actions": [
     "今天沒有調整"
    ]
+  },
+  {
+   "date": "2026-12-02",
+   "summary": "當日損益 NT$-1,824（-0.18%），SPY -0.03%；淨值 NT$1,014,254，持股 10 檔",
+   "actions": [
+    "今天沒有調整"
+   ]
   }
  ],
  "spy_start": 773.0900268554688,
- "last_date": "2026-12-01",
- "generated": "2026-12-02T04:31:11+00:00"
+ "last_date": "2026-12-02",
+ "generated": "2026-12-03T05:41:56+00:00"
 }
