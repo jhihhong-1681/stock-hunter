@@ -1002,6 +1002,7 @@ const THEME_MAP = {
   RGTI: "量子電腦",
   HIVE: "比特幣挖礦",
   CLSK: "比特幣挖礦",
+  RIOT: "比特幣挖礦",
   MSTR: "加密財庫與ETF",
   IBIT: "加密財庫與ETF",
   BMNR: "加密財庫與ETF",
