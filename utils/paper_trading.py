@@ -13,10 +13,11 @@
 4. 加碼：(a) 價格規則（上一批價再跌 20%，或上漲後回落 25%），基本面要「通過」才加；
    (b) 評分加碼：總分 ≥ 72、還有批數、現價不比上一批高 10% 以上（不追高）、距上次買進 ≥ 10 天 → 加下一批。
 4b. 類型改判：持股在 data/company_profiles.json 的人工登記類型與買進時不同 → 全出（30 天內不買回），名額由新類型的排行補位。
-5. 補位：成長型最多 7 檔、成熟型最多 3 檔；空出來的名額，由該類型排行（總分 ≥ 60、基本面通過、無紅線）由高到低補；
+5. 補位：成長型最多 7 檔、成熟型最多 3 檔；空出來的名額，由該類型排行（總分 ≥ 60、基本面通過、無紅線、**公司類型已確認**——人工登記，或自動推定且把握度高）由高到低補；
    **同一產業（Yahoo sector）最多 2 檔**（兩個類型合計，產業未知不限）。
 6. 金額依評分：每類型預算 = 類型比重 × 目前總資產；各檔「目標總額」∝ max(總分 − 55, 5)，單檔不超過等權的 2 倍；
-   每檔仍分三批（2:3:4），第一批 = 目標 × 2/9。分數越高買越多，分數降了之後的加碼會變小。
+   每檔仍分三批（首批 60%、其餘 3:4 分 40%，2026-12-04 由 2:3:4 改），第一批 = 目標 × 60%。分數越高買越多，分數降了之後的加碼會變小。
+   既有持股若已投入不到首批目標的 85%，滾動調整時一次補足到首批目標（基本面通過、無紅線、不追高）。
 7. 止盈不做（阿紘自己判斷）。對照組：同一天 100 萬全買 SPY 不動。
 8. 每天寫進 state：淨值與當日損益、每檔持股當日漲跌、每筆交易的理由（含訊號日與開盤價）、當天操作日誌。
 """
@@ -31,7 +32,11 @@ CAPITAL_NTD = 1_000_000
 SLEEVES = {"成長型": 0.70, "成熟型": 0.30}
 MAX_NAMES = {"成長型": 7, "成熟型": 3}
 MAX_PER_SECTOR = 2
-RATIO = (2, 3, 4)                # 三批比例（原 2/3/4 萬）
+# 三批占「目標總額」的比例。2026-12-04 由 2:3:4（首批 22%）改成首批 60%，後兩批 3:4 分剩下的 40%：
+# 舊版首批太小，加碼又要等再跌 20%，結果現金一直放著（約 67%）；新版讓首批就接近目標部位，部署率拉到 60% 以上。
+RATIO = (0.60, 0.40 * 3 / 7, 0.40 * 4 / 7)
+TOPUP_MIN_FRAC = 0.85            # 既有持股已投入 < 首批目標 × 85% → 補足到首批目標（一次性底倉補足，不算一批）
+TYPE_OK = ("已登記", "高")       # 買進前公司類型要確認：人工登記，或自動推定且把握度「高」；其餘先跳過
 BASE_SCORE, MIN_W = 55, 5        # 目標金額 ∝ max(總分 − 55, 5)
 MIN_ENTRY_SCORE = 60
 CONVICTION_ADD_SCORE = 72
@@ -87,6 +92,16 @@ def weights(items: list, cap_mult: float = 2.0) -> dict:
 
 def tranche_ntd(p: dict, n: int) -> float:
     return p["target"] * RATIO[n] / sum(RATIO)
+
+
+def n_batches(p: dict) -> int:
+    """已買批數（補足底倉的那筆不算一批）。"""
+    return sum(1 for t in p["tranches"] if not t.get("topup"))
+
+
+def type_confirmed(c: dict) -> bool:
+    """候選的公司類型是否已確認（避免買進後才被人工改判，白付滑價）。"""
+    return (c.get("kind_source"), c.get("kind_conf")) == TYPE_OK or c.get("kind_source") == "已登記"
 
 
 def equity_now(state: dict) -> float:
@@ -173,6 +188,8 @@ def execute_pending(state: dict, d: str, opens: dict, lines: list):
                     p.update({k: v for k, v in o["meta"].items() if k != "reentry_sym"})
                     state["reentry"].pop(sym, None)
                 p["peak"] = px
+                if o["meta"].get("topup"):
+                    p["tranches"][-1]["topup"] = True
                 lines.append(f"成交 買進 {sym} @ ${px:g}（開盤 ${op:g}）：{o['why']}")
             else:
                 lines.append(f"未成交 {sym}：現金不足或金額不足一股")
@@ -196,7 +213,7 @@ def step_day(state: dict, d: str, closes: dict, rules: Rules, add_ok: set, lines
             queue(state, d, sym, p["kind"], "sell", f"止損：收盤 ${px:g} ≤ 首批價 ${first:g} 的 50%", "close",
                   meta={"reentry": {"kind": p["kind"], "px": re_px, "stop_date": d}}, lines=lines)
             continue
-        n = len(p["tranches"])
+        n = n_batches(p)
         if n < len(RATIO) and sym in add_ok and p.get("target"):
             by_step = px <= last * (1 - rules.add_step)
             by_rebound = p["peak"] >= avg * (1 + rules.rebound_min_gain) and px <= p["peak"] * (1 - rules.rebound_pullback)
@@ -250,7 +267,7 @@ def rebalance(state: dict, d: str, ranked: list, info: dict, rules: Rules) -> li
                 staying[s].setdefault("sector", c.get("sector"))
         items = [(s, staying[s].get("score", 65.0)) for s in held]
         free = MAX_NAMES[kind] - len(items)
-        picks, skipped = [], []
+        picks, skipped, unconfirmed = [], [], []
 
         def ok_sector(c):
             sec = c.get("sector")
@@ -271,6 +288,9 @@ def rebalance(state: dict, d: str, ranked: list, info: dict, rules: Rules) -> li
                 break
             if c["kind"] != kind or c["verdict"] != "通過" or c["veto_final"] or c["total"] < MIN_ENTRY_SCORE:
                 continue
+            if not type_confirmed(c):
+                unconfirmed.append(c["symbol"])
+                continue
             if c["symbol"] in state["positions"] or c["symbol"] in state["reentry"] or any(o["sym"] == c["symbol"] for o in state["pending"]):
                 continue
             cd = state["cooldown"].get(c["symbol"])
@@ -282,6 +302,8 @@ def rebalance(state: dict, d: str, ranked: list, info: dict, rules: Rules) -> li
             take(c)
         if skipped:
             lines.append(f"[調整] {kind}跳過：" + "、".join(skipped[:6]))
+        if unconfirmed and len(picks) < free:
+            lines.append(f"[調整] {kind}類型未確認、先不買（請登記 data/company_profiles.json）：" + "、".join(unconfirmed[:6]))
         wts = weights(items + [(c["symbol"], c["total"]) for c in picks])
         for s, _ in items:
             staying[s]["target"] = round(w * eq * wts[s])
@@ -289,7 +311,7 @@ def rebalance(state: dict, d: str, ranked: list, info: dict, rules: Rules) -> li
     # 3. 評分加碼
     for sym, p in staying.items():
         c = by_sym.get(sym)
-        n = len(p["tranches"])
+        n = n_batches(p)
         if not c or n >= len(RATIO) or c["verdict"] != "通過" or c["veto_final"] or c["total"] < CONVICTION_ADD_SCORE or not p.get("target"):
             continue
         last_buy = date.fromisoformat(p["tranches"][-1]["date"])
@@ -297,6 +319,17 @@ def rebalance(state: dict, d: str, ranked: list, info: dict, rules: Rules) -> li
             continue
         queue(state, d, sym, p["kind"], "buy", f"評分加碼第 {n + 1} 批：總分 {c['total']} ≥ {CONVICTION_ADD_SCORE}，現價未追高", "rebalance",
               ntd=tranche_ntd(p, n), lines=lines)
+    # 3b. 補足底倉：已投入不到首批目標 85% 的持股，一次補到首批目標（用持股自己的基本面判定，不要求還在選股名單內）
+    for sym, p in staying.items():
+        h = info.get(sym)
+        if not h or h["verdict"] != "通過" or h.get("veto") or not p.get("target"):
+            continue
+        if any(t.get("topup") for t in p["tranches"]) or h["price"] > p["tranches"][-1]["price"] * 1.10:
+            continue
+        want = p["target"] * RATIO[0]
+        if p["cost_ntd"] < want * TOPUP_MIN_FRAC:
+            queue(state, d, sym, p["kind"], "buy", f"補足底倉：已投入 NT${p['cost_ntd']:,.0f} < 首批目標 NT${want:,.0f} 的 {TOPUP_MIN_FRAC:.0%}，補足（2026-12-04 新規則）",
+                  "rebalance", ntd=want - p["cost_ntd"], meta={"topup": True}, lines=lines)
     # 4. 補位
     for kind, (picks, wts, budget) in plan.items():
         for c in picks:
@@ -341,3 +374,38 @@ def snapshot(state: dict, d: str, closes: dict, spy_px: float) -> dict:
 def add_journal(state: dict, d: str, lines: list, row: dict):
     head = f"當日損益 NT${row['day_pnl']:+,}（{row['day_ret']:+.2%}），SPY {row['spy_day_ret']:+.2%}；淨值 NT${row['equity']:,}，持股 {len(state['positions'])} 檔"
     state["journal"] = [j for j in state["journal"] if j["date"] != d] + [{"date": d, "summary": head, "actions": lines or ["今天沒有調整"]}]
+
+
+# ── 績效拆解（解讀績效用：現金拖累、集中度） ───────────────────────
+def attribution(state: dict) -> dict:
+    """1) 持股部位本身的近似報酬（日損益 ÷ 前一天持股市值，連乘）；
+    2) 「同樣部署率下全買 SPY、其餘放現金」的對照；3) 各檔損益貢獻與「去掉最大贏家」的總報酬。"""
+    eq = state["equity"]
+    cap = state["capital"]
+    hold = ref = act = 1.0
+    for prev, cur in zip(eq, eq[1:]):
+        dep = prev["invested"] / prev["equity"] if prev["equity"] else 0
+        if prev["invested"] > 0:
+            hold *= 1 + cur["day_pnl"] / prev["invested"]
+        ref *= 1 + dep * cur["spy_day_ret"]
+        act *= 1 + cur["day_ret"]
+    contrib: dict = {}
+    for t in state["trades"]:
+        if "pnl" in t:
+            contrib[t["symbol"]] = contrib.get(t["symbol"], 0) + t["pnl"]
+    for sym, p in state["positions"].items():
+        contrib[sym] = contrib.get(sym, 0) + p["shares"] * (p.get("last_px") or 0) * state["fx"] - p["cost_ntd"]
+    rows = sorted(({"symbol": s, "pnl": round(v)} for s, v in contrib.items()), key=lambda r: -r["pnl"])
+    total = sum(r["pnl"] for r in rows)
+    top = rows[0] if rows else None
+    last = eq[-1] if eq else None
+    return {"asof": last["date"] if last else None,
+            "account_ret": round(act - 1, 4),
+            "holdings_ret": round(hold - 1, 4),
+            "spy_ret": round(last["spy"] / cap - 1, 4) if last else None,
+            "spy_same_deploy_ret": round(ref - 1, 4),
+            "deploy_now": round(last["invested"] / last["equity"], 3) if last and last["equity"] else None,
+            "deploy_avg": round(sum(e["invested"] / e["equity"] for e in eq) / len(eq), 3) if eq else None,
+            "top_contrib": top, "total_pnl": total,
+            "ret_ex_top": round((total - top["pnl"]) / cap, 4) if top else None,
+            "contrib": rows}

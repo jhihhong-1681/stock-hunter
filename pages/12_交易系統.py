@@ -231,6 +231,15 @@ with tab_paper:
         k[2].markdown(kpi("對照：全買 SPY", f"NT${cur['spy']:,.0f}", f"累計 {cur['spy'] / cap - 1:+.2%}"), unsafe_allow_html=True)
         k[3].markdown(kpi("贏過 SPY", f"{(cur['equity'] - cur['spy']) / cap:+.2%}", "淨值報酬 − SPY 報酬"), unsafe_allow_html=True)
         k[4].markdown(kpi("持股 / 現金", f"{len(pp['positions'])} 檔", f"現金 NT${cur['cash']:,.0f}"), unsafe_allow_html=True)
+        at = pp.get("attribution")
+        if at:
+            with st.expander("績效拆解（現金拖累與集中度）", expanded=False):
+                st.markdown(
+                    f"- 帳戶報酬 **{at['account_ret']:+.2%}**；其中持股部位本身約 **{at['holdings_ret']:+.2%}**（近似，日損益 ÷ 前一天持股市值連乘）\\n"
+                    f"- SPY 同期 {at['spy_ret']:+.2%}；**若同樣部署率（平均 {at['deploy_avg']:.0%}）下全買 SPY、其餘放現金** 約 {at['spy_same_deploy_ret']:+.2%}\\n"
+                    f"- 目前部署率 {at['deploy_now']:.0%}（持股市值 ÷ 淨值）\\n"
+                    + (f"- 最大貢獻 {at['top_contrib']['symbol']} NT${at['top_contrib']['pnl']:+,}；**去掉它後總報酬 {at['ret_ex_top']:+.2%}**" if at.get("top_contrib") else ""))
+                st.dataframe(pd.DataFrame(at["contrib"]).rename(columns={"symbol": "代號", "pnl": "累計損益NT$（已實現＋未實現）"}), hide_index=True, use_container_width=True)
         if len(eq) >= 2:
             fig = go.Figure()
             fig.add_scatter(x=eq["date"], y=eq["equity"], name="模擬帳戶", line=dict(color="#ff7043"))
@@ -244,7 +253,7 @@ with tab_paper:
         rows = []
         for sym, p in pp["positions"].items():
             lp = last_pos.get(sym, {})
-            rows.append({"代號": sym, "名稱": p.get("name", sym), "類型": p["kind"], "批數": len(p["tranches"]), "首批價": p["tranches"][0]["price"],
+            rows.append({"代號": sym, "名稱": p.get("name", sym), "類型": p["kind"], "批數": sum(1 for t in p["tranches"] if not t.get("topup")), "首批價": p["tranches"][0]["price"],
                          "現價": lp.get("price"), "今日": lp.get("day_ret"), "報酬": lp.get("ret"), "市值NT$": lp.get("value"),
                          "目標總額NT$": p.get("target"), "已投入NT$": round(p["cost_ntd"]), "評分": p.get("score"), "止損價": round(p["tranches"][0]["price"] * 0.5, 2)})
         if rows:

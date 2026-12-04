@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from utils.fundamentals import FundRules, evaluate, fetch_quarterly, load_partnerships, load_profiles  # noqa: E402
 from utils.market_clock import drop_partial_bar  # noqa: E402
-from utils.paper_trading import (VERSION, add_journal, execute_pending, fresh_news, health, new_state, rank_candidates, rebalance, snapshot, step_day)  # noqa: E402
+from utils.paper_trading import (VERSION, add_journal, attribution, execute_pending, fresh_news, health, new_state, rank_candidates, rebalance, snapshot, step_day)  # noqa: E402
 from utils.score_history import attach_news  # noqa: E402
 from utils.scoring import score_fundamental, score_news  # noqa: E402
 from utils.trading_system import Rules  # noqa: E402
@@ -125,6 +125,7 @@ def main():
         row = snapshot(state, price_date, closes, spy(price_date))
         head = [f"建倉：NT${state['capital']:,.0f}，成長型約 70%／成熟型約 30%，依排行與評分決定金額；收盤後預約、隔日開盤成交"] if fresh else []
         add_journal(state, price_date, head + keep + lines, row)
+    state["attribution"] = attribution(state)
     state["generated"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     OUT.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"完成 {price_date}：持股 {len(state['positions'])} 檔，預約 {len(state['pending'])} 張，新增成交 {len(state['trades']) - n_before} 筆，淨值 {row}", flush=True)
