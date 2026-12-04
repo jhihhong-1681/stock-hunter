@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T21:41:57+00:00",
+ "generated": "2026-12-04T11:10:26+00:00",
  "asof": "2026-12-03",
  "note": "價格＝每股權利金（USD），來源 yfinance；source: last=成交價, mid=買賣中間值, last_stale=成交價但已過時",
  "by_date": {
@@ -2121,8 +2121,8 @@
     "price": 1.0,
     "source": "last",
     "last": 1.0,
-    "bid": 0.87,
-    "ask": 0.96,
+    "bid": null,
+    "ask": null,
     "lastTrade": "2026-12-03",
     "stale": false
    },
@@ -2130,8 +2130,8 @@
     "price": 6.6,
     "source": "last",
     "last": 6.6,
-    "bid": 6.8,
-    "ask": 7.4,
+    "bid": null,
+    "ask": null,
     "lastTrade": "2026-12-03",
     "stale": false
    },
@@ -2140,7 +2140,7 @@
     "source": "last",
     "last": 0.01,
     "bid": null,
-    "ask": 0.01,
+    "ask": null,
     "lastTrade": "2026-12-03",
     "stale": false
    },
@@ -2148,8 +2148,8 @@
     "price": 0.67,
     "source": "last",
     "last": 0.67,
-    "bid": 0.65,
-    "ask": 0.73,
+    "bid": null,
+    "ask": null,
     "lastTrade": "2026-12-03",
     "stale": false
    },
@@ -2157,8 +2157,8 @@
     "price": 7.64,
     "source": "last",
     "last": 7.64,
-    "bid": 7.15,
-    "ask": 8.0,
+    "bid": null,
+    "ask": null,
     "lastTrade": "2026-12-03",
     "stale": false
    },
@@ -2166,8 +2166,8 @@
     "price": 0.2,
     "source": "last",
     "last": 0.2,
-    "bid": 0.19,
-    "ask": 0.21,
+    "bid": null,
+    "ask": null,
     "lastTrade": "2026-12-03",
     "stale": false
    },
@@ -2176,7 +2176,7 @@
     "source": "last",
     "last": 0.35,
     "bid": null,
-    "ask": 0.75,
+    "ask": null,
     "lastTrade": "2026-12-03",
     "stale": false
    },
@@ -2184,8 +2184,8 @@
     "price": 1.48,
     "source": "last",
     "last": 1.48,
-    "bid": 1.39,
-    "ask": 1.56,
+    "bid": null,
+    "ask": null,
     "lastTrade": "2026-12-03",
     "stale": false
    },
@@ -2193,8 +2193,8 @@
     "price": 0.62,
     "source": "last",
     "last": 0.62,
-    "bid": 0.12,
-    "ask": 0.8,
+    "bid": null,
+    "ask": null,
     "lastTrade": "2026-12-03",
     "stale": false
    },
@@ -2203,7 +2203,7 @@
     "source": "last",
     "last": 0.01,
     "bid": null,
-    "ask": 0.01,
+    "ask": null,
     "lastTrade": "2026-12-03",
     "stale": false
    },
@@ -2211,8 +2211,8 @@
     "price": 0.26,
     "source": "last",
     "last": 0.26,
-    "bid": 0.19,
-    "ask": 0.3,
+    "bid": null,
+    "ask": null,
     "lastTrade": "2026-12-03",
     "stale": false
    },
@@ -2220,17 +2220,8 @@
     "price": 0.98,
     "source": "last",
     "last": 0.98,
-    "bid": 0.95,
-    "ask": 1.04,
-    "lastTrade": "2026-12-03",
-    "stale": false
-   },
-   "SNDK|SNDK 12/04/2026 100 Call": {
-    "price": 3.6,
-    "source": "last",
-    "last": 3.6,
-    "bid": 3.5,
-    "ask": 3.7,
+    "bid": null,
+    "ask": null,
     "lastTrade": "2026-12-03",
     "stale": false
    },
@@ -2238,8 +2229,8 @@
     "price": 0.37,
     "source": "last",
     "last": 0.37,
-    "bid": 0.37,
-    "ask": 0.36,
+    "bid": null,
+    "ask": null,
     "lastTrade": "2026-12-03",
     "stale": false
    },
@@ -2247,8 +2238,8 @@
     "price": 0.56,
     "source": "last",
     "last": 0.56,
-    "bid": 0.52,
-    "ask": 0.61,
+    "bid": null,
+    "ask": null,
     "lastTrade": "2026-12-03",
     "stale": false
    },
@@ -2256,8 +2247,8 @@
     "price": 1.98,
     "source": "last",
     "last": 1.98,
-    "bid": 1.91,
-    "ask": 2.05,
+    "bid": null,
+    "ask": null,
     "lastTrade": "2026-12-03",
     "stale": false
    },
@@ -2265,8 +2256,26 @@
     "price": 0.1,
     "source": "last",
     "last": 0.1,
-    "bid": 0.05,
-    "ask": 0.15,
+    "bid": null,
+    "ask": null,
+    "lastTrade": "2026-12-03",
+    "stale": false
+   },
+   "LAES|LAES 12/04/26 4 Call": {
+    "price": 0.12,
+    "source": "last",
+    "last": 0.12,
+    "bid": null,
+    "ask": null,
+    "lastTrade": "2026-12-03",
+    "stale": false
+   },
+   "WULF|WULF 01/15/27 18 Call": {
+    "price": 0.37,
+    "source": "last",
+    "last": 0.37,
+    "bid": null,
+    "ask": null,
     "lastTrade": "2026-12-03",
     "stale": false
    },
@@ -2274,8 +2283,8 @@
     "price": 0.13,
     "source": "last",
     "last": 0.13,
-    "bid": 0.1,
-    "ask": 0.13,
+    "bid": null,
+    "ask": null,
     "lastTrade": "2026-12-03",
     "stale": false
    }
