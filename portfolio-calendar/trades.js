@@ -546,5 +546,10 @@ window.TRADES = [
   { date: "2026-12-01", time: "10:32:36", side: "賣出", symbol: "VST", type: "stock", description: null, qty: 10, price: 129.3 },
   { date: "2026-12-01", time: "11:16:17", side: "買進", symbol: "SNDK", type: "stock", description: null, qty: 6, price: 89 },
   { date: "2026-12-02", time: "11:20:32", side: "Buy Open", symbol: "SNDK", type: "option", description: "SNDK 12/04/2026 100.00 Call", qty: 4, price: 0.45 },
-  { date: "2026-12-02", time: "11:41:39", side: "Buy Open", symbol: "RIOT", type: "option", description: "RIOT 12/18/2026 25.00 Call", qty: 10, price: 0.24 }
+  { date: "2026-12-02", time: "11:41:39", side: "Buy Open", symbol: "RIOT", type: "option", description: "RIOT 12/18/2026 25.00 Call", qty: 10, price: 0.24 },
+  { date: "2026-12-03", time: "10:15:42", side: "Buy Open", symbol: "LAES", type: "option", description: "LAES 12/04/2026 4.00 Call", qty: 5, price: 0.2 },
+  { date: "2026-12-03", time: "10:38:22", side: "Buy Open", symbol: "WULF", type: "option", description: "WULF 01/15/2027 18.00 Call", qty: 2, price: 0.37 },
+  { date: "2026-12-03", time: "10:43:12", side: "賣出", symbol: "FVRR", type: "stock", description: null, qty: 70, price: 7.15 },
+  { date: "2026-12-03", time: "11:03:02", side: "Sell Close", symbol: "SNDK", type: "option", description: "SNDK 12/04/2026 100.00 Call", qty: 2, price: 3 },
+  { date: "2026-12-03", time: "12:43:44", side: "Sell Close", symbol: "SNDK", type: "option", description: "SNDK 12/04/2026 100.00 Call", qty: 2, price: 4 }
 ];
