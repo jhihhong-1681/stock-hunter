@@ -1,224 +1,244 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "holdings": {
     "XLK": [
       {
         "代號": "AAPL",
         "名稱": "Apple Inc",
-        "權重": 15.31
+        "權重": 17.38
       },
       {
         "代號": "NVDA",
         "名稱": "NVIDIA Corp",
-        "權重": 15.08
+        "權重": 12.42
       },
       {
         "代號": "MSFT",
         "名稱": "Microsoft Corp",
-        "權重": 11.8
+        "權重": 12.17
       },
       {
         "代號": "AVGO",
         "名稱": "Broadcom Inc",
-        "權重": 4.72
+        "權重": 5.19
       },
       {
         "代號": "AMD",
         "名稱": "Advanced Micro Devices Inc",
-        "權重": 4.54
+        "權重": 4.25
       },
       {
         "代號": "MU",
         "名稱": "Micron Technology Inc",
-        "權重": 4.04
+        "權重": 3.48
       },
       {
         "代號": "PLTR",
         "名稱": "Palantir Technologies Inc Ordinary Shares - Class A",
-        "權重": 2.61
+        "權重": 2.64
       },
       {
         "代號": "CSCO",
         "名稱": "Cisco Systems Inc",
-        "權重": 2.54
+        "權重": 2.63
+      },
+      {
+        "代號": "PANW",
+        "名稱": "Palo Alto Networks Inc",
+        "權重": 2.24
       },
       {
         "代號": "INTC",
         "名稱": "Intel Corp",
-        "權重": 2.01
-      },
-      {
-        "代號": "AMAT",
-        "名稱": "Applied Materials Inc",
-        "權重": 1.91
+        "權重": 2.0
       }
     ],
     "SOXX": [
       {
         "代號": "AMD",
         "名稱": "Advanced Micro Devices Inc",
-        "權重": 9.24
-      },
-      {
-        "代號": "NVDA",
-        "名稱": "NVIDIA Corp",
-        "權重": 7.98
-      },
-      {
-        "代號": "MU",
-        "名稱": "Micron Technology Inc",
-        "權重": 7.95
+        "權重": 8.89
       },
       {
         "代號": "AVGO",
         "名稱": "Broadcom Inc",
-        "權重": 7.58
+        "權重": 8.57
+      },
+      {
+        "代號": "MU",
+        "名稱": "Micron Technology Inc",
+        "權重": 7.05
+      },
+      {
+        "代號": "NVDA",
+        "名稱": "NVIDIA Corp",
+        "權重": 6.76
       },
       {
         "代號": "INTC",
         "名稱": "Intel Corp",
-        "權重": 6.33
+        "權重": 6.47
       },
       {
         "代號": "TXN",
         "名稱": "Texas Instruments Inc",
-        "權重": 4.96
-      },
-      {
-        "代號": "ADI",
-        "名稱": "Analog Devices Inc",
-        "權重": 4.96
+        "權重": 5.33
       },
       {
         "代號": "QCOM",
         "名稱": "Qualcomm Inc",
-        "權重": 4.16
+        "權重": 4.9
       },
       {
-        "代號": "MRVL",
-        "名稱": "Marvell Technology Inc",
-        "權重": 4.0
+        "代號": "ADI",
+        "名稱": "Analog Devices Inc",
+        "權重": 4.74
       },
       {
-        "代號": "KLAC",
-        "名稱": "KLA Corp",
-        "權重": 3.88
+        "代號": "NXPI",
+        "名稱": "NXP Semiconductors NV",
+        "權重": 4.23
+      },
+      {
+        "代號": "MPWR",
+        "名稱": "Monolithic Power Systems Inc",
+        "權重": 4.22
       }
     ],
     "IGV": [
       {
         "代號": "PANW",
         "名稱": "Palo Alto Networks Inc",
-        "權重": 9.07
+        "權重": 10.48
       },
       {
         "代號": "PLTR",
         "名稱": "Palantir Technologies Inc Ordinary Shares - Class A",
-        "權重": 9.02
+        "權重": 8.63
       },
       {
         "代號": "MSFT",
         "名稱": "Microsoft Corp",
-        "權重": 8.82
+        "權重": 8.61
       },
       {
         "代號": "CRWD",
         "名稱": "CrowdStrike Holdings Inc Class A",
-        "權重": 8.55
+        "權重": 8.4
       },
       {
         "代號": "ORCL",
         "名稱": "Oracle Corp",
-        "權重": 6.72
+        "權重": 6.75
+      },
+      {
+        "代號": "APP",
+        "名稱": "AppLovin Corp Ordinary Shares - Class A",
+        "權重": 4.09
       },
       {
         "代號": "CRM",
         "名稱": "Salesforce Inc",
-        "權重": 4.13
-      },
-      {
-        "代號": "NOW",
-        "名稱": "ServiceNow Inc",
-        "權重": 3.53
+        "權重": 3.65
       },
       {
         "代號": "ADBE",
         "名稱": "Adobe Inc",
-        "權重": 3.51
+        "權重": 3.32
       },
       {
-        "代號": "INTU",
-        "名稱": "Intuit Inc",
+        "代號": "FTNT",
+        "名稱": "Fortinet Inc",
         "權重": 3.29
       },
       {
-        "代號": "CDNS",
-        "名稱": "Cadence Design Systems Inc",
-        "權重": 3.19
+        "代號": "NOW",
+        "名稱": "ServiceNow Inc",
+        "權重": 3.18
       }
     ],
     "XLF": [
       {
         "代號": "BRK-B",
         "名稱": "Berkshire Hathaway Inc Class B",
-        "權重": 12.68
+        "權重": 13.35
       },
       {
         "代號": "JPM",
         "名稱": "JPMorgan Chase & Co",
-        "權重": 11.24
+        "權重": 10.7
       },
       {
         "代號": "V",
         "名稱": "Visa Inc Class A",
-        "權重": 8.84
+        "權重": 9.12
       },
       {
         "代號": "MA",
         "名稱": "Mastercard Inc Class A",
-        "權重": 6.47
+        "權重": 6.7
       },
       {
         "代號": "BAC",
         "名稱": "Bank of America Corp",
-        "權重": 4.08
-      },
-      {
-        "代號": "GS",
-        "名稱": "The Goldman Sachs Group Inc",
-        "權重": 3.27
+        "權重": 3.95
       },
       {
         "代號": "WFC",
         "名稱": "Wells Fargo & Co",
-        "權重": 3.16
+        "權重": 3.07
+      },
+      {
+        "代號": "GS",
+        "名稱": "The Goldman Sachs Group Inc",
+        "權重": 3.02
       },
       {
         "代號": "MS",
         "名稱": "Morgan Stanley",
-        "權重": 2.76
+        "權重": 2.57
       },
       {
         "代號": "C",
         "名稱": "Citigroup Inc",
-        "權重": 2.58
+        "權重": 2.45
       },
       {
-        "代號": "AXP",
-        "名稱": "American Express Co",
-        "權重": 2.11
+        "代號": "BLK",
+        "名稱": "BlackRock Inc",
+        "權重": 2.09
       }
     ],
     "KBE": [
       {
         "代號": "CBC",
         "名稱": "Central Bancompany Inc Class A",
-        "權重": 1.07
+        "權重": 1.12
+      },
+      {
+        "代號": "RKT",
+        "名稱": "Rocket Companies Inc Ordinary Shares Class A",
+        "權重": 1.08
+      },
+      {
+        "代號": "BANF",
+        "名稱": "BancFirst Corp",
+        "權重": 1.08
+      },
+      {
+        "代號": "CRBG",
+        "名稱": "Corebridge Financial Inc",
+        "權重": 1.05
+      },
+      {
+        "代號": "EQH",
+        "名稱": "Equitable Holdings Inc",
+        "權重": 1.05
       },
       {
         "代號": "FCNCA",
         "名稱": "First Citizens BancShares Inc Class A",
-        "權重": 1.06
+        "權重": 1.04
       },
       {
         "代號": "CUBI",
@@ -226,372 +246,352 @@
         "權重": 1.03
       },
       {
-        "代號": "GBCI",
-        "名稱": "Glacier Bancorp Inc",
-        "權重": 1.02
+        "代號": "WD",
+        "名稱": "Walker & Dunlop Inc",
+        "權重": 1.03
+      },
+      {
+        "代號": "VLY",
+        "名稱": "Valley National Bancorp",
+        "權重": 1.01
       },
       {
         "代號": "CATY",
         "名稱": "Cathay General Bancorp",
         "權重": 1.01
-      },
-      {
-        "代號": "UCB",
-        "名稱": "United Community Banks Inc",
-        "權重": 1.0
-      },
-      {
-        "代號": "TXCP",
-        "名稱": "Texas Capital Bancshares Inc",
-        "權重": 1.0
-      },
-      {
-        "代號": "OZK",
-        "名稱": "Bank OZK",
-        "權重": 1.0
-      },
-      {
-        "代號": "EQH",
-        "名稱": "Equitable Holdings Inc",
-        "權重": 0.99
-      },
-      {
-        "代號": "EBC",
-        "名稱": "Eastern Bankshares Inc Ordinary Shares",
-        "權重": 0.99
       }
     ],
     "FINX": [
       {
         "代號": "PYPL",
         "名稱": "PayPal Holdings Inc",
-        "權重": 7.43
+        "權重": 8.17
       },
       {
         "代號": "XYZ",
         "名稱": "Block Inc Class A",
-        "權重": 7.03
-      },
-      {
-        "代號": "HOOD",
-        "名稱": "Robinhood Markets Inc Class A",
-        "權重": 6.57
-      },
-      {
-        "代號": "GPN",
-        "名稱": "Global Payments Inc",
-        "權重": 5.11
+        "權重": 7.52
       },
       {
         "代號": "FISV",
         "名稱": "Fiserv Inc",
-        "權重": 4.87
+        "權重": 6.03
       },
       {
-        "代號": "INTU",
-        "名稱": "Intuit Inc",
-        "權重": 4.54
+        "代號": "HOOD",
+        "名稱": "Robinhood Markets Inc Class A",
+        "權重": 5.67
       },
       {
-        "代號": "COIN",
-        "名稱": "Coinbase Global Inc Ordinary Shares - Class A",
-        "權重": 4.34
-      },
-      {
-        "代號": "AFRM",
-        "名稱": "Affirm Holdings Inc Ordinary Shares - Class A",
-        "權重": 4.05
-      },
-      {
-        "代號": "SOFI",
-        "名稱": "SoFi Technologies Inc Ordinary Shares",
-        "權重": 4.03
+        "代號": "GPN",
+        "名稱": "Global Payments Inc",
+        "權重": 5.3
       },
       {
         "代號": "ADYEN.AS",
         "名稱": "Adyen NV",
-        "權重": 4.0
+        "權重": 4.29
+      },
+      {
+        "代號": "INTU",
+        "名稱": "Intuit Inc",
+        "權重": 3.81
+      },
+      {
+        "代號": "SSNC",
+        "名稱": "SS&C Technologies Holdings Inc",
+        "權重": 3.79
+      },
+      {
+        "代號": "AFRM",
+        "名稱": "Affirm Holdings Inc Ordinary Shares - Class A",
+        "權重": 3.68
+      },
+      {
+        "代號": "TOST",
+        "名稱": "Toast Inc Class A",
+        "權重": 3.58
       }
     ],
     "XLE": [
       {
         "代號": "XOM",
         "名稱": "ExxonMobil Holdings Corp",
-        "權重": 24.29
+        "權重": 23.6
       },
       {
         "代號": "CVX",
         "名稱": "Chevron Corp",
-        "權重": 18.29
+        "權重": 18.55
       },
       {
         "代號": "COP",
         "名稱": "ConocoPhillips",
-        "權重": 7.27
-      },
-      {
-        "代號": "MPC",
-        "名稱": "Marathon Petroleum Corp",
-        "權重": 4.64
+        "權重": 7.37
       },
       {
         "代號": "PSX",
         "名稱": "Phillips 66",
-        "權重": 4.52
+        "權重": 4.43
       },
       {
-        "代號": "VLO",
-        "名稱": "Valero Energy Corp",
-        "權重": 4.28
+        "代號": "MPC",
+        "名稱": "Marathon Petroleum Corp",
+        "權重": 4.37
       },
       {
         "代號": "WMB",
         "名稱": "Williams Companies Inc",
-        "權重": 4.12
+        "權重": 4.23
       },
       {
         "代號": "EOG",
         "名稱": "EOG Resources Inc",
-        "權重": 4.07
+        "權重": 4.19
+      },
+      {
+        "代號": "VLO",
+        "名稱": "Valero Energy Corp",
+        "權重": 4.1
       },
       {
         "代號": "SLB",
         "名稱": "SLB Ltd",
-        "權重": 3.74
+        "權重": 3.87
       },
       {
-        "代號": "TRGP",
-        "名稱": "Targa Resources Corp",
-        "權重": 3.16
+        "代號": "KMI",
+        "名稱": "Kinder Morgan Inc Class P",
+        "權重": 3.31
       }
     ],
     "XOP": [
       {
         "代號": "RRC",
         "名稱": "Range Resources Corp",
-        "權重": 3.31
+        "權重": 3.66
       },
       {
         "代號": "APA",
         "名稱": "APA Corp",
-        "權重": 2.98
-      },
-      {
-        "代號": "MUR",
-        "名稱": "Murphy Oil Corp",
-        "權重": 2.89
-      },
-      {
-        "代號": "XOM",
-        "名稱": "ExxonMobil Holdings Corp",
-        "權重": 2.88
-      },
-      {
-        "代號": "COP",
-        "名稱": "ConocoPhillips",
-        "權重": 2.85
-      },
-      {
-        "代號": "OVV",
-        "名稱": "Ovintiv Inc",
-        "權重": 2.85
+        "權重": 3.12
       },
       {
         "代號": "EOG",
         "名稱": "EOG Resources Inc",
-        "權重": 2.85
+        "權重": 3.08
       },
       {
-        "代號": "MPC",
-        "名稱": "Marathon Petroleum Corp",
-        "權重": 2.82
+        "代號": "COP",
+        "名稱": "ConocoPhillips",
+        "權重": 3.04
       },
       {
         "代號": "CVX",
         "名稱": "Chevron Corp",
-        "權重": 2.79
+        "權重": 2.97
       },
       {
-        "代號": "PR",
-        "名稱": "Permian Resources Corp Class A",
-        "權重": 2.79
+        "代號": "XOM",
+        "名稱": "ExxonMobil Holdings Corp",
+        "權重": 2.94
+      },
+      {
+        "代號": "OVV",
+        "名稱": "Ovintiv Inc",
+        "權重": 2.91
+      },
+      {
+        "代號": "CNX",
+        "名稱": "CNX Resources Corp",
+        "權重": 2.91
+      },
+      {
+        "代號": "AR",
+        "名稱": "Antero Resources Corp",
+        "權重": 2.86
+      },
+      {
+        "代號": "EQT",
+        "名稱": "EQT Corp",
+        "權重": 2.85
       }
     ],
     "XLU": [
       {
         "代號": "NEE",
         "名稱": "NextEra Energy Inc",
-        "權重": 12.77
+        "權重": 12.99
       },
       {
         "代號": "SO",
         "名稱": "Southern Co",
-        "權重": 7.88
+        "權重": 7.96
       },
       {
         "代號": "DUK",
         "名稱": "Duke Energy Corp",
-        "權重": 7.26
+        "權重": 7.48
       },
       {
         "代號": "CEG",
         "名稱": "Constellation Energy Corp",
-        "權重": 6.32
+        "權重": 5.79
       },
       {
         "代號": "AEP",
         "名稱": "American Electric Power Co Inc",
-        "權重": 5.18
+        "權重": 5.07
       },
       {
         "代號": "D",
         "名稱": "Dominion Energy Inc",
-        "權重": 4.28
+        "權重": 4.39
       },
       {
         "代號": "SRE",
         "名稱": "Sempra",
-        "權重": 4.11
-      },
-      {
-        "代號": "ETR",
-        "名稱": "Entergy Corp",
-        "權重": 3.76
+        "權重": 3.78
       },
       {
         "代號": "XEL",
         "名稱": "Xcel Energy Inc",
-        "權重": 3.65
+        "權重": 3.7
+      },
+      {
+        "代號": "ETR",
+        "名稱": "Entergy Corp",
+        "權重": 3.69
       },
       {
         "代號": "EXC",
         "名稱": "Exelon Corp",
-        "權重": 3.48
+        "權重": 3.47
       }
     ],
     "NLR": [
       {
         "代號": "PEG",
         "名稱": "Public Service Enterprise Group Inc",
-        "權重": 9.49
+        "權重": 10.9
       },
       {
         "代號": "CEG",
         "名稱": "Constellation Energy Corp",
-        "權重": 9.46
-      },
-      {
-        "代號": "CCO.TO",
-        "名稱": "Cameco Corp",
-        "權重": 8.12
+        "權重": 9.73
       },
       {
         "代號": "FORTUM.HE",
         "名稱": "Fortum Oyj",
-        "權重": 7.66
+        "權重": 8.13
       },
       {
-        "代號": "BWXT",
-        "名稱": "BWX Technologies Inc",
-        "權重": 6.63
+        "代號": "CCO.TO",
+        "名稱": "Cameco Corp",
+        "權重": 7.65
       },
       {
         "代號": "1816.HK",
         "名稱": "CGN Power Co Ltd Class H",
-        "權重": 6.58
+        "權重": 7.16
+      },
+      {
+        "代號": "BWXT",
+        "名稱": "BWX Technologies Inc",
+        "權重": 6.7
       },
       {
         "代號": "NXE.TO",
         "名稱": "NexGen Energy Ltd",
-        "權重": 5.66
+        "權重": 5.7
       },
       {
         "代號": "KAP",
         "名稱": "National Atomic Co Kazatomprom JSC GDR - Regulation S",
-        "權重": 4.93
+        "權重": 5.15
       },
       {
-        "代號": "UEC",
-        "名稱": "Uranium Energy Corp",
-        "權重": 3.96
+        "代號": "DML.TO",
+        "名稱": "Denison Mines Corp",
+        "權重": 3.88
       },
       {
         "代號": "OKLO",
         "名稱": "Oklo Inc Class A Shares",
-        "權重": 3.93
+        "權重": 3.68
       }
     ],
     "XLV": [
       {
         "代號": "LLY",
         "名稱": "Eli Lilly and Co",
-        "權重": 16.88
+        "權重": 16.77
       },
       {
         "代號": "JNJ",
         "名稱": "Johnson & Johnson",
-        "權重": 9.8
+        "權重": 9.82
       },
       {
         "代號": "ABBV",
         "名稱": "AbbVie Inc",
-        "權重": 7.76
+        "權重": 7.73
       },
       {
         "代號": "MRK",
         "名稱": "Merck & Co Inc",
-        "權重": 5.49
+        "權重": 5.27
       },
       {
         "代號": "UNH",
         "名稱": "UnitedHealth Group Inc",
-        "權重": 5.44
+        "權重": 4.79
       },
       {
         "代號": "TMO",
         "名稱": "Thermo Fisher Scientific Inc",
-        "權重": 3.84
+        "權重": 3.82
       },
       {
         "代號": "AMGN",
         "名稱": "Amgen Inc",
-        "權重": 3.75
+        "權重": 3.79
       },
       {
         "代號": "GILD",
         "名稱": "Gilead Sciences Inc",
-        "權重": 3.15
+        "權重": 3.26
       },
       {
         "代號": "ABT",
         "名稱": "Abbott Laboratories",
-        "權重": 2.74
+        "權重": 2.76
       },
       {
         "代號": "PFE",
         "名稱": "Pfizer Inc",
-        "權重": 2.59
+        "權重": 2.45
       }
     ],
     "XBI": [
       {
         "代號": "MRNA",
         "名稱": "Moderna Inc",
-        "權重": 2.37
+        "權重": 2.54
       },
       {
-        "代號": "NTRA",
-        "名稱": "Natera Inc",
-        "權重": 1.82
+        "代號": "INSM",
+        "名稱": "Insmed Inc",
+        "權重": 1.87
       },
       {
-        "代號": "HALO",
-        "名稱": "Halozyme Therapeutics Inc",
-        "權重": 1.77
+        "代號": "TGTX",
+        "名稱": "TG Therapeutics Inc",
+        "權重": 1.78
       },
       {
-        "代號": "TWST",
-        "名稱": "Twist Bioscience Corp",
+        "代號": "KYMR",
+        "名稱": "Kymera Therapeutics Inc Ordinary Shares",
         "權重": 1.77
       },
       {
@@ -600,93 +600,88 @@
         "權重": 1.75
       },
       {
-        "代號": "AMGN",
-        "名稱": "Amgen Inc",
+        "代號": "SYRE",
+        "名稱": "Spyre Therapeutics Inc",
         "權重": 1.73
-      },
-      {
-        "代號": "EXEL",
-        "名稱": "Exelixis Inc",
-        "權重": 1.73
-      },
-      {
-        "代號": "UTHR",
-        "名稱": "United Therapeutics Corp",
-        "權重": 1.72
-      },
-      {
-        "代號": "ABBV",
-        "名稱": "AbbVie Inc",
-        "權重": 1.71
       },
       {
         "代號": "GILD",
         "名稱": "Gilead Sciences Inc",
         "權重": 1.7
+      },
+      {
+        "代號": "REGN",
+        "名稱": "Regeneron Pharmaceuticals Inc",
+        "權重": 1.7
+      },
+      {
+        "代號": "AMGN",
+        "名稱": "Amgen Inc",
+        "權重": 1.68
+      },
+      {
+        "代號": "BBIO",
+        "名稱": "BridgeBio Pharma Inc",
+        "權重": 1.65
       }
     ],
     "XPH": [
       {
-        "代號": "MANE",
-        "名稱": "Veradermics Inc",
-        "權重": 2.8
-      },
-      {
         "代號": "XERS",
         "名稱": "Xeris Biopharma Holdings Inc",
-        "權重": 2.78
-      },
-      {
-        "代號": "PCRX",
-        "名稱": "Pacira BioSciences Inc",
-        "權重": 2.53
-      },
-      {
-        "代號": "LLY",
-        "名稱": "Eli Lilly and Co",
-        "權重": 2.52
-      },
-      {
-        "代號": "AMRX",
-        "名稱": "Amneal Pharmaceuticals Inc Ordinary Shares - Class A",
-        "權重": 2.49
-      },
-      {
-        "代號": "VTRS",
-        "名稱": "Viatris Inc",
-        "權重": 2.3
+        "權重": 4.71
       },
       {
         "代號": "MAZE",
         "名稱": "Maze Therapeutics Inc",
-        "權重": 2.28
+        "權重": 2.67
       },
       {
-        "代號": "LGND",
-        "名稱": "Ligand Pharmaceuticals Inc",
-        "權重": 2.24
+        "代號": "MANE",
+        "名稱": "Veradermics Inc",
+        "權重": 2.66
+      },
+      {
+        "代號": "AMRX",
+        "名稱": "Amneal Pharmaceuticals Inc Ordinary Shares - Class A",
+        "權重": 2.55
+      },
+      {
+        "代號": "LLY",
+        "名稱": "Eli Lilly and Co",
+        "權重": 2.51
+      },
+      {
+        "代號": "VTRS",
+        "名稱": "Viatris Inc",
+        "權重": 2.48
       },
       {
         "代號": "RPRX",
         "名稱": "Royalty Pharma PLC Class A",
-        "權重": 2.22
+        "權重": 2.32
+      },
+      {
+        "代號": "SEPN",
+        "名稱": "Septerna Inc",
+        "權重": 2.28
       },
       {
         "代號": "PRGO",
         "名稱": "Perrigo Co PLC",
-        "權重": 2.2
+        "權重": 2.27
+      },
+      {
+        "代號": "ELAN",
+        "名稱": "Elanco Animal Health Inc",
+        "權重": 2.26
       }
     ],
     "XLI": [
       {
         "代號": "GE",
         "名稱": "GE Aerospace",
-        "權重": 5.88
-      },
-      {
-        "代號": "CAT",
-        "名稱": "Caterpillar Inc",
-        "權重": 5.38
+        "權重": 6.49
       },
       {
         "代號": "RTX",
@@ -694,24 +689,24 @@
         "權重": 5.06
       },
       {
+        "代號": "CAT",
+        "名稱": "Caterpillar Inc",
+        "權重": 4.96
+      },
+      {
         "代號": "GEV",
         "名稱": "GE Vernova Inc",
-        "權重": 4.29
+        "權重": 3.9
       },
       {
         "代號": "UNP",
         "名稱": "Union Pacific Corp",
-        "權重": 3.39
+        "權重": 3.35
       },
       {
         "代號": "DE",
         "名稱": "Deere & Co",
-        "權重": 3.19
-      },
-      {
-        "代號": "ETN",
-        "名稱": "Eaton Corp PLC",
-        "權重": 2.7
+        "權重": 3.12
       },
       {
         "代號": "BA",
@@ -721,63 +716,68 @@
       {
         "代號": "UBER",
         "名稱": "Uber Technologies Inc",
-        "權重": 2.5
+        "權重": 2.54
       },
       {
-        "代號": "LMT",
-        "名稱": "Lockheed Martin Corp",
-        "權重": 2.43
+        "代號": "ETN",
+        "名稱": "Eaton Corp PLC",
+        "權重": 2.42
+      },
+      {
+        "代號": "ADP",
+        "名稱": "Automatic Data Processing Inc",
+        "權重": 2.36
       }
     ],
     "ITA": [
       {
         "代號": "GE",
         "名稱": "GE Aerospace",
-        "權重": 20.02
+        "權重": 21.61
       },
       {
         "代號": "RTX",
         "名稱": "RTX Corp",
-        "權重": 17.22
+        "權重": 16.84
       },
       {
         "代號": "BA",
         "名稱": "Boeing Co",
-        "權重": 6.83
+        "權重": 6.68
       },
       {
         "代號": "LMT",
         "名稱": "Lockheed Martin Corp",
-        "權重": 5.69
+        "權重": 5.32
       },
       {
         "代號": "NOC",
         "名稱": "Northrop Grumman Corp",
-        "權重": 5.06
-      },
-      {
-        "代號": "GD",
-        "名稱": "General Dynamics Corp",
-        "權重": 4.95
+        "權重": 4.98
       },
       {
         "代號": "TDG",
         "名稱": "TransDigm Group Inc",
-        "權重": 4.77
+        "權重": 4.84
+      },
+      {
+        "代號": "GD",
+        "名稱": "General Dynamics Corp",
+        "權重": 4.73
       },
       {
         "代號": "HWM",
         "名稱": "Howmet Aerospace Inc",
-        "權重": 4.01
-      },
-      {
-        "代號": "LHX",
-        "名稱": "L3Harris Technologies Inc",
-        "權重": 3.97
+        "權重": 4.37
       },
       {
         "代號": "HONA",
         "名稱": "Honeywell Aerospace Inc",
+        "權重": 3.94
+      },
+      {
+        "代號": "LHX",
+        "名稱": "L3Harris Technologies Inc",
         "權重": 3.75
       }
     ],
@@ -785,572 +785,572 @@
       {
         "代號": "RXO",
         "名稱": "RXO Inc",
-        "權重": 3.96
-      },
-      {
-        "代號": "R",
-        "名稱": "Ryder System Inc",
-        "權重": 3.32
-      },
-      {
-        "代號": "LUV",
-        "名稱": "Southwest Airlines Co",
-        "權重": 3.16
-      },
-      {
-        "代號": "UPS",
-        "名稱": "United Parcel Service Inc Class B",
-        "權重": 3.14
+        "權重": 4.09
       },
       {
         "代號": "GXO",
         "名稱": "GXO Logistics Inc",
-        "權重": 3.14
+        "權重": 3.48
+      },
+      {
+        "代號": "LUV",
+        "名稱": "Southwest Airlines Co",
+        "權重": 3.38
+      },
+      {
+        "代號": "R",
+        "名稱": "Ryder System Inc",
+        "權重": 3.3
       },
       {
         "代號": "LYFT",
         "名稱": "Lyft Inc Class A",
-        "權重": 3.13
+        "權重": 3.29
+      },
+      {
+        "代號": "UPS",
+        "名稱": "United Parcel Service Inc Class B",
+        "權重": 3.22
+      },
+      {
+        "代號": "CAR",
+        "名稱": "Avis Budget Group Inc",
+        "權重": 3.0
+      },
+      {
+        "代號": "DAL",
+        "名稱": "Delta Air Lines Inc",
+        "權重": 2.99
       },
       {
         "代號": "CSX",
         "名稱": "CSX Corp",
-        "權重": 3.1
-      },
-      {
-        "代號": "UNP",
-        "名稱": "Union Pacific Corp",
-        "權重": 3.08
-      },
-      {
-        "代號": "NSC",
-        "名稱": "Norfolk Southern Corp",
-        "權重": 3.06
+        "權重": 2.98
       },
       {
         "代號": "EXPD",
         "名稱": "Expeditors International of Washington Inc",
-        "權重": 3.04
+        "權重": 2.97
       }
     ],
     "XLY": [
       {
         "代號": "AMZN",
         "名稱": "Amazon.com Inc",
-        "權重": 21.29
+        "權重": 21.99
       },
       {
         "代號": "TSLA",
         "名稱": "Tesla Inc",
-        "權重": 18.78
+        "權重": 18.65
       },
       {
         "代號": "HD",
         "名稱": "The Home Depot Inc",
-        "權重": 5.47
+        "權重": 5.67
       },
       {
         "代號": "MCD",
         "名稱": "McDonald's Corp",
-        "權重": 4.46
+        "權重": 4.61
       },
       {
         "代號": "TJX",
         "名稱": "TJX Companies Inc",
-        "權重": 4.07
-      },
-      {
-        "代號": "SBUX",
-        "名稱": "Starbucks Corp",
-        "權重": 3.11
+        "權重": 3.87
       },
       {
         "代號": "LOW",
         "名稱": "Lowe's Companies Inc",
-        "權重": 3.08
+        "權重": 3.35
+      },
+      {
+        "代號": "SBUX",
+        "名稱": "Starbucks Corp",
+        "權重": 3.14
       },
       {
         "代號": "BKNG",
         "名稱": "Booking Holdings Inc",
-        "權重": 2.93
+        "權重": 2.84
       },
       {
         "代號": "MAR",
         "名稱": "Marriott International Inc Class A",
-        "權重": 2.24
+        "權重": 2.27
       },
       {
         "代號": "HLT",
         "名稱": "Hilton Worldwide Holdings Inc",
-        "權重": 2.11
+        "權重": 2.09
       }
     ],
     "XRT": [
       {
         "代號": "KSS",
         "名稱": "Kohl's Corp",
-        "權重": 1.86
+        "權重": 2.12
       },
       {
-        "代號": "BBWI",
-        "名稱": "Bath & Body Works Inc",
-        "權重": 1.73
+        "代號": "UPBD",
+        "名稱": "Upbound Group Inc",
+        "權重": 2.11
+      },
+      {
+        "代號": "ASO",
+        "名稱": "Academy Sports and Outdoors Inc Ordinary Shares",
+        "權重": 1.83
       },
       {
         "代號": "VSXY",
         "名稱": "Victoria's Secret & Co",
-        "權重": 1.71
-      },
-      {
-        "代號": "REAL",
-        "名稱": "The RealReal Inc",
-        "權重": 1.68
-      },
-      {
-        "代號": "ETSY",
-        "名稱": "Etsy Inc",
-        "權重": 1.68
+        "權重": 1.82
       },
       {
         "代號": "OLLI",
         "名稱": "Ollie's Bargain Outlet Holdings Inc",
-        "權重": 1.67
+        "權重": 1.76
+      },
+      {
+        "代號": "AEO",
+        "名稱": "American Eagle Outfitters Inc",
+        "權重": 1.74
+      },
+      {
+        "代號": "REAL",
+        "名稱": "The RealReal Inc",
+        "權重": 1.73
       },
       {
         "代號": "GME",
         "名稱": "GameStop Corp Class A",
-        "權重": 1.64
+        "權重": 1.72
       },
       {
-        "代號": "BJ",
-        "名稱": "BJ's Wholesale Club Holdings Inc",
-        "權重": 1.63
+        "代號": "VVV",
+        "名稱": "Valvoline Inc",
+        "權重": 1.67
       },
       {
-        "代號": "CART",
-        "名稱": "Maplebear Inc",
-        "權重": 1.62
-      },
-      {
-        "代號": "KR",
-        "名稱": "The Kroger Co",
-        "權重": 1.59
+        "代號": "DLTR",
+        "名稱": "Dollar Tree Inc",
+        "權重": 1.66
       }
     ],
     "XHB": [
+      {
+        "代號": "SN",
+        "名稱": "SharkNinja Inc",
+        "權重": 4.33
+      },
+      {
+        "代號": "CVCO",
+        "名稱": "Cavco Industries Inc",
+        "權重": 4.07
+      },
       {
         "代號": "ALLE",
         "名稱": "Allegion PLC",
         "權重": 3.92
       },
       {
-        "代號": "SN",
-        "名稱": "SharkNinja Inc",
-        "權重": 3.92
-      },
-      {
         "代號": "MAS",
         "名稱": "Masco Corp",
-        "權重": 3.71
-      },
-      {
-        "代號": "W",
-        "名稱": "Wayfair Inc Class A",
-        "權重": 3.69
-      },
-      {
-        "代號": "CVCO",
-        "名稱": "Cavco Industries Inc",
-        "權重": 3.66
+        "權重": 3.87
       },
       {
         "代號": "CSL",
         "名稱": "Carlisle Companies Inc",
+        "權重": 3.79
+      },
+      {
+        "代號": "LOW",
+        "名稱": "Lowe's Companies Inc",
+        "權重": 3.7
+      },
+      {
+        "代號": "SKY",
+        "名稱": "Champion Homes Inc",
+        "權重": 3.67
+      },
+      {
+        "代號": "HD",
+        "名稱": "The Home Depot Inc",
         "權重": 3.56
       },
       {
-        "代號": "WSM",
-        "名稱": "Williams-Sonoma Inc",
-        "權重": 3.54
+        "代號": "IBP",
+        "名稱": "Installed Building Products Inc",
+        "權重": 3.48
       },
       {
         "代號": "SSD",
         "名稱": "Simpson Manufacturing Co Inc",
-        "權重": 3.49
-      },
-      {
-        "代號": "TOL",
-        "名稱": "Toll Brothers Inc",
-        "權重": 3.45
-      },
-      {
-        "代號": "LEN",
-        "名稱": "Lennar Corp Class A",
-        "權重": 3.43
+        "權重": 3.47
       }
     ],
     "XLP": [
       {
         "代號": "WMT",
         "名稱": "Walmart Inc",
-        "權重": 11.14
+        "權重": 11.55
       },
       {
         "代號": "COST",
         "名稱": "Costco Wholesale Corp",
-        "權重": 9.09
+        "權重": 9.54
       },
       {
         "代號": "PG",
         "名稱": "Procter & Gamble Co",
-        "權重": 7.6
+        "權重": 8.01
       },
       {
         "代號": "KO",
         "名稱": "Coca-Cola Co",
-        "權重": 7.37
+        "權重": 7.4
       },
       {
         "代號": "PM",
         "名稱": "Philip Morris International Inc",
-        "權重": 6.59
+        "權重": 5.68
       },
       {
         "代號": "MO",
         "名稱": "Altria Group Inc",
-        "權重": 4.7
+        "權重": 4.53
       },
       {
         "代號": "CL",
         "名稱": "Colgate-Palmolive Co",
-        "權重": 4.42
-      },
-      {
-        "代號": "MDLZ",
-        "名稱": "Mondelez International Inc Class A",
-        "權重": 4.25
-      },
-      {
-        "代號": "PEP",
-        "名稱": "PepsiCo Inc",
-        "權重": 4.11
+        "權重": 4.51
       },
       {
         "代號": "TGT",
         "名稱": "Target Corp",
-        "權重": 4.0
+        "權重": 4.37
+      },
+      {
+        "代號": "MDLZ",
+        "名稱": "Mondelez International Inc Class A",
+        "權重": 4.32
+      },
+      {
+        "代號": "PEP",
+        "名稱": "PepsiCo Inc",
+        "權重": 4.18
       }
     ],
     "XLB": [
       {
         "代號": "LIN",
         "名稱": "Linde PLC",
-        "權重": 12.84
+        "權重": 13.5
       },
       {
         "代號": "NEM",
         "名稱": "Newmont Corp",
-        "權重": 6.09
+        "權重": 6.14
       },
       {
         "代號": "VMC",
         "名稱": "Vulcan Materials Co",
-        "權重": 5.14
+        "權重": 5.42
       },
       {
         "代號": "ECL",
         "名稱": "Ecolab Inc",
-        "權重": 5.08
-      },
-      {
-        "代號": "APD",
-        "名稱": "Air Products and Chemicals Inc",
-        "權重": 4.89
-      },
-      {
-        "代號": "MLM",
-        "名稱": "Martin Marietta Materials Inc",
-        "權重": 4.86
-      },
-      {
-        "代號": "FCX",
-        "名稱": "Freeport-McMoRan Inc",
-        "權重": 4.86
-      },
-      {
-        "代號": "NUE",
-        "名稱": "Nucor Corp",
-        "權重": 4.85
-      },
-      {
-        "代號": "STLD",
-        "名稱": "Steel Dynamics Inc",
-        "權重": 4.75
+        "權重": 5.29
       },
       {
         "代號": "SHW",
         "名稱": "Sherwin-Williams Co",
-        "權重": 4.73
-      }
-    ],
-    "SETM": [
-      {
-        "代號": "FCX",
-        "名稱": "Freeport-McMoRan Inc",
-        "權重": 5.5
+        "權重": 5.22
       },
       {
-        "代號": "CCO.TO",
-        "名稱": "Cameco Corp",
-        "權重": 5.2
+        "代號": "CRH",
+        "名稱": "CRH PLC",
+        "權重": 5.02
       },
       {
-        "代號": "LYC.AX",
-        "名稱": "Lynas Rare Earths Ltd",
-        "權重": 4.97
+        "代號": "APD",
+        "名稱": "Air Products and Chemicals Inc",
+        "權重": 5.01
       },
       {
-        "代號": "KAP",
-        "名稱": "National Atomic Co Kazatomprom JSC GDR - Regulation S",
-        "權重": 4.27
-      },
-      {
-        "代號": "TECK-B.TO",
-        "名稱": "Teck Resources Ltd Class B (Sub Voting)",
-        "權重": 3.74
-      },
-      {
-        "代號": "ALB",
-        "名稱": "Albemarle Corp",
-        "權重": 3.49
-      },
-      {
-        "代號": "SQM",
-        "名稱": "Sociedad Quimica Y Minera De Chile SA ADR",
-        "權重": 3.25
-      },
-      {
-        "代號": "UEC",
-        "名稱": "Uranium Energy Corp",
-        "權重": 3.25
-      },
-      {
-        "代號": "PLS.AX",
-        "名稱": "PLS Group Ltd",
-        "權重": 3.2
-      },
-      {
-        "代號": "MP",
-        "名稱": "MP Materials Corp Ordinary Shares - Class A",
-        "權重": 3.18
-      }
-    ],
-    "XME": [
-      {
-        "代號": "CLF",
-        "名稱": "Cleveland-Cliffs Inc",
-        "權重": 6.8
-      },
-      {
-        "代號": "RS",
-        "名稱": "Reliance Inc",
-        "權重": 6.38
+        "代號": "MLM",
+        "名稱": "Martin Marietta Materials Inc",
+        "權重": 4.99
       },
       {
         "代號": "NUE",
         "名稱": "Nucor Corp",
-        "權重": 6.12
+        "權重": 4.67
       },
       {
         "代號": "STLD",
         "名稱": "Steel Dynamics Inc",
-        "權重": 6.01
-      },
+        "權重": 4.24
+      }
+    ],
+    "SETM": [
       {
-        "代號": "CMC",
-        "名稱": "Commercial Metals Co",
-        "權重": 5.35
-      },
-      {
-        "代號": "RGLD",
-        "名稱": "Royal Gold Inc",
-        "權重": 5.03
-      },
-      {
-        "代號": "NEM",
-        "名稱": "Newmont Corp",
-        "權重": 4.78
+        "代號": "LYC.AX",
+        "名稱": "Lynas Rare Earths Ltd",
+        "權重": 6.07
       },
       {
         "代號": "FCX",
         "名稱": "Freeport-McMoRan Inc",
-        "權重": 4.73
+        "權重": 5.07
+      },
+      {
+        "代號": "CCO.TO",
+        "名稱": "Cameco Corp",
+        "權重": 5.03
+      },
+      {
+        "代號": "KAP",
+        "名稱": "National Atomic Co Kazatomprom JSC GDR - Regulation S",
+        "權重": 4.33
+      },
+      {
+        "代號": "TECK-B.TO",
+        "名稱": "Teck Resources Ltd Class B (Sub Voting)",
+        "權重": 3.83
+      },
+      {
+        "代號": "ALB",
+        "名稱": "Albemarle Corp",
+        "權重": 3.58
+      },
+      {
+        "代號": "MP",
+        "名稱": "MP Materials Corp Ordinary Shares - Class A",
+        "權重": 3.38
+      },
+      {
+        "代號": "PLS.AX",
+        "名稱": "PLS Group Ltd",
+        "權重": 3.33
+      },
+      {
+        "代號": "SQM",
+        "名稱": "Sociedad Quimica Y Minera De Chile SA ADR",
+        "權重": 3.23
+      },
+      {
+        "代號": "HL",
+        "名稱": "Hecla Mining Co",
+        "權重": 3.21
+      }
+    ],
+    "XME": [
+      {
+        "代號": "RS",
+        "名稱": "Reliance Inc",
+        "權重": 6.78
+      },
+      {
+        "代號": "NUE",
+        "名稱": "Nucor Corp",
+        "權重": 6.38
+      },
+      {
+        "代號": "CLF",
+        "名稱": "Cleveland-Cliffs Inc",
+        "權重": 6.31
+      },
+      {
+        "代號": "RGLD",
+        "名稱": "Royal Gold Inc",
+        "權重": 6.11
+      },
+      {
+        "代號": "STLD",
+        "名稱": "Steel Dynamics Inc",
+        "權重": 5.79
+      },
+      {
+        "代號": "CMC",
+        "名稱": "Commercial Metals Co",
+        "權重": 5.46
+      },
+      {
+        "代號": "NEM",
+        "名稱": "Newmont Corp",
+        "權重": 5.21
       },
       {
         "代號": "AA",
         "名稱": "Alcoa Corp",
-        "權重": 4.46
+        "權重": 4.57
+      },
+      {
+        "代號": "MP",
+        "名稱": "MP Materials Corp Ordinary Shares - Class A",
+        "權重": 4.35
       },
       {
         "代號": "MTRN",
         "名稱": "Materion Corp",
-        "權重": 4.42
+        "權重": 4.34
       }
     ],
     "XLRE": [
       {
         "代號": "WELL",
         "名稱": "Welltower Inc",
-        "權重": 11.33
+        "權重": 11.72
       },
       {
         "代號": "PLD",
         "名稱": "Prologis Inc",
-        "權重": 8.15
+        "權重": 7.98
       },
       {
         "代號": "EQIX",
         "名稱": "Equinix Inc",
-        "權重": 6.7
+        "權重": 6.43
       },
       {
         "代號": "AMT",
         "名稱": "American Tower Corp",
-        "權重": 5.86
-      },
-      {
-        "代號": "PSA",
-        "名稱": "Public Storage",
-        "權重": 4.97
+        "權重": 5.7
       },
       {
         "代號": "SPG",
         "名稱": "Simon Property Group Inc",
-        "權重": 4.8
+        "權重": 5.09
       },
       {
-        "代號": "DLR",
-        "名稱": "Digital Realty Trust Inc",
-        "權重": 4.31
+        "代號": "PSA",
+        "名稱": "Public Storage",
+        "權重": 5.04
       },
       {
         "代號": "VMRK",
         "名稱": "Vivmark Residential",
-        "權重": 4.3
-      },
-      {
-        "代號": "VTR",
-        "名稱": "Ventas Inc",
-        "權重": 4.28
+        "權重": 4.47
       },
       {
         "代號": "O",
         "名稱": "Realty Income Corp",
-        "權重": 4.27
+        "權重": 4.42
+      },
+      {
+        "代號": "VTR",
+        "名稱": "Ventas Inc",
+        "權重": 4.37
+      },
+      {
+        "代號": "CBRE",
+        "名稱": "CBRE Group Inc Class A",
+        "權重": 4.35
       }
     ],
     "XLC": [
       {
         "代號": "META",
         "名稱": "Meta Platforms Inc Class A",
-        "權重": 22.0
+        "權重": 20.5
       },
       {
         "代號": "GOOGL",
         "名稱": "Alphabet Inc Class A",
-        "權重": 11.08
+        "權重": 10.57
       },
       {
         "代號": "GOOG",
         "名稱": "Alphabet Inc Class C",
-        "權重": 8.92
+        "權重": 8.46
+      },
+      {
+        "代號": "APP",
+        "名稱": "AppLovin Corp Ordinary Shares - Class A",
+        "權重": 6.32
       },
       {
         "代號": "DIS",
         "名稱": "The Walt Disney Co",
-        "權重": 5.55
-      },
-      {
-        "代號": "CMCSA",
-        "名稱": "Comcast Corp Class A",
-        "權重": 4.92
+        "權重": 5.82
       },
       {
         "代號": "TTWO",
         "名稱": "Take-Two Interactive Software Inc",
-        "權重": 4.7
+        "權重": 5.31
       },
       {
-        "代號": "VZ",
-        "名稱": "Verizon Communications Inc",
-        "權重": 4.69
+        "代號": "CMCSA",
+        "名稱": "Comcast Corp Class A",
+        "權重": 4.91
       },
       {
         "代號": "TMUS",
         "名稱": "T-Mobile US Inc",
-        "權重": 4.6
+        "權重": 4.5
+      },
+      {
+        "代號": "VZ",
+        "名稱": "Verizon Communications Inc",
+        "權重": 4.48
       },
       {
         "代號": "T",
         "名稱": "AT&T Inc",
-        "權重": 4.44
-      },
-      {
-        "代號": "NFLX",
-        "名稱": "Netflix Inc",
-        "權重": 4.26
+        "權重": 4.33
       }
     ],
     "CIBR": [
       {
-        "代號": "CRWD",
-        "名稱": "CrowdStrike Holdings Inc Class A",
-        "權重": 8.61
-      },
-      {
         "代號": "PANW",
         "名稱": "Palo Alto Networks Inc",
-        "權重": 7.58
+        "權重": 8.35
+      },
+      {
+        "代號": "CRWD",
+        "名稱": "CrowdStrike Holdings Inc Class A",
+        "權重": 8.05
       },
       {
         "代號": "CSCO",
         "名稱": "Cisco Systems Inc",
-        "權重": 7.48
+        "權重": 7.02
       },
       {
         "代號": "AVGO",
         "名稱": "Broadcom Inc",
-        "權重": 7.09
+        "權重": 6.92
       },
       {
         "代號": "FTNT",
         "名稱": "Fortinet Inc",
-        "權重": 6.2
-      },
-      {
-        "代號": "OKTA",
-        "名稱": "Okta Inc Class A",
-        "權重": 4.6
+        "權重": 6.68
       },
       {
         "代號": "ZS",
         "名稱": "Zscaler Inc",
-        "權重": 4.38
+        "權重": 4.78
+      },
+      {
+        "代號": "OKTA",
+        "名稱": "Okta Inc Class A",
+        "權重": 4.65
       },
       {
         "代號": "NET",
         "名稱": "Cloudflare Inc",
-        "權重": 3.87
+        "權重": 4.3
       },
       {
         "代號": "RBRK",
         "名稱": "Rubrik Inc Class A Shares",
-        "權重": 3.07
+        "權重": 2.79
       },
       {
         "代號": "FFIV",
         "名稱": "F5 Inc",
-        "權重": 2.89
+        "權重": 2.71
       }
     ]
   }
