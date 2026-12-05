@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-04T11:10:26+00:00",
- "asof": "2026-12-03",
+ "generated": "2026-12-05T03:43:58+00:00",
+ "asof": "2026-12-04",
  "note": "價格＝每股權利金（USD），來源 yfinance；source: last=成交價, mid=買賣中間值, last_stale=成交價但已過時",
  "by_date": {
   "2026-11-12": {
@@ -2286,6 +2286,167 @@
     "bid": null,
     "ask": null,
     "lastTrade": "2026-12-03",
+    "stale": false
+   }
+  },
+  "2026-12-04": {
+   "XOM|XOM 12/18/26 170 Call": {
+    "price": 1.06,
+    "source": "last",
+    "last": 1.06,
+    "bid": 1.03,
+    "ask": 1.09,
+    "lastTrade": "2026-12-04",
+    "stale": false
+   },
+   "S|S 01/15/27 20 Call": {
+    "price": 11.6,
+    "source": "last",
+    "last": 11.6,
+    "bid": 11.7,
+    "ask": 12.6,
+    "lastTrade": "2026-12-04",
+    "stale": false
+   },
+   "CLSK|CLSK 12/18/26 10 Call": {
+    "price": 0.01,
+    "source": "last",
+    "last": 0.01,
+    "bid": null,
+    "ask": 0.01,
+    "lastTrade": "2026-12-04",
+    "stale": false
+   },
+   "SPCX|SPCX 01/15/27 180 Call": {
+    "price": 0.43,
+    "source": "last",
+    "last": 0.43,
+    "bid": 0.42,
+    "ask": 0.47,
+    "lastTrade": "2026-12-04",
+    "stale": false
+   },
+   "VZ|VZ 01/15/27 40 Call": {
+    "price": 8.65,
+    "source": "last",
+    "last": 8.65,
+    "bid": 7.95,
+    "ask": 9.0,
+    "lastTrade": "2026-12-04",
+    "stale": false
+   },
+   "BMNR|BMNR 01/15/27 20 Call": {
+    "price": 0.13,
+    "source": "last",
+    "last": 0.13,
+    "bid": 0.12,
+    "ask": 0.17,
+    "lastTrade": "2026-12-04",
+    "stale": false
+   },
+   "SRPT|SRPT 12/18/26 17.5 Call": {
+    "price": 0.35,
+    "source": "last",
+    "last": 0.35,
+    "bid": null,
+    "ask": 0.4,
+    "lastTrade": "2026-12-04",
+    "stale": false
+   },
+   "KGC|KGC 01/15/27 20 Call": {
+    "price": 1.6,
+    "source": "last",
+    "last": 1.6,
+    "bid": 1.48,
+    "ask": 1.62,
+    "lastTrade": "2026-12-04",
+    "stale": false
+   },
+   "XLI|XLI 01/15/2027 185 Call": {
+    "price": 0.51,
+    "source": "last",
+    "last": 0.51,
+    "bid": 0.2,
+    "ask": 0.59,
+    "lastTrade": "2026-12-04",
+    "stale": false
+   },
+   "RCAT|RCAT 01/15/27 10 Call": {
+    "price": 0.01,
+    "source": "last",
+    "last": 0.01,
+    "bid": null,
+    "ask": 0.01,
+    "lastTrade": "2026-12-03",
+    "stale": false
+   },
+   "RIOT|RIOT 12/18/26 25 Call": {
+    "price": 0.09,
+    "source": "last",
+    "last": 0.09,
+    "bid": 0.08,
+    "ask": 0.14,
+    "lastTrade": "2026-12-04",
+    "stale": false
+   },
+   "NVTS|NVTS 01/15/27 9 Call": {
+    "price": 0.7,
+    "source": "last",
+    "last": 0.7,
+    "bid": 0.69,
+    "ask": 0.72,
+    "lastTrade": "2026-12-04",
+    "stale": false
+   },
+   "TSLA|TSLA 12/04/26 450 Call": {
+    "error": "找不到該到期日"
+   },
+   "OXY|OXY 01/15/27 60 Call": {
+    "price": 0.44,
+    "source": "last",
+    "last": 0.44,
+    "bid": 0.42,
+    "ask": 0.56,
+    "lastTrade": "2026-12-04",
+    "stale": false
+   },
+   "WMT|WMT 12/18/26 125 Put": {
+    "price": 1.74,
+    "source": "last",
+    "last": 1.74,
+    "bid": 1.7,
+    "ask": 1.83,
+    "lastTrade": "2026-12-04",
+    "stale": false
+   },
+   "CE|CE 12/18/26 55 Call": {
+    "price": 0.14,
+    "source": "last",
+    "last": 0.14,
+    "bid": 0.05,
+    "ask": 0.25,
+    "lastTrade": "2026-12-04",
+    "stale": false
+   },
+   "LAES|LAES 12/04/26 4 Call": {
+    "error": "找不到該到期日"
+   },
+   "WULF|WULF 01/15/27 18 Call": {
+    "price": 0.14,
+    "source": "last",
+    "last": 0.14,
+    "bid": 0.13,
+    "ask": 0.15,
+    "lastTrade": "2026-12-04",
+    "stale": false
+   },
+   "RGTI|RGTI 12/18/26 9 Put": {
+    "price": 0.54,
+    "source": "last",
+    "last": 0.54,
+    "bid": 0.41,
+    "ask": 0.74,
+    "lastTrade": "2026-12-04",
     "stale": false
    }
   }
