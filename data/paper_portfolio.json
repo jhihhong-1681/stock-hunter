@@ -3,7 +3,7 @@
  "start_date": "2026-10-21",
  "capital": 1000000,
  "fx": 31.0,
- "cash": 678265.6883506632,
+ "cash": 537592.5576681185,
  "positions": {
   "KRMN": {
    "kind": "成長型",
@@ -21,10 +21,10 @@
    ],
    "shares": 46,
    "cost_ntd": 50469.53337728119,
-   "last_px": 33.52000045776367,
+   "last_px": 31.389999389648438,
    "name": "Karman Holdings Inc.",
-   "score": 61.7,
-   "target": 90638,
+   "score": 60.8,
+   "target": 76141,
    "sector": "Industrials",
    "opened": "2026-10-21",
    "peak": 34.79406862258911
@@ -40,13 +40,13 @@
    ],
    "shares": 19,
    "cost_ntd": 22892.221249999995,
-   "last_px": 60.90999984741211,
+   "last_px": 61.45000076293945,
    "name": "Liquidia Corporation",
-   "score": 63.1,
-   "target": 109578,
+   "score": 62.9,
+   "target": 103709,
    "sector": "Healthcare",
    "opened": "2026-10-21",
-   "peak": 60.90999984741211
+   "peak": 61.45000076293945
   },
   "EQX": {
    "kind": "成長型",
@@ -59,10 +59,10 @@
    ],
    "shares": 55,
    "cost_ntd": 18212.724097642895,
-   "last_px": 9.930000305175781,
+   "last_px": 10.180000305175781,
    "name": "Equinox Gold Corp.",
    "score": 63.5,
-   "target": 114989,
+   "target": 111586,
    "sector": "Basic Materials",
    "opened": "2026-10-21",
    "peak": 12.09000015258789
@@ -78,10 +78,10 @@
    ],
    "shares": 25,
    "cost_ntd": 15616.459368610382,
-   "last_px": 21.719999313354492,
+   "last_px": 22.3700008392334,
    "name": "Allied Gold Corporation",
    "score": 56.6,
-   "target": 67640,
+   "target": 65639,
    "sector": "Basic Materials",
    "opened": "2026-10-21",
    "peak": 23.530000686645508
@@ -93,17 +93,23 @@
      "date": "2026-10-22",
      "price": 9.829400191307068,
      "shares": 83
+    },
+    {
+     "date": "2026-12-04",
+     "price": 9.699010076522827,
+     "shares": 106,
+     "topup": true
     }
    ],
-   "shares": 83,
-   "cost_ntd": 25291.04669223308,
-   "last_px": 9.649999618530273,
+   "shares": 189,
+   "cost_ntd": 57161.99380368709,
+   "last_px": 9.449999809265137,
    "name": "MINISO Group Holding Limited",
    "score": 65.0,
-   "target": 95365,
+   "target": 94120,
    "sector": "Consumer Cyclical",
    "opened": "2026-10-21",
-   "peak": 12.180000305175781
+   "peak": 9.699010076522827
   },
   "CWEN": {
    "kind": "成熟型",
@@ -112,17 +118,23 @@
      "date": "2026-10-22",
      "price": 31.29360076522827,
      "shares": 23
+    },
+    {
+     "date": "2026-12-04",
+     "price": 33.500201530456536,
+     "shares": 25,
+     "topup": true
     }
    ],
-   "shares": 23,
-   "cost_ntd": 22312.337345607757,
-   "last_px": 33.279998779296875,
+   "shares": 48,
+   "cost_ntd": 48274.993531711574,
+   "last_px": 32.7400016784668,
    "name": "Clearway Energy, Inc.",
    "score": 63.6,
-   "target": 82014,
+   "target": 80943,
    "sector": "Utilities",
    "opened": "2026-10-21",
-   "peak": 35.709999084472656
+   "peak": 33.500201530456536
   },
   "GIS": {
    "kind": "成熟型",
@@ -131,17 +143,23 @@
      "date": "2026-10-22",
      "price": 33.01875816345215,
      "shares": 18
+    },
+    {
+     "date": "2026-12-04",
+     "price": 34.001701530456536,
+     "shares": 55,
+     "topup": true
     }
    ],
-   "shares": 18,
-   "cost_ntd": 18424.4670552063,
-   "last_px": 33.33000183105469,
+   "shares": 73,
+   "cost_ntd": 76397.3681646347,
+   "last_px": 33.5099983215332,
    "name": "General Mills, Inc.",
    "score": 68.5,
-   "target": 128743,
+   "target": 127062,
    "sector": "Consumer Defensive",
    "opened": "2026-10-21",
-   "peak": 36.459999084472656
+   "peak": 34.001701530456536
   },
   "TLN": {
    "kind": "成長型",
@@ -154,10 +172,10 @@
    ],
    "shares": 1,
    "cost_ntd": 10568.821743865965,
-   "last_px": 398.2699890136719,
+   "last_px": 380.7799987792969,
    "name": "Talen Energy Corporation",
    "score": 59.6,
-   "target": 67640,
+   "target": 65639,
    "sector": "Utilities",
    "opened": "2026-10-26",
    "peak": 398.2699890136719
@@ -178,10 +196,10 @@
    ],
    "shares": 271,
    "cost_ntd": 85724.95384712217,
-   "last_px": 11.09000015258789,
+   "last_px": 10.550000190734863,
    "name": "Harmonic Inc.",
-   "score": 64.6,
-   "target": 129870,
+   "score": 64.8,
+   "target": 128652,
    "sector": "Technology",
    "opened": "2026-10-27",
    "peak": 11.09000015258789
@@ -198,17 +216,23 @@
      "date": "2026-11-23",
      "price": 153.1580969390869,
      "shares": 4
+    },
+    {
+     "date": "2026-12-04",
+     "price": 160.4298469390869,
+     "shares": 5,
+     "topup": true
     }
    ],
-   "shares": 10,
-   "cost_ntd": 51545.97502044677,
-   "last_px": 167.83999633789062,
+   "shares": 15,
+   "cost_ntd": 76412.60129600525,
+   "last_px": 158.0399932861328,
    "name": "Silicon Motion Technology Corporation",
-   "score": 64.9,
-   "target": 133928,
+   "score": 66.7,
+   "target": 153594,
    "sector": "Technology",
    "opened": "2026-11-11",
-   "peak": 176.24000549316406
+   "peak": 160.4298469390869
   }
  },
  "reentry": {},
@@ -218,60 +242,7 @@
   "NTST": "2026-10-28",
   "ARVN": "2026-11-12"
  },
- "pending": [
-  {
-   "sym": "MNSO",
-   "kind": "成熟型",
-   "side": "buy",
-   "ntd": 31927.95330776692,
-   "frac": 1.0,
-   "why": "補足底倉：已投入 NT$25,291 < 首批目標 NT$57,219 的 85%，補足（2026-12-04 新規則）",
-   "origin": "rebalance",
-   "created": "2026-12-03",
-   "meta": {
-    "topup": true
-   }
-  },
-  {
-   "sym": "CWEN",
-   "kind": "成熟型",
-   "side": "buy",
-   "ntd": 26896.062654392244,
-   "frac": 1.0,
-   "why": "補足底倉：已投入 NT$22,312 < 首批目標 NT$49,208 的 85%，補足（2026-12-04 新規則）",
-   "origin": "rebalance",
-   "created": "2026-12-03",
-   "meta": {
-    "topup": true
-   }
-  },
-  {
-   "sym": "GIS",
-   "kind": "成熟型",
-   "side": "buy",
-   "ntd": 58821.3329447937,
-   "frac": 1.0,
-   "why": "補足底倉：已投入 NT$18,424 < 首批目標 NT$77,246 的 85%，補足（2026-12-04 新規則）",
-   "origin": "rebalance",
-   "created": "2026-12-03",
-   "meta": {
-    "topup": true
-   }
-  },
-  {
-   "sym": "SIMO",
-   "kind": "成長型",
-   "side": "buy",
-   "ntd": 28810.824979553232,
-   "frac": 1.0,
-   "why": "補足底倉：已投入 NT$51,546 < 首批目標 NT$80,357 的 85%，補足（2026-12-04 新規則）",
-   "origin": "rebalance",
-   "created": "2026-12-03",
-   "meta": {
-    "topup": true
-   }
-  }
- ],
+ "pending": [],
  "trades": [
   {
    "date": "2026-10-22",
@@ -507,6 +478,50 @@
    "why": "加碼第 2 批：收盤 $130.01 較上一批價 $175.023 再跌 26%",
    "signal": "2026-11-20",
    "open": 152.7
+  },
+  {
+   "date": "2026-12-04",
+   "symbol": "MNSO",
+   "side": "買",
+   "price": 9.699,
+   "shares": 106,
+   "ntd": 31871,
+   "why": "補足底倉：已投入 NT$25,291 < 首批目標 NT$57,219 的 85%，補足（2026-12-04 新規則）",
+   "signal": "2026-12-03",
+   "open": 9.67
+  },
+  {
+   "date": "2026-12-04",
+   "symbol": "CWEN",
+   "side": "買",
+   "price": 33.5002,
+   "shares": 25,
+   "ntd": 25963,
+   "why": "補足底倉：已投入 NT$22,312 < 首批目標 NT$49,208 的 85%，補足（2026-12-04 新規則）",
+   "signal": "2026-12-03",
+   "open": 33.4
+  },
+  {
+   "date": "2026-12-04",
+   "symbol": "GIS",
+   "side": "買",
+   "price": 34.0017,
+   "shares": 55,
+   "ntd": 57973,
+   "why": "補足底倉：已投入 NT$18,424 < 首批目標 NT$77,246 的 85%，補足（2026-12-04 新規則）",
+   "signal": "2026-12-03",
+   "open": 33.9
+  },
+  {
+   "date": "2026-12-04",
+   "symbol": "SIMO",
+   "side": "買",
+   "price": 160.4298,
+   "shares": 5,
+   "ntd": 24867,
+   "why": "補足底倉：已投入 NT$51,546 < 首批目標 NT$80,357 的 85%，補足（2026-12-04 新規則）",
+   "signal": "2026-12-03",
+   "open": 159.95
   }
  ],
  "equity": [
@@ -880,6 +895,18 @@
    "spy": 956137,
    "spy_day_ret": 0.00043,
    "unrealized": 21081,
+   "realized": -676
+  },
+  {
+   "date": "2026-12-04",
+   "equity": 1007084,
+   "cash": 537593,
+   "invested": 469491,
+   "day_pnl": -13321,
+   "day_ret": -0.01306,
+   "spy": 941779,
+   "spy_day_ret": -0.01502,
+   "unrealized": 7759,
    "realized": -676
   }
  ],
@@ -3737,6 +3764,101 @@
      "day_ret": -0.0219
     }
    ]
+  },
+  {
+   "date": "2026-12-04",
+   "positions": [
+    {
+     "symbol": "KRMN",
+     "kind": "成長型",
+     "shares": 46,
+     "price": 31.389999389648438,
+     "value": 44762,
+     "ret": -0.1131,
+     "day_ret": -0.0635
+    },
+    {
+     "symbol": "LQDA",
+     "kind": "成長型",
+     "shares": 19,
+     "price": 61.45000076293945,
+     "value": 36194,
+     "ret": 0.5811,
+     "day_ret": 0.0089
+    },
+    {
+     "symbol": "EQX",
+     "kind": "成長型",
+     "shares": 55,
+     "price": 10.180000305175781,
+     "value": 17357,
+     "ret": -0.047,
+     "day_ret": 0.0252
+    },
+    {
+     "symbol": "AAUC",
+     "kind": "成長型",
+     "shares": 25,
+     "price": 22.3700008392334,
+     "value": 17337,
+     "ret": 0.1102,
+     "day_ret": 0.0299
+    },
+    {
+     "symbol": "MNSO",
+     "kind": "成熟型",
+     "shares": 189,
+     "price": 9.449999809265137,
+     "value": 55368,
+     "ret": -0.0314,
+     "day_ret": -0.0207
+    },
+    {
+     "symbol": "CWEN",
+     "kind": "成熟型",
+     "shares": 48,
+     "price": 32.7400016784668,
+     "value": 48717,
+     "ret": 0.0092,
+     "day_ret": -0.0162
+    },
+    {
+     "symbol": "GIS",
+     "kind": "成熟型",
+     "shares": 73,
+     "price": 33.5099983215332,
+     "value": 75833,
+     "ret": -0.0074,
+     "day_ret": 0.0054
+    },
+    {
+     "symbol": "TLN",
+     "kind": "成長型",
+     "shares": 1,
+     "price": 380.7799987792969,
+     "value": 11804,
+     "ret": 0.1169,
+     "day_ret": -0.0439
+    },
+    {
+     "symbol": "HLIT",
+     "kind": "成長型",
+     "shares": 271,
+     "price": 10.550000190734863,
+     "value": 88631,
+     "ret": 0.0339,
+     "day_ret": -0.0487
+    },
+    {
+     "symbol": "SIMO",
+     "kind": "成長型",
+     "shares": 15,
+     "price": 158.0399932861328,
+     "value": 73489,
+     "ret": -0.0383,
+     "day_ret": -0.0584
+    }
+   ]
   }
  ],
  "journal": [
@@ -3992,45 +4114,51 @@
     "[調整] 預約 買進 GIS（NT$58,821，隔日開盤）：補足底倉：已投入 NT$18,424 < 首批目標 NT$77,246 的 85%，補足（2026-12-04 新規則）",
     "[調整] 預約 買進 SIMO（NT$28,811，隔日開盤）：補足底倉：已投入 NT$51,546 < 首批目標 NT$80,357 的 85%，補足（2026-12-04 新規則）"
    ]
+  },
+  {
+   "date": "2026-12-04",
+   "summary": "當日損益 NT$-13,321（-1.31%），SPY -1.50%；淨值 NT$1,007,084，持股 10 檔",
+   "actions": [
+    "成交 買進 MNSO @ $9.69901（開盤 $9.67）：補足底倉：已投入 NT$25,291 < 首批目標 NT$57,219 的 85%，補足（2026-12-04 新規則）",
+    "成交 買進 CWEN @ $33.5002（開盤 $33.4）：補足底倉：已投入 NT$22,312 < 首批目標 NT$49,208 的 85%，補足（2026-12-04 新規則）",
+    "成交 買進 GIS @ $34.0017（開盤 $33.9）：補足底倉：已投入 NT$18,424 < 首批目標 NT$77,246 的 85%，補足（2026-12-04 新規則）",
+    "成交 買進 SIMO @ $160.43（開盤 $159.95）：補足底倉：已投入 NT$51,546 < 首批目標 NT$80,357 的 85%，補足（2026-12-04 新規則）"
+   ]
   }
  ],
  "spy_start": 773.0900268554688,
- "last_date": "2026-12-03",
- "generated": "2026-12-04T15:58:23+00:00",
+ "last_date": "2026-12-04",
+ "generated": "2026-12-07T20:47:14+00:00",
  "attribution": {
-  "asof": "2026-12-03",
-  "account_ret": 0.0204,
-  "holdings_ret": 0.0638,
-  "spy_ret": -0.0439,
-  "spy_same_deploy_ret": -0.0066,
-  "deploy_now": 0.335,
-  "deploy_avg": 0.252,
+  "asof": "2026-12-04",
+  "account_ret": 0.0071,
+  "holdings_ret": 0.0224,
+  "spy_ret": -0.0582,
+  "spy_same_deploy_ret": -0.0116,
+  "deploy_now": 0.466,
+  "deploy_avg": 0.258,
   "top_contrib": {
    "symbol": "LQDA",
-   "pnl": 12984
+   "pnl": 13302
   },
-  "total_pnl": 20405,
-  "ret_ex_top": 0.0074,
+  "total_pnl": 7084,
+  "ret_ex_top": -0.0062,
   "contrib": [
    {
     "symbol": "LQDA",
-    "pnl": 12984
+    "pnl": 13302
    },
    {
     "symbol": "HLIT",
-    "pnl": 7442
-   },
-   {
-    "symbol": "TLN",
-    "pnl": 1778
-   },
-   {
-    "symbol": "CWEN",
-    "pnl": 1416
+    "pnl": 2906
    },
    {
     "symbol": "AAUC",
-    "pnl": 1217
+    "pnl": 1720
+   },
+   {
+    "symbol": "TLN",
+    "pnl": 1235
    },
    {
     "symbol": "ADAM",
@@ -4041,32 +4169,36 @@
     "pnl": 1129
    },
    {
-    "symbol": "SIMO",
-    "pnl": 484
-   },
-   {
-    "symbol": "GIS",
-    "pnl": 174
+    "symbol": "CWEN",
+    "pnl": 442
    },
    {
     "symbol": "NTST",
     "pnl": -339
    },
    {
-    "symbol": "MNSO",
-    "pnl": -462
+    "symbol": "GIS",
+    "pnl": -564
    },
    {
     "symbol": "EQX",
-    "pnl": -1282
+    "pnl": -856
+   },
+   {
+    "symbol": "MNSO",
+    "pnl": -1794
    },
    {
     "symbol": "ARVN",
     "pnl": -2623
    },
    {
+    "symbol": "SIMO",
+    "pnl": -2924
+   },
+   {
     "symbol": "KRMN",
-    "pnl": -2670
+    "pnl": -5707
    }
   ]
  }
