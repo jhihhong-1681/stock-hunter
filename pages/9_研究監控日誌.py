@@ -144,7 +144,7 @@ def trade_box(e: dict | None) -> str:
         return ""
     action = e.get("action") or ""
     cls = "buy" if "買進" in action else "stop" if "停損" in action else "sell"
-    price = f'<span class="rl-price">正股現價 <b>{esc(e["currentPrice"])}</b>（{esc(fmt_taipei(e.get("priceAsOfUtc")))}）</span>' if e.get("currentPrice") else ""
+    price = f'<span class="rl-price">監控查到的現價（來源未驗證，可能非即時） <b>{esc(e["currentPrice"])}</b>（{esc(fmt_taipei(e.get("priceAsOfUtc")))}）</span>' if e.get("currentPrice") else ""
     act = f'<span class="rl-action">{esc(action)}{" · " + esc(e["instrument"]) if e.get("instrument") else ""}</span>' if action else ""
     entry = f'<span class="rl-entry"><span class="lbl">{"進場價" if cls == "buy" else "出場價"}</span><span class="val">{esc(e["entry"])}</span></span>' if e.get("entry") else ""
     contract = f'<span class="rl-contract">{esc(e["contract"])}</span>' if e.get("contract") else ""
@@ -259,17 +259,34 @@ def close_on(closes: pd.DataFrame, symbol: str, iso: str | None = None) -> float
     return float(s.iloc[-1]) if not s.empty else None
 
 
-def base_price(r: dict) -> tuple[float | None, str]:
+def px_at(closes: pd.DataFrame, symbol: str, iso: str | None) -> float | None:
+    """推薦「當下」的正股價（yfinance 日收盤，可驗證）：美東盤中（16:00 前）發布就用前一個交易日收盤，
+    收盤後才發布就用當天收盤。取代監控自己查到的 currentPrice（來源常是 TradingView／舊報價，已發現過錯誤，例如 BFLY 寫 9.15、實際約 6）。"""
+    if not iso or symbol not in closes.columns:
+        return None
+    s = closes[symbol].dropna()
+    et = datetime.fromisoformat(iso.replace("Z", "+00:00")) - timedelta(hours=5)
+    s = s[s.index.date < et.date()] if et.hour < 16 else s[s.index.date <= et.date()]
+    return float(s.iloc[-1]) if not s.empty else None
+
+
+def rec_px(r: dict, closes: pd.DataFrame) -> float | None:
+    """推薦當下正股價：優先用 yfinance 驗證過的收盤，查不到才退回監控抓的 currentPrice。"""
+    return px_at(closes, r["ticker"], r["published"]) or r["rec_price"]
+
+
+def base_price(r: dict, closes: pd.DataFrame | None = None) -> tuple[float | None, str]:
     """這則推薦拿來算漲跌幅的「起算價」和它的計價單位，之後的現價／出場價必須是同一種單位：
     - 有完整期權合約代碼（可查 Yahoo 報價）：進場權利金（權利金）。
     - 純股票：進場價，沒寫就用推薦當下正股價（股價）。
     - 「股票＋期權」或抓不到合約代碼的期權：原文的進場價常是權利金，不能跟正股價相比，
       只能用推薦當下的正股價（正股）；沒有就算不出來。"""
+    rec = rec_px(r, closes) if closes is not None else r["rec_price"]
     if r["symbol"] != r["ticker"]:
         return r["entry_px"], "權利金"
     if r["kind"] == "股票":
-        return r["entry_px"] or r["rec_price"], "股價"
-    return r["rec_price"], "正股"
+        return r["entry_px"] or rec, "股價"
+    return rec, "正股"
 
 
 def attach_returns(rows: list[dict], closes: pd.DataFrame, quotes: dict[str, tuple[float, str]] | None = None) -> None:
@@ -280,7 +297,7 @@ def attach_returns(rows: list[dict], closes: pd.DataFrame, quotes: dict[str, tup
     期權合約抓不到報價（例如已到期或原文沒寫完整到期日）時，改用推薦當下與現在的正股價格，並標明「正股」。"""
     for i, r in enumerate(rows):
         r["change"], r["basis"], r["px"] = float("nan"), "", None
-        buy_px, unit = base_price(r)
+        buy_px, unit = base_price(r, closes)
         if is_buy(r["action"]):
             now_label = "最新收盤"
             quote = (quotes or {}).get(r["symbol"]) if unit == "權利金" else None
@@ -288,9 +305,9 @@ def attach_returns(rows: list[dict], closes: pd.DataFrame, quotes: dict[str, tup
                 now_px, now_label = quote[0], f"現在{quote[1]}"
             else:
                 now_px = close_on(closes, r["symbol"] if unit != "正股" else r["ticker"])
-            if not (buy_px and now_px) and unit == "權利金" and r["rec_price"]:
+            if not (buy_px and now_px) and unit == "權利金" and rec_px(r, closes):
                 # 期權抓不到報價：改用推薦當下與現在的正股價格（兩邊都是正股，才能相比）
-                buy_px, now_px, unit, now_label = r["rec_price"], close_on(closes, r["ticker"]), "正股", "最新收盤"
+                buy_px, now_px, unit, now_label = rec_px(r, closes), close_on(closes, r["ticker"]), "正股", "最新收盤"
             if buy_px and now_px:
                 r["change"] = (now_px - buy_px) / buy_px * 100
                 r["basis"] = f"進場 ${buy_px:,.2f} → {now_label} ${now_px:,.2f}（{unit}）"
@@ -304,13 +321,13 @@ def attach_returns(rows: list[dict], closes: pd.DataFrame, quotes: dict[str, tup
             continue
         b = ([x for x in earlier if x["symbol"] == r["symbol"]] or [x for x in earlier if x["site"] == r["site"]] or earlier)[-1]
         sym = b["symbol"]
-        buy_px, unit = base_price(b)
+        buy_px, unit = base_price(b, closes)
         if unit == "正股":  # 買進價是正股價，出場價也得是正股價（不能拿權利金限價來比）
-            exit_px = r["rec_price"] or close_on(closes, b["ticker"], r["published"])
+            exit_px = rec_px(r, closes) or close_on(closes, b["ticker"], r["published"])
         else:
             exit_px = r["entry_px"] or close_on(closes, sym, r["published"])
-        if not (buy_px and exit_px) and unit == "權利金" and b["rec_price"] and r["rec_price"]:
-            buy_px, exit_px, unit = b["rec_price"], r["rec_price"], "正股"
+        if not (buy_px and exit_px) and unit == "權利金" and rec_px(b, closes) and rec_px(r, closes):
+            buy_px, exit_px, unit = rec_px(b, closes), rec_px(r, closes), "正股"
         when = fmt_dt_taipei(b["published"])
         if buy_px and exit_px:
             r["change"] = (exit_px - buy_px) / buy_px * 100
