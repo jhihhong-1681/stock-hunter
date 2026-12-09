@@ -55,7 +55,23 @@ function readStatuses_() {
   try { return JSON.parse(statusFile_().getBlob().getDataAsString('UTF-8')) || {}; } catch (err) { return {}; }
 }
 
+// 職缺分頁的狀態（未處理／有興趣／已投遞／不要）另外存在 _job_status.json，跟標的總表、Hunting 清單完全分開。
+// 內容：{ "<職缺id>": { status, updatedAtUtc }, ... }
+const JOB_STATUS_FILE = '_job_status.json';
+const JOB_STATUS_VALUES = ['未處理', '有興趣', '已投遞', '不要'];
+
+function jobStatusFile_() {
+  const folder = DriveApp.getFolderById(FOLDER_ID);
+  const it = folder.getFilesByName(JOB_STATUS_FILE);
+  return it.hasNext() ? it.next() : folder.createFile(JOB_STATUS_FILE, '{}', 'application/json');
+}
+
+function readJobStatuses_() {
+  try { return JSON.parse(jobStatusFile_().getBlob().getDataAsString('UTF-8')) || {}; } catch (err) { return {}; }
+}
+
 // POST ?key=...&action=setStatus&id=<紀錄id>&status=已進場 → { ok: true }
+// POST ?key=...&action=setJobStatus&id=<職缺id>&status=有興趣 → { ok: true }
 // （參數放網址或 JSON body 都可以；網址參數比較穩，body 當備援）
 function doPost(e) {
   const p = e.parameter || {};
@@ -63,6 +79,22 @@ function doPost(e) {
   let body = {};
   try { body = JSON.parse((e.postData && e.postData.contents) || '{}') || {}; } catch (err) { body = {}; }
   const action = p.action || body.action, id = p.id || body.id, status = p.status || body.status;
+  if (action === 'setJobStatus') {
+    if (!/^[\w-]{1,80}$/.test(id || '')) return json_({ error: 'bad id', got: String(id) });
+    if (JOB_STATUS_VALUES.indexOf(status) < 0) return json_({ error: 'bad status', got: String(status) });
+    const jlock = LockService.getScriptLock();
+    jlock.waitLock(20000);
+    try {
+      const jfile = jobStatusFile_();
+      const jall = readJobStatuses_();
+      if (status === '未處理') delete jall[id];
+      else jall[id] = { status: status, updatedAtUtc: new Date().toISOString() };
+      jfile.setContent(JSON.stringify(jall));
+    } finally {
+      jlock.releaseLock();
+    }
+    return json_({ ok: true });
+  }
   if (action !== 'setStatus') return json_({ error: 'bad action', got: String(action) });
   if (!/^[\w-]{1,64}$/.test(id || '')) return json_({ error: 'bad id', got: String(id) });
   if (STATUS_VALUES.indexOf(status) < 0) return json_({ error: 'bad status', got: String(status) });
@@ -80,13 +112,38 @@ function doPost(e) {
   return json_({ ok: true });
 }
 
+// 職缺排程（本機每週一、四）寫的檔案：jobs__YYYY-MM-DD__HHMM.json，檔名不是日期開頭，不會混進監控紀錄。
+// 回傳最近 limit 個（預設 40，新到舊）。
+function jobFiles_(limit) {
+  const files = [];
+  const it = DriveApp.getFolderById(FOLDER_ID).getFiles();
+  while (it.hasNext()) {
+    const f = it.next();
+    if (/^jobs__/.test(f.getName())) files.push(f);
+  }
+  files.sort(function (a, b) { return a.getName() < b.getName() ? 1 : -1; });
+  return files.slice(0, limit);
+}
+
 // GET ?key=...&action=list          → { dates: ["2026-09-24", ...] }（新到舊）
 // GET ?key=...&action=get&dates=a,b → { days: { "2026-09-24": [檔案內容, ...], ... } }
 // GET ?key=...&action=status        → { statuses: { "<紀錄id>": { status, updatedAtUtc }, ... } }
+// GET ?key=...&action=jobs          → { files: [{ name, data }, ...] }（新到舊）
+// GET ?key=...&action=jobStatus     → { statuses: { "<職缺id>": { status, updatedAtUtc }, ... } }
 function doGet(e) {
   const p = e.parameter || {};
   if (!authorized_(p.key)) return json_({ error: 'unauthorized' });
   if (p.action === 'status') return json_({ statuses: readStatuses_() });
+  if (p.action === 'jobStatus') return json_({ statuses: readJobStatuses_() });
+  if (p.action === 'jobs') {
+    const jf = jobFiles_(Math.min(Number(p.limit) || 40, 200));
+    const jt = readCached_(jf);
+    return json_({ files: jf.map(function (f) {
+      let data = null;
+      try { data = JSON.parse(jt[f.getId()]); } catch (err) { data = null; }
+      return { name: f.getName(), data: data };
+    }).filter(function (x) { return x.data; }) });
+  }
   const byDate = filesByDate_();
   if (p.action === 'list') {
     return json_({ dates: Object.keys(byDate).sort().reverse() });

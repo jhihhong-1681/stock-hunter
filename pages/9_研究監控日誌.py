@@ -15,8 +15,10 @@ load_css()
 import importlib
 from utils import pending_orders as po
 from utils import hunting as hunt
+from utils import job_board as jobs
 importlib.reload(po)
-importlib.reload(hunt)   # Streamlit Cloud 部署後舊模組會留在快取裡，缺新函式就 AttributeError（同交易系統頁的做法）
+importlib.reload(hunt)
+importlib.reload(jobs)   # Streamlit Cloud 部署後舊模組會留在快取裡，缺新函式就 AttributeError（同交易系統頁的做法）
 st.title("📰 研究監控日誌")
 
 # 付費電子報內容只存在阿紘的私人 Google Drive 資料夾，這個 app 的 repo 是公開的，所以：
@@ -342,6 +344,88 @@ def fmt_dt_taipei(iso: str, fmt: str = "%m/%d %H:%M") -> str:
         return datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(TAIPEI).strftime(fmt)
     except ValueError:
         return iso
+
+
+# ── 💼 職缺（本機排程每週一、四找的職缺，資料與狀態都在研究監控日誌的私人 Drive 資料夾）──
+@st.cache_data(ttl=600, show_spinner=False)
+def load_job_files() -> list[dict]:
+    from utils.research_log import _call
+    return _call({"action": "jobs", "limit": 60})["files"]
+
+
+@st.cache_data(ttl=30, show_spinner=False)
+def load_job_statuses() -> dict[str, dict]:
+    from utils.research_log import _call
+    return _call({"action": "jobStatus"})["statuses"]
+
+
+def render_jobs() -> None:
+    try:
+        with st.spinner("讀取職缺中…"):
+            files = load_job_files()
+    except Exception as e:
+        st.error(f"讀取職缺失敗：{e}（Apps Script 中繼還沒更新到有職缺功能的版本時，會出現這個錯誤）")
+        return
+    ran, sources = jobs.latest_sources(files)
+    rows = jobs.merge_jobs(files)
+    if ran:
+        src = "　".join(f"{'✅' if s.get('ok') else '⚠️'} {esc(s.get('name'))} {s.get('kept', 0)}/{s.get('found', 0)}" for s in sources)
+        st.caption(f"最近一次搜尋：{fmt_dt_taipei(ran)} 台北 · 每週一、四 08:30 自動搜尋近 14 天的職缺　{src}")
+    if not rows:
+        st.info("還沒有職缺資料。排程每週一、四早上執行一次。")
+        return
+
+    try:
+        statuses = load_job_statuses()
+    except Exception as e:
+        statuses = {}
+        st.warning(f"讀取職缺狀態失敗：{e}")
+
+    f1, f2, f3 = st.columns([2, 3, 3])
+    min_star = f1.selectbox("最低星等", [1, 2, 3, 4, 5], index=2, format_func=lambda x: f"{x} 星以上")
+    show_status = f2.multiselect("狀態", jobs.STATUSES, default=["未處理", "有興趣", "已投遞"])
+    kw = f3.text_input("搜尋公司／職稱", "")
+
+    for j in rows:
+        j["_status"] = (statuses.get(j["id"]) or {}).get("status", "未處理")
+    shown = [
+        j for j in rows
+        if (j.get("stars") or 0) >= min_star and j["_status"] in show_status
+        and (not kw or kw.lower() in f"{j.get('company')} {j.get('title')}".lower())
+    ]
+    shown.sort(key=lambda j: (j.get("stars") or 0, j.get("foundOn") or ""), reverse=True)
+    st.markdown(f"共 {len(rows)} 筆，顯示 {len(shown)} 筆")
+
+    for j in shown:
+        n = max(0, min(5, int(j.get("stars") or 0)))
+        sal = j.get("salary") or "未寫薪資"
+        if j.get("salaryNegotiable") and "面議" not in sal:
+            sal += "（面議）"
+        meta = " · ".join(x for x in [
+            j.get("location"), j.get("workMode"), sal, j.get("experience"), j.get("market"), j.get("role"),
+            f"英文：{j['english']}" if j.get("english") else None,
+            f"證照：{j['licenses']}" if j.get("licenses") else None,
+        ] if x)
+        with st.container(border=True):
+            c1, c2 = st.columns([5, 1.3])
+            c1.markdown(
+                f"<span style='color:#f0c37e'>{'★' * n}{'☆' * (5 - n)}</span>　"
+                f"<b><a href='{esc(j.get('url'))}' target='_blank'>{esc(j.get('title'))}</a></b>　{esc(j.get('company'))}<br>"
+                f"<span class='rl-price'>{esc(meta)}</span><br>"
+                f"<span class='rl-summary'>{esc(j.get('reason'))}</span><br>"
+                f"<span class='rl-price'>{esc(j.get('source'))} · 刊登 {esc(j.get('postedAt') or '—')} · 找到 {esc(j.get('foundOn'))}</span>",
+                unsafe_allow_html=True,
+            )
+            cur = j["_status"]
+            new = c2.selectbox("狀態", jobs.STATUSES, index=jobs.STATUSES.index(cur) if cur in jobs.STATUSES else 0,
+                               key=f"jobst_{j['id']}", label_visibility="collapsed")
+            if new != cur:
+                try:
+                    jobs.set_status(API_URL, API_KEY, j["id"], new)
+                    load_job_statuses.clear()
+                    st.rerun()
+                except Exception as e:
+                    st.error(f"更新狀態失敗：{e}")
 
 
 # ── Hunting（準備下單清單）──────────────────────────────────
@@ -815,12 +899,14 @@ if not dates:
     st.stop()
 
 v1, v2 = st.columns([4, 1])
-view = v1.radio("檢視", ["📋 監控日誌", "🎯 標的總表"], horizontal=True, label_visibility="collapsed")
+view = v1.radio("檢視", ["📋 監控日誌", "🎯 標的總表", "💼 職缺"], horizontal=True, label_visibility="collapsed")
 if v2.button("🔄 重新整理"):
     st.cache_data.clear()
     st.rerun()
 
-if view == "🎯 標的總表":
+if view == "💼 職缺":
+    render_jobs()
+elif view == "🎯 標的總表":
     render_positions(dates)
 else:
     hl, hr = st.columns([3, 2], gap="medium")
