@@ -1,4 +1,4 @@
-"""研究監控日誌「💼 職缺」分頁：本機排程（每週一、四）找到的職缺。
+"""「尋找職缺」頁（pages/13_尋找職缺.py）：本機排程（每週一、四）找到的職缺。
 
 資料：排程用 Google Drive 連接器在研究監控日誌的私人資料夾寫 jobs__<日期>__<時間>.json，
 經 scripts/research_log_relay.gs 的 action=jobs 讀取（網址、金鑰只在 Streamlit secrets）。
