@@ -553,5 +553,10 @@ window.TRADES = [
   { date: "2026-12-03", time: "11:03:02", side: "Sell Close", symbol: "SNDK", type: "option", description: "SNDK 12/04/2026 100.00 Call", qty: 2, price: 3 },
   { date: "2026-12-03", time: "12:43:44", side: "Sell Close", symbol: "SNDK", type: "option", description: "SNDK 12/04/2026 100.00 Call", qty: 2, price: 4 },
   { date: "2026-12-07", time: "11:16:00", side: "買進", symbol: "MDB", type: "stock", description: null, qty: 3, price: 261 },
-  { date: "2026-12-07", time: "14:49:35", side: "Buy Open", symbol: "CIEN", type: "option", description: "CIEN 12/11/2026 300.00 Call", qty: 1, price: 7 }
+  { date: "2026-12-07", time: "14:49:35", side: "Buy Open", symbol: "CIEN", type: "option", description: "CIEN 12/11/2026 300.00 Call", qty: 1, price: 7 },
+  { date: "2026-12-08", time: "09:32:39", side: "買進", symbol: "VSAT", type: "stock", description: null, qty: 8, price: 71 },
+  { date: "2026-12-08", time: "11:44:27", side: "Sell Close", symbol: "XOM", type: "option", description: "XOM 12/18/2026 170.00 Call", qty: 1, price: 0.86 },
+  { date: "2026-12-08", time: "12:00:01", side: "Buy Open", symbol: "ANT", type: "option", description: "ANT 12/18/2026 100.00 Put", qty: 1, price: 2 },
+  { date: "2026-12-08", time: "12:02:15", side: "Buy Open", symbol: "SNPS", type: "option", description: "SNPS 12/11/2026 500.00 Call", qty: 2, price: 0.6 },
+  { date: "2026-12-08", time: "12:03:16", side: "Buy Open", symbol: "FIVN", type: "option", description: "FIVN 04/16/2027 27.50 Call", qty: 1, price: 4.3 }
 ];
