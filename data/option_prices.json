@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-09T06:57:14+00:00",
- "asof": "2026-12-08",
+ "generated": "2026-12-10T10:37:22+00:00",
+ "asof": "2026-12-09",
  "note": "價格＝每股權利金（USD），來源 yfinance；source: last=成交價, mid=買賣中間值, last_stale=成交價但已過時",
  "by_date": {
   "2026-11-12": {
@@ -2829,6 +2829,197 @@
     "bid": null,
     "ask": null,
     "lastTrade": "2026-12-08",
+    "stale": false
+   }
+  },
+  "2026-12-09": {
+   "CLSK|CLSK 12/18/26 10 Call": {
+    "price": 0.01,
+    "source": "last",
+    "last": 0.01,
+    "bid": null,
+    "ask": null,
+    "lastTrade": "2026-12-09",
+    "stale": false
+   },
+   "PLAB|PLAB 01/15/27 22.5 Call": {
+    "price": 0.4,
+    "source": "last",
+    "last": 0.4,
+    "bid": null,
+    "ask": null,
+    "lastTrade": "2026-12-09",
+    "stale": false
+   },
+   "SPCX|SPCX 01/15/27 180 Call": {
+    "price": 0.68,
+    "source": "last",
+    "last": 0.68,
+    "bid": null,
+    "ask": null,
+    "lastTrade": "2026-12-09",
+    "stale": false
+   },
+   "CIEN|CIEN 12/11/26 300 Call": {
+    "price": 4.86,
+    "source": "last",
+    "last": 4.86,
+    "bid": null,
+    "ask": null,
+    "lastTrade": "2026-12-09",
+    "stale": false
+   },
+   "RKT|RKT 03/19/27 13 Call": {
+    "price": 3.1,
+    "source": "last",
+    "last": 3.1,
+    "bid": null,
+    "ask": null,
+    "lastTrade": "2026-12-09",
+    "stale": false
+   },
+   "VZ|VZ 01/15/27 40 Call": {
+    "price": 8.45,
+    "source": "last",
+    "last": 8.45,
+    "bid": null,
+    "ask": null,
+    "lastTrade": "2026-12-09",
+    "stale": false
+   },
+   "BMNR|BMNR 01/15/27 20 Call": {
+    "price": 0.11,
+    "source": "last",
+    "last": 0.11,
+    "bid": null,
+    "ask": null,
+    "lastTrade": "2026-12-09",
+    "stale": false
+   },
+   "FIVN|FIVN 04/16/27 27.5 Call": {
+    "price": 3.7,
+    "source": "last",
+    "last": 3.7,
+    "bid": null,
+    "ask": null,
+    "lastTrade": "2026-12-09",
+    "stale": false
+   },
+   "SRPT|SRPT 12/18/26 17.5 Call": {
+    "price": 0.15,
+    "source": "last",
+    "last": 0.15,
+    "bid": null,
+    "ask": null,
+    "lastTrade": "2026-12-09",
+    "stale": false
+   },
+   "KGC|KGC 01/15/27 20 Call": {
+    "price": 1.23,
+    "source": "last",
+    "last": 1.23,
+    "bid": null,
+    "ask": null,
+    "lastTrade": "2026-12-09",
+    "stale": false
+   },
+   "XLI|XLI 01/15/2027 185 Call": {
+    "price": 0.395,
+    "source": "mid",
+    "last": 0.51,
+    "bid": 0.2,
+    "ask": 0.59,
+    "lastTrade": "2026-12-04",
+    "stale": true
+   },
+   "RCAT|RCAT 01/15/27 10 Call": {
+    "price": 0.01,
+    "source": "last",
+    "last": 0.01,
+    "bid": null,
+    "ask": null,
+    "lastTrade": "2026-12-09",
+    "stale": false
+   },
+   "RIOT|RIOT 12/18/26 25 Call": {
+    "price": 0.06,
+    "source": "last",
+    "last": 0.06,
+    "bid": null,
+    "ask": null,
+    "lastTrade": "2026-12-09",
+    "stale": false
+   },
+   "NVTS|NVTS 01/15/27 9 Call": {
+    "price": 0.3,
+    "source": "last",
+    "last": 0.3,
+    "bid": null,
+    "ask": null,
+    "lastTrade": "2026-12-09",
+    "stale": false
+   },
+   "ANT|ANT 12/18/26 100 Put": {
+    "price": 1.05,
+    "source": "last",
+    "last": 1.05,
+    "bid": null,
+    "ask": null,
+    "lastTrade": "2026-12-09",
+    "stale": false
+   },
+   "OXY|OXY 01/15/27 60 Call": {
+    "price": 0.34,
+    "source": "last",
+    "last": 0.34,
+    "bid": null,
+    "ask": null,
+    "lastTrade": "2026-12-09",
+    "stale": false
+   },
+   "WMT|WMT 12/18/26 125 Put": {
+    "price": 1.6,
+    "source": "last",
+    "last": 1.6,
+    "bid": null,
+    "ask": null,
+    "lastTrade": "2026-12-09",
+    "stale": false
+   },
+   "CE|CE 12/18/26 55 Call": {
+    "price": 0.08,
+    "source": "last",
+    "last": 0.08,
+    "bid": null,
+    "ask": null,
+    "lastTrade": "2026-12-09",
+    "stale": false
+   },
+   "SNPS|SNPS 12/11/26 500 Call": {
+    "price": 0.4,
+    "source": "last",
+    "last": 0.4,
+    "bid": null,
+    "ask": null,
+    "lastTrade": "2026-12-09",
+    "stale": false
+   },
+   "WULF|WULF 01/15/27 18 Call": {
+    "price": 0.1,
+    "source": "last",
+    "last": 0.1,
+    "bid": null,
+    "ask": null,
+    "lastTrade": "2026-12-09",
+    "stale": false
+   },
+   "RGTI|RGTI 12/18/26 9 Put": {
+    "price": 0.12,
+    "source": "last",
+    "last": 0.12,
+    "bid": null,
+    "ask": null,
+    "lastTrade": "2026-12-09",
     "stale": false
    }
   }
