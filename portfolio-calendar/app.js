@@ -1031,6 +1031,7 @@ const THEME_MAP = {
   SDGR: "生技-AI藥物研發",
   MBOT: "醫療器材",
   PACB: "醫療器材",
+  PODD: "醫療器材",
   NU: "數位銀行",
   SOFI: "數位銀行",
   HOOD: "線上券商",
