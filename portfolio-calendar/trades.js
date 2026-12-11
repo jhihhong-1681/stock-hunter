@@ -558,5 +558,13 @@ window.TRADES = [
   { date: "2026-12-08", time: "11:44:27", side: "Sell Close", symbol: "XOM", type: "option", description: "XOM 12/18/2026 170.00 Call", qty: 1, price: 0.86 },
   { date: "2026-12-08", time: "12:00:01", side: "Buy Open", symbol: "ANT", type: "option", description: "ANT 12/18/2026 100.00 Put", qty: 1, price: 2 },
   { date: "2026-12-08", time: "12:02:15", side: "Buy Open", symbol: "SNPS", type: "option", description: "SNPS 12/11/2026 500.00 Call", qty: 2, price: 0.6 },
-  { date: "2026-12-08", time: "12:03:16", side: "Buy Open", symbol: "FIVN", type: "option", description: "FIVN 04/16/2027 27.50 Call", qty: 1, price: 4.3 }
+  { date: "2026-12-08", time: "12:03:16", side: "Buy Open", symbol: "FIVN", type: "option", description: "FIVN 04/16/2027 27.50 Call", qty: 1, price: 4.3 },
+  { date: "2026-12-10", time: "12:05:00", side: "賣出", symbol: "NU", type: "stock", description: null, qty: 50, price: 12.5 },
+  { date: "2026-12-10", time: "12:30:40", side: "賣出", symbol: "AMBQ", type: "stock", description: null, qty: 10, price: 43.7 },
+  { date: "2026-12-10", time: "12:30:41", side: "賣出", symbol: "SOXL", type: "stock", description: null, qty: 16, price: 33 },
+  { date: "2026-12-10", time: "13:04:48", side: "賣出", symbol: "PODD", type: "stock", description: null, qty: 4, price: 133 },
+  { date: "2026-12-10", time: "13:07:14", side: "賣出", symbol: "BA", type: "stock", description: null, qty: 4, price: 158 },
+  { date: "2026-12-10", time: "13:25:41", side: "賣出", symbol: "BWXT", type: "stock", description: null, qty: 5, price: 128 },
+  { date: "2026-12-10", time: "13:51:35", side: "賣出", symbol: "GOOGL", type: "stock", description: null, qty: 3, price: 273 },
+  { date: "2026-12-10", time: "14:43:07", side: "賣出", symbol: "FVRR", type: "stock", description: null, qty: 70, price: 7.21 }
 ];
