@@ -3331,5 +3331,47 @@ window.POSITIONS_HISTORY = {
       {symbol: "RGTI", name: "RGTI 12/18/26 9 Put", pl: -1705.0, realized: null}
     ],
     totals: { cash: 242302, invested: 998318, realizedPL: 292905 }
+  },
+  "2026-12-11": {
+    positions: [
+      {symbol: "SNPS", name: "SNPS 12/11/26 500 Call", pl: 0, realized: -3720.0},
+      {symbol: "ASTS", name: "AST Spacemobile", pl: -97822.67, realized: null},
+      {symbol: "SMR", name: "NuScale Power", pl: -73875.26, realized: -106338.51},
+      {symbol: "RKLB", name: "Rocket Lab Corporation", pl: -21563.6, realized: 28585.1},
+      {symbol: "MP", name: "MP Materials", pl: -23921.0, realized: -9693.7},
+      {symbol: "TSM", name: "Taiwan Semiconductor", pl: -6513.72, realized: null},
+      {symbol: "NVDA", name: "Nvidia", pl: -8904.13, realized: null},
+      {symbol: "VIAV", name: "Viavi Solutions", pl: -7957.7, realized: null},
+      {symbol: "NBIL", name: "2X Long NBIS", pl: -19762.5, realized: null},
+      {symbol: "VPG", name: "Vishay Precision Group", pl: -17175.24, realized: -8410.92},
+      {symbol: "UUUU", name: "Energy Fuels", pl: -25592.05, realized: -12827.8},
+      {symbol: "FCX", name: "Freeport-McMoRan", pl: -4398.9, realized: null},
+      {symbol: "MDB", name: "MongoDB", pl: -810.96, realized: null},
+      {symbol: "VRT", name: "Vertiv Holding", pl: -460.04, realized: 83750.22},
+      {symbol: "MRCY", name: "Mercury Systems", pl: -722.3, realized: null},
+      {symbol: "HL", name: "Hecla Mining Company", pl: -480.5, realized: null},
+      {symbol: "VSAT", name: "ViaSat Inc.", pl: -1666.56, realized: null},
+      {symbol: "SNDK", name: "Sandisk", pl: -634.26, realized: null},
+      {symbol: "CLSK", name: "CLSK 12/18/26 10 Call", pl: -28458, realized: null},
+      {symbol: "PLAB", name: "PLAB 01/15/27 22.5 Call", pl: -16120, realized: null},
+      {symbol: "SPCX", name: "SPCX 01/15/27 180 Call", pl: -21979, realized: null},
+      {symbol: "RKT", name: "RKT 03/19/27 13 Call", pl: 3100, realized: null},
+      {symbol: "VZ", name: "VZ 01/15/27 40 Call", pl: 8680, realized: null},
+      {symbol: "BMNR", name: "BMNR 01/15/27 20 Call", pl: -16585, realized: null},
+      {symbol: "FIVN", name: "FIVN 04/16/27 27.5 Call", pl: -4340, realized: null},
+      {symbol: "SRPT", name: "SRPT 12/18/26 17.5 Call", pl: -11625, realized: null},
+      {symbol: "KGC", name: "KGC 01/15/27 20 Call", pl: -7533, realized: null},
+      {symbol: "XLI", name: "XLI 01/15/2027 185 Call", pl: -7843, realized: null},
+      {symbol: "RCAT", name: "RCAT 01/15/27 10 Call", pl: -7130, realized: null},
+      {symbol: "RIOT", name: "RIOT 12/18/26 25 Call", pl: -7130, realized: null},
+      {symbol: "NVTS", name: "NVTS 01/15/27 9 Call", pl: -6107, realized: null},
+      {symbol: "ANT", name: "ANT 12/18/26 100 Put", pl: -4495, realized: null},
+      {symbol: "OXY", name: "OXY 01/15/27 60 Call", pl: -5146, realized: null},
+      {symbol: "WMT", name: "WMT 12/18/26 125 Put", pl: 1488, realized: null},
+      {symbol: "CE", name: "CE 12/18/26 55 Call", pl: -4030, realized: null},
+      {symbol: "WULF", name: "WULF 01/15/27 18 Call", pl: -2108, realized: null},
+      {symbol: "RGTI", name: "RGTI 12/18/26 9 Put", pl: -1612, realized: null}
+    ],
+    totals: { cash: 242302, invested: 994598, realizedPL: 289185 }
   }
 };
