@@ -999,6 +999,7 @@ const THEME_MAP = {
   FIVN: "數據與AI軟體",
   ANT: "數據與AI軟體",
   SNPS: "數據與AI軟體",
+  ORCL: "企業IT與混合雲",
   SOUN: "數據與AI軟體",
   IBM: "企業IT與混合雲",
   MSFL: "大型科技",
