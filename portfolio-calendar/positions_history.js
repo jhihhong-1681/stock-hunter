@@ -3459,6 +3459,6 @@ window.POSITIONS_HISTORY = {
       {symbol: "RGTI", name: "RGTI 12/18/26 9 Put", pl: -1891.0, realized: null},
       {symbol: "MCD", name: "MCD 01/15/2027 310 Call", pl: -93.0, realized: null}
     ],
-    totals: { cash: 196002, invested: 1035565, realizedPL: 285672 }
+    totals: { cash: 196002, invested: 1037425, realizedPL: 285672 }
   }
 };

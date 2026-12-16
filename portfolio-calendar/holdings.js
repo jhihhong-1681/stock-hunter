@@ -3,7 +3,7 @@
 // 但它們的已實現損益仍計入 totals.realizedPL。
 window.HOLDINGS = {
   asOf: "2026-12-15",
-  totals: {invested: 1035565, value: 563582, unrealizedPL: -471983, unrealizedPct: -45.58, realizedPL: 285672, cash: 196002, totalAssets: 759584},
+  totals: {invested: 1037425, value: 565349, unrealizedPL: -472076, unrealizedPct: -45.5, realizedPL: 285672, cash: 196002, totalAssets: 761351},
   positions: [
     {symbol: "ASTS", name: "AST Spacemobile", shares: 73, avgCost: 67.14, price: 22.98, invested: 151931, value: 52004, pl: -99927.26, pct: -65.8, realized: null},
     {symbol: "SMR", name: "NuScale Power", shares: 95, avgCost: 27.82, price: 2.72, invested: 81945, value: 8010, pl: -73934.16, pct: -90.2, realized: -106338.51},
