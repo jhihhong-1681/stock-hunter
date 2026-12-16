@@ -21,10 +21,10 @@
    ],
    "shares": 46,
    "cost_ntd": 50469.53337728119,
-   "last_px": 35.75,
+   "last_px": 35.25,
    "name": "Karman Holdings Inc.",
-   "score": 61.6,
-   "target": 77311,
+   "score": 61.9,
+   "target": 83835,
    "sector": "Industrials",
    "opened": "2026-10-21",
    "peak": 35.75
@@ -40,10 +40,10 @@
    ],
    "shares": 19,
    "cost_ntd": 22892.221249999995,
-   "last_px": 65.98999786376953,
+   "last_px": 67.76000213623047,
    "name": "Liquidia Corporation",
-   "score": 65.0,
-   "target": 117138,
+   "score": 64.3,
+   "target": 112995,
    "sector": "Healthcare",
    "opened": "2026-10-21",
    "peak": 65.98999786376953
@@ -59,10 +59,10 @@
    ],
    "shares": 55,
    "cost_ntd": 18212.724097642895,
-   "last_px": 9.0600004196167,
+   "last_px": 9.229999542236328,
    "name": "Equinox Gold Corp.",
    "score": 63.5,
-   "target": 99567,
+   "target": 103275,
    "sector": "Basic Materials",
    "opened": "2026-10-21",
    "peak": 12.09000015258789
@@ -78,10 +78,10 @@
    ],
    "shares": 25,
    "cost_ntd": 15616.459368610382,
-   "last_px": 21.1299991607666,
+   "last_px": 21.270000457763672,
    "name": "Allied Gold Corporation",
    "score": 56.6,
-   "target": 58569,
+   "target": 60750,
    "sector": "Basic Materials",
    "opened": "2026-10-21",
    "peak": 23.530000686645508
@@ -103,10 +103,10 @@
    ],
    "shares": 189,
    "cost_ntd": 57161.99380368709,
-   "last_px": 10.329999923706055,
+   "last_px": 10.229999542236328,
    "name": "MINISO Group Holding Limited",
-   "score": 63.0,
-   "target": 79923,
+   "score": 62.3,
+   "target": 74343,
    "sector": "Consumer Cyclical",
    "opened": "2026-10-21",
    "peak": 10.329999923706055
@@ -128,10 +128,10 @@
    ],
    "shares": 48,
    "cost_ntd": 48274.993531711574,
-   "last_px": 31.549999237060547,
+   "last_px": 31.479999542236328,
    "name": "Clearway Energy, Inc.",
    "score": 63.6,
-   "target": 85917,
+   "target": 87583,
    "sector": "Utilities",
    "opened": "2026-10-21",
    "peak": 33.500201530456536
@@ -153,10 +153,10 @@
    ],
    "shares": 73,
    "cost_ntd": 76397.3681646347,
-   "last_px": 31.420000076293945,
+   "last_px": 30.68000030517578,
    "name": "General Mills, Inc.",
    "score": 68.5,
-   "target": 134869,
+   "target": 137484,
    "sector": "Consumer Defensive",
    "opened": "2026-10-21",
    "peak": 34.001701530456536
@@ -181,7 +181,7 @@
    "last_px": 367.9800109863281,
    "name": "Talen Energy Corporation",
    "score": 59.6,
-   "target": 58569,
+   "target": 60750,
    "sector": "Utilities",
    "opened": "2026-10-26",
    "peak": 372.3437010192871
@@ -202,10 +202,10 @@
    ],
    "shares": 271,
    "cost_ntd": 85724.95384712217,
-   "last_px": 10.210000038146973,
+   "last_px": 10.039999961853027,
    "name": "Harmonic Inc.",
-   "score": 66.1,
-   "target": 130023,
+   "score": 64.4,
+   "target": 114210,
    "sector": "Technology",
    "opened": "2026-10-27",
    "peak": 11.09000015258789
@@ -232,10 +232,10 @@
    ],
    "shares": 15,
    "cost_ntd": 76412.60129600525,
-   "last_px": 145.41000366210938,
+   "last_px": 142.69000244140625,
    "name": "Silicon Motion Technology Corporation",
-   "score": 68.7,
-   "target": 160479,
+   "score": 68.4,
+   "target": 162810,
    "sector": "Technology",
    "opened": "2026-11-11",
    "peak": 160.4298469390869
@@ -1000,14 +1000,14 @@
   },
   {
    "date": "2026-12-15",
-   "equity": 1002363,
+   "equity": 998033,
    "cash": 514507,
-   "invested": 487856,
-   "day_pnl": 0,
-   "day_ret": 0.0,
-   "spy": 902133,
-   "spy_day_ret": -0.0,
-   "unrealized": 3039,
+   "invested": 483526,
+   "day_pnl": -4330,
+   "day_ret": -0.00432,
+   "spy": 890672,
+   "spy_day_ret": -0.0127,
+   "unrealized": -1291,
    "realized": -676
   }
  ],
@@ -4538,64 +4538,64 @@
      "symbol": "KRMN",
      "kind": "成長型",
      "shares": 46,
-     "price": 35.75,
-     "value": 50980,
-     "ret": 0.0101,
-     "day_ret": 0.0
+     "price": 35.25,
+     "value": 50266,
+     "ret": -0.004,
+     "day_ret": -0.014
     },
     {
      "symbol": "LQDA",
      "kind": "成長型",
      "shares": 19,
-     "price": 65.98999786376953,
-     "value": 38868,
-     "ret": 0.6979,
-     "day_ret": 0.0
+     "price": 67.76000213623047,
+     "value": 39911,
+     "ret": 0.7434,
+     "day_ret": 0.0268
     },
     {
      "symbol": "EQX",
      "kind": "成長型",
      "shares": 55,
-     "price": 9.0600004196167,
-     "value": 15447,
-     "ret": -0.1518,
-     "day_ret": 0.0
+     "price": 9.229999542236328,
+     "value": 15737,
+     "ret": -0.1359,
+     "day_ret": 0.0188
     },
     {
      "symbol": "AAUC",
      "kind": "成長型",
      "shares": 25,
-     "price": 21.1299991607666,
-     "value": 16376,
-     "ret": 0.0486,
-     "day_ret": 0.0
+     "price": 21.270000457763672,
+     "value": 16484,
+     "ret": 0.0556,
+     "day_ret": 0.0066
     },
     {
      "symbol": "MNSO",
      "kind": "成熟型",
      "shares": 189,
-     "price": 10.329999923706055,
-     "value": 60523,
-     "ret": 0.0588,
-     "day_ret": 0.0
+     "price": 10.229999542236328,
+     "value": 59938,
+     "ret": 0.0486,
+     "day_ret": -0.0097
     },
     {
      "symbol": "CWEN",
      "kind": "成熟型",
      "shares": 48,
-     "price": 31.549999237060547,
-     "value": 46946,
-     "ret": -0.0275,
-     "day_ret": 0.0
+     "price": 31.479999542236328,
+     "value": 46842,
+     "ret": -0.0297,
+     "day_ret": -0.0022
     },
     {
      "symbol": "GIS",
      "kind": "成熟型",
      "shares": 73,
-     "price": 31.420000076293945,
-     "value": 71103,
-     "ret": -0.0693,
-     "day_ret": 0.0
+     "price": 30.68000030517578,
+     "value": 69429,
+     "ret": -0.0912,
+     "day_ret": -0.0236
     },
     {
      "symbol": "TLN",
@@ -4610,19 +4610,19 @@
      "symbol": "HLIT",
      "kind": "成長型",
      "shares": 271,
-     "price": 10.210000038146973,
-     "value": 85774,
-     "ret": 0.0006,
-     "day_ret": 0.0
+     "price": 10.039999961853027,
+     "value": 84346,
+     "ret": -0.0161,
+     "day_ret": -0.0167
     },
     {
      "symbol": "SIMO",
      "kind": "成長型",
      "shares": 15,
-     "price": 145.41000366210938,
-     "value": 67616,
-     "ret": -0.1151,
-     "day_ret": 0.0
+     "price": 142.69000244140625,
+     "value": 66351,
+     "ret": -0.1317,
+     "day_ret": -0.0187
     }
    ]
   }
@@ -4935,7 +4935,7 @@
   },
   {
    "date": "2026-12-15",
-   "summary": "當日損益 NT$+0（+0.00%），SPY -0.00%；淨值 NT$1,002,363，持股 10 檔",
+   "summary": "當日損益 NT$-4,330（-0.43%），SPY -1.27%；淨值 NT$998,033，持股 10 檔",
    "actions": [
     "今天沒有調整"
    ]
@@ -4943,29 +4943,29 @@
  ],
  "spy_start": 773.0900268554688,
  "last_date": "2026-12-15",
- "generated": "2026-12-16T02:57:24+00:00",
+ "generated": "2026-12-16T17:58:18+00:00",
  "attribution": {
   "asof": "2026-12-15",
-  "account_ret": 0.0024,
-  "holdings_ret": 0.0117,
-  "spy_ret": -0.0979,
-  "spy_same_deploy_ret": -0.0319,
-  "deploy_now": 0.487,
+  "account_ret": -0.002,
+  "holdings_ret": 0.0027,
+  "spy_ret": -0.1093,
+  "spy_same_deploy_ret": -0.0379,
+  "deploy_now": 0.484,
   "deploy_avg": 0.299,
   "top_contrib": {
    "symbol": "LQDA",
-   "pnl": 15976
+   "pnl": 17018
   },
-  "total_pnl": 2362,
-  "ret_ex_top": -0.0136,
+  "total_pnl": -1968,
+  "ret_ex_top": -0.019,
   "contrib": [
    {
     "symbol": "LQDA",
-    "pnl": 15976
+    "pnl": 17018
    },
    {
     "symbol": "MNSO",
-    "pnl": 3361
+    "pnl": 2776
    },
    {
     "symbol": "ADAM",
@@ -4977,7 +4977,7 @@
    },
    {
     "symbol": "AAUC",
-    "pnl": 759
+    "pnl": 868
    },
    {
     "symbol": "TLN",
@@ -4985,35 +4985,35 @@
    },
    {
     "symbol": "KRMN",
-    "pnl": 510
-   },
-   {
-    "symbol": "HLIT",
-    "pnl": 49
+    "pnl": -203
    },
    {
     "symbol": "NTST",
     "pnl": -339
    },
    {
+    "symbol": "HLIT",
+    "pnl": -1379
+   },
+   {
     "symbol": "CWEN",
-    "pnl": -1329
+    "pnl": -1433
+   },
+   {
+    "symbol": "EQX",
+    "pnl": -2476
    },
    {
     "symbol": "ARVN",
     "pnl": -2623
    },
    {
-    "symbol": "EQX",
-    "pnl": -2765
-   },
-   {
     "symbol": "GIS",
-    "pnl": -5294
+    "pnl": -6969
    },
    {
     "symbol": "SIMO",
-    "pnl": -8797
+    "pnl": -10062
    }
   ]
  }
