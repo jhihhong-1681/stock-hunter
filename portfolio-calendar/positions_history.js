@@ -3403,7 +3403,7 @@ window.POSITIONS_HISTORY = {
       {symbol: "BMNR", name: "BMNR 01/15/27 20 Call", pl: -16647.0, realized: null},
       {symbol: "FIVN", name: "FIVN 04/16/27 27.5 Call", pl: -4340.0, realized: null},
       {symbol: "SRPT", name: "SRPT 12/18/26 17.5 Call", pl: -11470.0, realized: null},
-      {symbol: "ORCL", name: "ORCL 12/18/26 95 Put", pl: 4030.0, realized: null},
+      {symbol: "ORCL", name: "ORCL 12/18/26 95 Put", pl: -4030.0, realized: null},
       {symbol: "KGC", name: "KGC 01/15/27 20 Call", pl: -8649.0, realized: null},
       {symbol: "XLI", name: "XLI 01/15/2027 185 Call", pl: -7905.0, realized: null},
       {symbol: "RCAT", name: "RCAT 01/15/27 10 Call", pl: -7130.0, realized: null},
