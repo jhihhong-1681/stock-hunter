@@ -115,7 +115,7 @@ c[3].markdown(kpi("可加碼 / 選股雷達", f"{n_add} / {n_pick}", "加碼提�
 c[4].markdown(kpi("期權檔數", f"{len(sig['options'])}", "目標 5–10 檔，現有不處理"), unsafe_allow_html=True)
 st.write("")
 
-tab_today, tab_hold, tab_pick, tab_paper, tab_scan, tab_opt, tab_adv = st.tabs(["🎯 今日", "📋 持股", "🔭 選股", "🧪 模擬帳戶", "🔍 自選股", "💹 期權檢查", "⚙️ 進階"])
+tab_today, tab_hold, tab_pick, tab_scan, tab_opt, tab_adv = st.tabs(["🎯 今日", "📋 持股", "🔭 選股", "🔍 自選股", "💹 期權檢查", "⚙️ 進階"])
 
 
 def grid(cards: list, ncol: int = 2):
@@ -213,69 +213,6 @@ with tab_pick:
             st.caption("進場區候選很多，成長型、成熟型各只保留排序最前面的 100 檔（大盤大跌時訊號會暴增，這是設計上的上限）。")
         st.caption("進場計畫照你的規則：第 1 批 NT\\$2 萬、第 2 批現價 −20%、第 3 批再 −20%、止損為首批價 −50%。"
                    "沒登記過的標的，成長／成熟類型是系統用營收年增率自動推定（卡片註明「自動推定」）；巨頭合作要你指定後我再查證。")
-
-# ── 模擬帳戶 ─────────────────────────────────────────────
-with tab_paper:
-    PAPER_FILE = ROOT / "data" / "paper_portfolio.json"
-    if not PAPER_FILE.exists():
-        st.info("模擬帳戶還沒建立。到 GitHub Actions 執行 Paper Trade 後，會依選股排行用 NT$100 萬建倉。")
-    else:
-        pp = json.loads(PAPER_FILE.read_text(encoding="utf-8"))
-        eq = pd.DataFrame(pp["equity"])
-        cur, cap = eq.iloc[-1], pp["capital"]
-        st.caption(f"起始日 {pp['start_date']}　·　本金 NT\\${cap:,.0f}（成長型約 70%／成熟型約 30%）　·　最新 {cur['date']}　·　"
-                   "滾動調整：依價格、基本面、新聞每天汰弱換強，金額依評分決定（分數越高買越多）；不做止盈；收盤價成交、不含手續費")
-        k = st.columns(5)
-        k[0].markdown(kpi("淨值", f"NT${cur['equity']:,.0f}", f"累計 {cur['equity'] / cap - 1:+.2%}"), unsafe_allow_html=True)
-        k[1].markdown(kpi("今日損益", f"NT${cur['day_pnl']:+,.0f}", f"{cur['day_ret']:+.2%}（SPY {cur['spy_day_ret']:+.2%}）"), unsafe_allow_html=True)
-        k[2].markdown(kpi("對照：全買 SPY", f"NT${cur['spy']:,.0f}", f"累計 {cur['spy'] / cap - 1:+.2%}"), unsafe_allow_html=True)
-        k[3].markdown(kpi("贏過 SPY", f"{(cur['equity'] - cur['spy']) / cap:+.2%}", "淨值報酬 − SPY 報酬"), unsafe_allow_html=True)
-        k[4].markdown(kpi("持股 / 現金", f"{len(pp['positions'])} 檔", f"現金 NT${cur['cash']:,.0f}"), unsafe_allow_html=True)
-        at = pp.get("attribution")
-        if at:
-            with st.expander("績效拆解（現金拖累與集中度）", expanded=False):
-                st.markdown(
-                    f"- 帳戶報酬 **{at['account_ret']:+.2%}**；其中持股部位本身約 **{at['holdings_ret']:+.2%}**（近似，日損益 ÷ 前一天持股市值連乘）\\n"
-                    f"- SPY 同期 {at['spy_ret']:+.2%}；**若同樣部署率（平均 {at['deploy_avg']:.0%}）下全買 SPY、其餘放現金** 約 {at['spy_same_deploy_ret']:+.2%}\\n"
-                    f"- 目前部署率 {at['deploy_now']:.0%}（持股市值 ÷ 淨值）\\n"
-                    + (f"- 最大貢獻 {at['top_contrib']['symbol']} NT${at['top_contrib']['pnl']:+,}；**去掉它後總報酬 {at['ret_ex_top']:+.2%}**" if at.get("top_contrib") else ""))
-                st.dataframe(pd.DataFrame(at["contrib"]).rename(columns={"symbol": "代號", "pnl": "累計損益NT$（已實現＋未實現）"}), hide_index=True, use_container_width=True)
-        if len(eq) >= 2:
-            fig = go.Figure()
-            fig.add_scatter(x=eq["date"], y=eq["equity"], name="模擬帳戶", line=dict(color="#ff7043"))
-            fig.add_scatter(x=eq["date"], y=eq["spy"], name="SPY", line=dict(color="#90a4ae", dash="dot"))
-            fig.update_layout(height=300, margin=dict(l=10, r=10, t=10, b=10), legend=dict(orientation="h"))
-            st.plotly_chart(fig, use_container_width=True)
-        else:
-            st.caption("才剛建倉，淨值曲線要累積幾天才畫得出來。")
-        st.subheader("目前持股")
-        last_pos = {x["symbol"]: x for x in pp["daily"][-1]["positions"]} if pp["daily"] else {}
-        rows = []
-        for sym, p in pp["positions"].items():
-            lp = last_pos.get(sym, {})
-            rows.append({"代號": sym, "名稱": p.get("name", sym), "類型": p["kind"], "批數": sum(1 for t in p["tranches"] if not t.get("topup")), "首批價": p["tranches"][0]["price"],
-                         "現價": lp.get("price"), "今日": lp.get("day_ret"), "報酬": lp.get("ret"), "市值NT$": lp.get("value"),
-                         "目標總額NT$": p.get("target"), "已投入NT$": round(p["cost_ntd"]), "評分": p.get("score"), "止損價": round(p["tranches"][0]["price"] * 0.5, 2)})
-        if rows:
-            st.dataframe(pd.DataFrame(rows).style.format({"報酬": "{:+.1%}", "今日": "{:+.1%}", "首批價": "{:.2f}", "現價": "{:.2f}", "市值NT$": "{:,.0f}",
-                                                         "目標總額NT$": "{:,.0f}", "已投入NT$": "{:,.0f}"}, na_rep="-"), hide_index=True, use_container_width=True)
-        if pp["reentry"]:
-            st.write("止損後等待再進場：" + "、".join(f"{s}（≤ ${r['px']:g}）" for s, r in pp["reentry"].items()))
-        st.subheader("每日損益")
-        daily_tbl = eq[["date", "equity", "day_pnl", "day_ret", "spy_day_ret", "cash", "realized", "unrealized"]].iloc[::-1].rename(columns={
-            "date": "日期", "equity": "淨值", "day_pnl": "當日損益", "day_ret": "當日報酬", "spy_day_ret": "SPY 當日", "cash": "現金", "realized": "累計已實現", "unrealized": "未實現"})
-        st.dataframe(daily_tbl.style.format({"淨值": "{:,.0f}", "當日損益": "{:+,.0f}", "當日報酬": "{:+.2%}", "SPY 當日": "{:+.2%}", "現金": "{:,.0f}",
-                                             "累計已實現": "{:+,.0f}", "未實現": "{:+,.0f}"}), hide_index=True, use_container_width=True)
-        st.subheader("操作日誌與理由")
-        for j in pp["journal"][::-1][:15]:
-            with st.expander(f"{j['date']}　{j['summary']}", expanded=(j is pp["journal"][-1])):
-                for a_ in j["actions"]:
-                    st.markdown("- " + a_.replace("$", "\\$"))
-        with st.expander("全部交易紀錄（含理由）"):
-            st.dataframe(pd.DataFrame(pp["trades"][::-1]).rename(columns={"date": "日期", "symbol": "代號", "side": "動作", "price": "價格", "shares": "股數",
-                                                                          "ntd": "金額NT$", "why": "理由", "pnl": "損益NT$"}), hide_index=True, use_container_width=True)
-        st.caption("注意：績效只反映這套排行與規則的表現，樣本小、時間短，歷史上（每日判斷）也沒有回測；要累積幾個月、經歷不同行情才有參考價值。")
-
 
 # ── 自選股掃描 ───────────────────────────────────────────
 with tab_scan:

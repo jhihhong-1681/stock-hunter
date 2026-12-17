@@ -55,4 +55,6 @@
 - **Actions 上 Yahoo `.info` 會回 401 "Invalid Crumb"**：`fetch_profile` 已降併發、重試、用 `fast_info` 備援；看 log 的「市值取得 N/總數」確認。
 - **新增任何 workflow 輸出檔時，要同步加進該 workflow 的 `git add`**（歷史上漏過多次；screener 用 `data/*_cache.json`）。
 
-**模擬帳戶（`utils/paper_trading.py` + `scripts/paper_trade.py` → `data/paper_portfolio.json`，頁面「🧪 模擬帳戶」）**：NT$100 萬、成長型 70%／成熟型 30%，依選股排行買進，每天滾動調整（止損、汰弱、減碼、評分加碼、補位），金額依評分決定，不做止盈，每天記錄損益與每筆交易理由，對照 SPY；預約單隔日開盤成交（含 0.3% 滑價），同產業最多 2 檔。評分歷史每天完整保存於 `data/score_history/`，`scripts/score_returns.py` 做消融驗證。2026-12-04 起首批 60%（補足底倉）、買進前公司類型要確認、新增績效拆解，見該文件 17.1；細節見 `docs/交易系統架構.md` 第 17 節；改這裡的規則前先問阿紘。
+
+
+**模擬帳戶已於 2026-12-17 停用並從網站移除**（阿紘改在 Duet 做模擬操作）：頁面分頁、`utils/paper_trading.py`、`scripts/paper_trade.py`、`scripts/backtest_paper.py`、相關 workflow 與 `data/paper_portfolio.json`、`data/backtest_paper.json` 都已刪除；沿革見 `docs/交易系統架構.md` 第 17 節。評分歷史 `data/score_history/` 仍由選股掃描產生。
