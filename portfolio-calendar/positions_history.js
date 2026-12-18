@@ -3553,6 +3553,6 @@ window.POSITIONS_HISTORY = {
       {symbol: "MCD", name: "MCD 01/15/2027 310 Call", pl: -1147.0, realized: null},
       {symbol: "KRE", name: "KRE 01/15/27 65 Call", pl: 31.0, realized: null}
     ],
-    totals: { cash: 184853, invested: 970000, realizedPL: 208482 }
+    totals: { cash: 184853, invested: 971395, realizedPL: 208482 }
   }
 };
