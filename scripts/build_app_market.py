@@ -179,12 +179,24 @@ def nasdaq100() -> list[str]:
         except Exception as e:
             print(f"  Nasdaq API：{e}", flush=True)
         time.sleep(5)
-    r = requests.get("https://en.wikipedia.org/wiki/Nasdaq-100", headers=UA, timeout=30)
-    for t in pd.read_html(io.StringIO(r.text)):
-        col = next((c for c in t.columns if str(c).strip().lower() in ("ticker", "symbol")), None)
-        if col is not None and len(t) > 80:
-            return [str(x).replace(".", "-") for x in t[col]]
-    raise RuntimeError("Nasdaq API 與 Wikipedia 都抓不到成分股")
+    pages = [("Wikipedia", "https://en.wikipedia.org/wiki/Nasdaq-100"),
+             ("Slickcharts", "https://www.slickcharts.com/nasdaq100")]
+    for name, url in pages:
+        try:
+            r = requests.get(url, headers={**UA, "Accept-Language": "en-US,en;q=0.9"}, timeout=30)
+            tables = pd.read_html(io.StringIO(r.text))
+        except Exception as e:
+            print(f"  {name}：{e}", flush=True)
+            continue
+        for t in tables:
+            cols = [" ".join(map(str, c)) if isinstance(c, tuple) else str(c) for c in t.columns]
+            idx = next((i for i, c in enumerate(cols) if "ticker" in c.lower() or "symbol" in c.lower()), None)
+            if idx is not None and 80 < len(t) < 130:
+                syms = [str(x).strip().replace(".", "-") for x in t.iloc[:, idx] if str(x).strip().isupper()]
+                if len(syms) > 80:
+                    return syms
+        print(f"  {name}：找不到成分股表，表格欄位 {[list(t.columns)[:4] for t in tables[:6]]}", flush=True)
+    raise RuntimeError("Nasdaq API、Wikipedia、Slickcharts 都抓不到成分股")
 
 
 def taiwan() -> dict[str, tuple[str, str, str]]:
