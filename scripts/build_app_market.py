@@ -40,6 +40,9 @@ SECTOR_ETFS = {
 }
 PERIODS = {"1 週": 5, "1 個月": 21, "3 個月": 63, "6 個月": 126, "1 年": 252}
 HEAT_OFFSETS = (1, 5, 21, 63)
+GICS_ZH = {"Information Technology": "資訊科技", "Communication Services": "通訊服務", "Consumer Discretionary": "非必需消費",
+           "Consumer Staples": "必需消費", "Health Care": "醫療保健", "Financials": "金融", "Industrials": "工業", "Energy": "能源",
+           "Utilities": "公用事業", "Real Estate": "房地產", "Materials": "原物料"}
 HEAT_TOP = 200
 BOTTOM_WINDOWS = (5, 15, 30, 60, 90, 180)
 TW_INDUSTRY = {
@@ -59,30 +62,55 @@ def r4(x) -> float | None:
     return None if x != x else float(f"{x:.4g}")
 
 
-def download(tickers: list[str], period: str, chunk: int = 200) -> pd.DataFrame:
-    """分批下載（一次太多會被 Yahoo 限流），回傳含 Close、Volume 的寬表；缺資料的單獨補抓一次。"""
+def _get(part: list[str], period: str) -> pd.DataFrame | None:
+    for attempt in range(2):
+        try:
+            df = yf.download(part, period=period, progress=False, threads=True, auto_adjust=True)
+            if df is not None and not df.empty:
+                if not isinstance(df.columns, pd.MultiIndex):     # 只有一檔時 yfinance 回單層欄位
+                    df.columns = pd.MultiIndex.from_product([df.columns, part])
+                return df[["Close", "Volume"]]
+        except Exception as e:
+            print(f"  下載失敗：{e}", flush=True)
+        time.sleep(10)
+    return None
+
+
+def download(tickers: list[str], period: str, chunk: int = 100) -> pd.DataFrame:
+    """分批下載（一次太多會被 Yahoo 限流），回傳含 Close、Volume 的寬表。
+    被限流時 yfinance 只會印錯誤、回空欄位，所以全部跑完後把缺資料的等一分鐘再補抓一輪。"""
     frames = []
-    for i in range(0, len(tickers), chunk):
-        part = tickers[i:i + chunk]
-        for attempt in range(2):
-            try:
-                df = yf.download(part, period=period, progress=False, threads=True, auto_adjust=True)
-                if df is not None and not df.empty:
-                    if not isinstance(df.columns, pd.MultiIndex):     # 只有一檔時 yfinance 回單層欄位
-                        df.columns = pd.MultiIndex.from_product([df.columns, part])
-                    frames.append(df[["Close", "Volume"]])
-                    break
-            except Exception as e:
-                print(f"  下載失敗（{i}）：{e}", flush=True)
-            time.sleep(3)
-        if i + chunk < len(tickers):
-            time.sleep(2)
-        print(f"  {min(i + chunk, len(tickers))}/{len(tickers)}", flush=True)
+    def run(syms: list[str]) -> None:
+        for i in range(0, len(syms), chunk):
+            df = _get(syms[i:i + chunk], period)
+            if df is not None:
+                frames.append(df)
+            time.sleep(4)
+            print(f"  {min(i + chunk, len(syms))}/{len(syms)}", flush=True)
+    def have() -> set[str]:
+        got = set()
+        for f in frames:
+            c = f["Close"]
+            got |= {t for t in c.columns if c[t].notna().any()}
+        return got
+    run(tickers)
+    for _ in range(2):
+        miss = [t for t in tickers if t not in have()]
+        if not miss or len(miss) > len(tickers) * 0.9:
+            break
+        print(f"  補抓 {len(miss)} 檔", flush=True)
+        time.sleep(60)
+        run(miss)
     if not frames:
         return pd.DataFrame()
-    out = pd.concat(frames, axis=1)
-    out = out.loc[:, ~out.columns.duplicated()].sort_index(axis=1)
-    return out
+    # 同一檔可能出現在第一輪（空值）和補抓輪：保留有資料的那份
+    close, vol = {}, {}
+    for f in frames:
+        for t in f["Close"].columns:
+            c = f["Close"][t]
+            if c.notna().any() or t not in close:
+                close[t], vol[t] = c, f["Volume"][t]
+    return pd.concat({"Close": pd.DataFrame(close), "Volume": pd.DataFrame(vol)}, axis=1).sort_index()
 
 
 def series(df: pd.DataFrame, field: str, sym: str) -> pd.Series:
@@ -136,13 +164,27 @@ def bottom_rows(df: pd.DataFrame, syms: list[str]) -> dict[str, list]:
 def sp500() -> dict[str, tuple[str, str]]:
     r = requests.get("https://en.wikipedia.org/wiki/List_of_S%26P_500_companies", headers=UA, timeout=30)
     t = pd.read_html(io.StringIO(r.text))[0]
-    return {s.replace(".", "-"): (n, sec) for s, n, sec in zip(t["Symbol"], t["Security"], t["GICS Sector"])}
+    return {s.replace(".", "-"): (n, GICS_ZH.get(sec, sec)) for s, n, sec in zip(t["Symbol"], t["Security"], t["GICS Sector"])}
 
 
 def nasdaq100() -> list[str]:
-    r = requests.get("https://api.nasdaq.com/api/quote/list-type/nasdaq100",
-                     headers={**UA, "Accept": "application/json, text/plain, */*"}, timeout=30)
-    return [row["symbol"].replace(".", "-") for row in r.json()["data"]["data"]["rows"] if row.get("symbol")]
+    """Nasdaq 官方 API（雲端 IP 偶爾逾時，重試）；不行再試 Wikipedia 的成分股表。"""
+    for _ in range(2):
+        try:
+            r = requests.get("https://api.nasdaq.com/api/quote/list-type/nasdaq100",
+                             headers={**UA, "Accept": "application/json, text/plain, */*"}, timeout=60)
+            rows = [row["symbol"].replace(".", "-") for row in r.json()["data"]["data"]["rows"] if row.get("symbol")]
+            if len(rows) > 80:
+                return rows
+        except Exception as e:
+            print(f"  Nasdaq API：{e}", flush=True)
+        time.sleep(5)
+    r = requests.get("https://en.wikipedia.org/wiki/Nasdaq-100", headers=UA, timeout=30)
+    for t in pd.read_html(io.StringIO(r.text)):
+        col = next((c for c in t.columns if str(c).strip().lower() in ("ticker", "symbol")), None)
+        if col is not None and len(t) > 80:
+            return [str(x).replace(".", "-") for x in t[col]]
+    raise RuntimeError("Nasdaq API 與 Wikipedia 都抓不到成分股")
 
 
 def taiwan() -> dict[str, tuple[str, str, str]]:
@@ -173,7 +215,7 @@ def main() -> None:
     watch_syms = sorted(set(watch) | set(held))
     base = list(INDICES) + list(SECTOR_ETFS.values()) + watch_syms
     print(f"大盤／ETF／自選 {len(base)} 檔", flush=True)
-    df = download(sorted(set(base)), "1y", chunk=100)
+    df = download(sorted(set(base)), "1y")
     out["indices"] = []
     for t, name in INDICES.items():
         c = series(df, "Close", t)
@@ -195,13 +237,13 @@ def main() -> None:
         out["heat_us"] = heat_rows(dfu, sorted(spx), spx, HEAT_TOP)
         out["sp500"] = sorted(spx)
     except Exception as e:
-        out["errors"].append(f"S&P 500：{e}")
+        print(f"S&P 500 失敗：{e}", flush=True); out["errors"].append("S&P 500 熱力圖沿用上一次")
         out["heat_us"], out["sp500"] = prev.get("heat_us", []), prev.get("sp500", [])
     try:
         out["ndx"] = nasdaq100()
     except Exception as e:
-        out["errors"].append(f"Nasdaq 100：{e}")
-        out["ndx"] = prev.get("ndx", [])
+        print(f"Nasdaq 100 失敗：{e}", flush=True); out["errors"].append("Nasdaq 100 成分股名單沿用上一次")
+        out["ndx"] = prev.get("ndx") or []
 
     # 3. 台股上市櫃：熱力圖＋抄底怪物
     try:
@@ -215,7 +257,7 @@ def main() -> None:
                                       "names": {k: tw[k][0] for k in rows}, "market": {k: tw[k][2] for k in rows}, "rows": rows},
                                      ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     except Exception as e:
-        out["errors"].append(f"台股：{e}")
+        print(f"台股失敗：{e}", flush=True); out["errors"].append("台股熱力圖與抄底資料沿用上一次")
         out["heat_tw"] = prev.get("heat_tw", [])
 
     if not out["indices"] and prev:

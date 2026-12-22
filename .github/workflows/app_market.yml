@@ -3,8 +3,9 @@ name: App Market Data
 # 手機 App「市場」分頁的資料（scripts/build_app_market.py → data/app/market.json、data/app/bottom_tw.json）
 on:
   schedule:
-    - cron: '20 22 * * 1-5'   # 台北 06:20（美股收盤後）
-    - cron: '10 6 * * 1-5'    # 台北 14:10（台股收盤後）
+    # 避開選股掃描（台北 13:30 快照後到約 15:00）和其他抓 Yahoo 的排程，同時抓容易被限流
+    - cron: '10 23 * * 1-5'   # 台北 07:10（美股收盤後）
+    - cron: '20 8 * * 1-5'    # 台北 16:20（台股收盤後）
   workflow_dispatch:
   push:
     paths:
@@ -18,7 +19,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     permissions:
       contents: write
     steps:

@@ -1136,7 +1136,7 @@ document.addEventListener("click", (e) => {
   render();
 });
 const mkStamp = (m) => m && m.generated ? `資料計算時間 ${fmtTaipei(m.generated, true)}（台北）` : "";
-function noMarket() { return '<div class="empty">市場資料還沒產生。雲端排程每天台北 06:20 和 14:10 會跑，第一次跑完就會出現。</div>'; }
+function noMarket() { return '<div class="empty">市場資料還沒產生。雲端排程每天台北 07:10 和 16:20 會跑，第一次跑完就會出現。</div>'; }
 
 // 行情：大盤＋熱力圖
 async function mkQuote() {
