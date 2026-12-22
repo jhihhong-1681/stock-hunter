@@ -33,6 +33,15 @@
 - 本機（阿紘桌機）Python 是 embeddable 版本；Node 可用。
 - 預覽 `portfolio-calendar/` 要用 HTTP server，直接開 `file://` 不會跑 JS。
 
+## 手機 App（`app/`）
+
+- 可加到手機主畫面的網頁 App（PWA），GitHub Pages 自動部署：https://jhihhong-1681.github.io/stock-hunter/app/ 。跟阿紘提到 App 時給這個網址。2026-12-22 第一版。
+- 純靜態（`index.html` + `app.js` + `app.css` + `sw.js` + `manifest.webmanifest`），只讀資料、不另外算規則：跟 Streamlit 共用同一批資料檔（`portfolio-calendar/*.js`、`data/trading_signals.json`、`data/screener.json`、`data/news_scores.json`）。交易系統的評分合併（消息面）是把 `pages/12_交易系統.py` 的 `enrich()` 照抄成 JS，**改 `utils/scoring.py` 的權重或規則時，`app/app.js` 的 `WEIGHTS`／`scoreNews` 要一起改**；期權檢查同 `utils/option_parse.py`、`check_option`。
+- 日曆分頁直接用 iframe 嵌 `portfolio-calendar/index.html`、`networth.html`，交易紀錄嵌 `journal.html`（跟 Streamlit 一樣用 `#api=&key=` 帶金鑰）。
+- 研究監控日誌、Hunting、待辦、未成交訂單「不追蹤」直接從瀏覽器呼叫阿紘的 Apps Script（`research_log_relay.gs`、`journal_relay.gs`）。網址和金鑰**不進 repo**：阿紘在 App 的「設定」貼一次 Streamlit secrets，只存那支手機的 localStorage（`jhihhong-1681.github.io` 這個網域共用，他其他 GitHub Pages 專案也讀得到）。Hunting／待辦的 key 格式跟 `utils/hunting.py` 完全一致，兩邊看到同一份。
+- 價格：瀏覽器抓不到 Yahoo，所以 `scripts/screen_universe.py` 每天順便寫 `data/last_close.json`（全美股普通股最新收盤＋前一日收盤，公開資料），App 用它算未成交訂單距限價、研究推薦漲跌幅。沒持有的期權沒有報價。
+- 第二版待做：市場分頁（每日行情、產業輪動、個股對比等）要另外由 GitHub Actions 先算好 JSON；目前先連到 Streamlit。「新建倉位待補紀錄」、研究推薦用 Yahoo 收盤驗證推薦價、只寫月份的期權合約查到期日，也還只在 Streamlit。
+
 ## 交易系統（`pages/12_交易系統.py` + `utils/trading_system.py` + `utils/fundamentals.py`）
 
 阿紘的「下跌才買」交易系統：價格訊號 + 基本面。網址 https://jhihhong-stock-hunter-v2.streamlit.app/交易系統 。規則是阿紘定的，**改規則前先問他**；回測與判定只是輔助，買賣由他決定（止盈完全由他自己判斷，系統不替他決定）。

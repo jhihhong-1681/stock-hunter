@@ -112,6 +112,21 @@ def stab_metrics(vals):
     return out
 
 
+LAST_CLOSE: dict[str, list] = {}
+LAST_CLOSE_OUT = ROOT / "data" / "last_close.json"
+
+
+def save_last_close() -> None:
+    """全美股普通股的最新收盤與前一日收盤，給手機 App（app/）算未成交訂單距限價、研究推薦漲跌幅用。公開資料，不含任何個人內容。"""
+    try:
+        dates = sorted({v[2] for v in LAST_CLOSE.values()})
+        LAST_CLOSE_OUT.write_text(json.dumps({"date": dates[-1] if dates else None,
+                                              "prices": {k: v[:2] for k, v in sorted(LAST_CLOSE.items())}},
+                                             ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    except Exception as e:   # 不能讓這個附加輸出拖垮選股
+        print(f"last_close.json 寫入失敗：{e}", flush=True)
+
+
 def scan_prices(universe: dict, rules: Rules, held: set):
     """回傳 (候選 dict 列表, 統計)。候選＝通過流動性門檻且進入進場區、尚未持有。"""
     syms = sorted(universe)
@@ -133,6 +148,8 @@ def scan_prices(universe: dict, rules: Rules, held: set):
             vol = vol.to_frame(chunk[0])
         for sym in close.columns:
             ser = close[sym].dropna()
+            if len(ser):   # 手機 App 用的全美股最新收盤（data/last_close.json），不影響篩選
+                LAST_CLOSE[sym] = [round(float(ser.iloc[-1]), 4), round(float(ser.iloc[-2]), 4) if len(ser) > 1 else None, str(ser.index[-1].date())]
             if len(ser) < MIN_HISTORY:
                 continue
             stats["with_data"] += 1
@@ -376,6 +393,7 @@ def main():
     cands, stats = scan_prices(universe, rules, held)
     if stats["with_data"] < 1000:
         raise RuntimeError(f"價格資料太少（{stats['with_data']} 檔），不更新結果：{stats}")
+    save_last_close()
     cands.sort(key=lambda c: (c["dd_vol"] or 0))          # 最超跌的先抓財報
     cache, n_fetch, n_failed = get_fundamentals(cands, today)
     pcache = get_profiles([c["symbol"] for c in cands], today)
