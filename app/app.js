@@ -1095,12 +1095,278 @@ document.addEventListener("click", async (e) => {
   }
 });
 
-// ── 市場（第二版）─────────────────────────────────────────
+// ── 市場（第二版：資料由 GitHub Actions 每天先算好，見 scripts/build_app_market.py）──────────
+const ST_URL = "https://jhihhong-stock-hunter-v2.streamlit.app/";
+const MK = {};   // market.json、法人、抄底資料：開到那一頁才抓
+async function mkLoad(name) {
+  if (MK[name] !== undefined) return MK[name];
+  const path = { market: "data/app/market.json", inst: "data/institutional_latest.json", fut: "data/futures_latest.json",
+    etf: "data/etf_holdings.json", bus: "data/app/bottom_us.json", btw: "data/app/bottom_tw.json" }[name];
+  MK[name] = await fetchJSON(path);
+  return MK[name];
+}
+Object.assign(sub, { market: "quote", heatMk: "us", heatP: 0, rotP: "1 個月", instType: "外資", cmpP: 63, cmpSel: null, botMk: "sp500", botDays: 30, botDrop: 10, botReb: 0 });
 function viewMarket() {
-  const st = "https://jhihhong-stock-hunter-v2.streamlit.app/";
-  const links = [["每日行情", "每日行情"], ["法人籌碼", "法人籌碼"], ["產業輪動", "產業輪動"], ["個股對比", "個股對比"], ["自選股清單", "自選股清單"], ["抄底怪物", ""], ["尋找職缺", "尋找職缺"]];
-  return `<div class="card small">市場頁要用到即時股價，手機瀏覽器抓不到 Yahoo，第二版會改成每天美股收盤後由 GitHub Actions 先算好再顯示。在那之前，先用下面的連結開 Streamlit 網站的對應頁面。</div>
-    <div class="list">${links.map(([label, path]) => `<a class="item" style="color:inherit" href="${st}${encodeURI(path)}" target="_blank" rel="noopener"><span class="grow">${label}</span><span style="color:var(--gold)">›</span></a>`).join("")}</div>`;
+  const items = [["quote", "行情"], ["rot", "產業輪動"], ["inst", "法人籌碼"], ["watch", "自選・對比"], ["bottom", "抄底怪物"], ["more", "更多"]];
+  const head = seg(items, sub.market, "sub").replace(/data-sub="/g, 'data-sub="market:');
+  if (sub.market === "more") return head + marketMore();
+  return head + '<div id="mkBody"><div class="loading">載入中…</div></div>';
+}
+AFTER.market = async () => {
+  const want = sub.market;
+  if (want === "more") return;
+  try {
+    const html = await ({ quote: mkQuote, rot: mkRot, inst: mkInst, watch: mkWatch, bottom: mkBottom }[want])();
+    if (route() === "market" && sub.market === want && $("#mkBody")) { $("#mkBody").innerHTML = html; if (want === "quote") drawHeat(); if (want === "bottom") drawBottom(); }
+  } catch (e) {
+    console.error(e);
+    if ($("#mkBody")) $("#mkBody").innerHTML = `<div class="err">讀取失敗：${esc(e.message)}</div>`;
+  }
+};
+function mkSeg(items, cur, key) {   // 市場頁裡的小選項（存在 sub[key]）
+  return `<div class="seg" style="margin-bottom:10px">${items.map(([v, l]) => `<button class="${String(v) === String(cur) ? "on" : ""}" data-mk="${key}:${esc(v)}">${esc(l)}</button>`).join("")}</div>`;
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-mk]");
+  if (!b) return;
+  const i = b.dataset.mk.indexOf(":"), k = b.dataset.mk.slice(0, i), v = b.dataset.mk.slice(i + 1);
+  sub[k] = /^-?\d+$/.test(v) ? +v : v;
+  if (k === "heatMk" || k === "heatP") { $("#heatSeg") && ($("#heatSeg").outerHTML = heatControls()); drawHeat(); return; }
+  if (k === "botMk" || k === "botDays") { $("#botCtl") && ($("#botCtl").outerHTML = botControls()); drawBottom(); return; }
+  render();
+});
+const mkStamp = (m) => m && m.generated ? `資料計算時間 ${fmtTaipei(m.generated, true)}（台北）` : "";
+function noMarket() { return '<div class="empty">市場資料還沒產生。雲端排程每天台北 06:20 和 14:10 會跑，第一次跑完就會出現。</div>'; }
+
+// 行情：大盤＋熱力圖
+async function mkQuote() {
+  const m = await mkLoad("market");
+  if (!m || !(m.indices || []).length) return noMarket();
+  return `<div class="list">${m.indices.map((x) => `<div class="item"><div class="grow"><div style="font-weight:700">${esc(x.name)}</div><div class="tiny muted">${esc(x.date)} · 1 週 ${signed(x.w1, 1, 1)} · 1 月 ${signed(x.m1, 1, 1)}</div></div>
+      <div>${sparkline(x.spark, 70, 26)}</div><div style="text-align:right;min-width:86px"><div class="num" style="font-weight:700">${x.last.toLocaleString("en-US", { maximumFractionDigits: 2 })}</div><div class="num small">${signed(x.chg, 2, 1)}</div></div></div>`).join("")}</div>
+    <div class="sec"><h2>產業熱力圖</h2></div>${heatControls()}
+    <div id="heat" class="heat" role="img" aria-label="產業熱力圖，紅漲綠跌"></div><div id="heatInfo" class="note">點一個方塊看細節。方塊大小＝成交金額，顏色紅漲綠跌。</div>
+    <div class="note">${esc(mkStamp(m))}${(m.errors || []).length ? "　部分資料沒抓到：" + esc(m.errors.join("；")) : ""}</div>`;
+}
+function heatControls() {
+  return `<div id="heatSeg">${mkSeg([["us", "美股 S&P 500"], ["tw", "台股上市櫃"]], sub.heatMk, "heatMk")}${mkSeg([[0, "1 日"], [1, "1 週"], [2, "1 個月"], [3, "3 個月"]], sub.heatP, "heatP")}</div>`;
+}
+function squarify(items, x, y, w, h) {   // items: [{v, ...}]，依面積比例切成長方形（squarified treemap）
+  const total = items.reduce((s, it) => s + it.v, 0);
+  const out = [];
+  if (!total || w <= 0 || h <= 0) return out;
+  let rest = items.slice().sort((a, b) => b.v - a.v).map((it) => ({ ...it, a: it.v / total * w * h }));
+  while (rest.length) {
+    const short = Math.min(w, h);
+    let row = [rest[0]], worst = Infinity;
+    for (let i = 1; i <= rest.length; i++) {
+      const cand = rest.slice(0, i), s = cand.reduce((t, r) => t + r.a, 0);
+      const mx = Math.max(...cand.map((r) => r.a)), mn = Math.min(...cand.map((r) => r.a));
+      const wr = Math.max(short * short * mx / (s * s), (s * s) / (short * short * mn));
+      if (wr > worst) break;
+      worst = wr; row = cand;
+    }
+    const s = row.reduce((t, r) => t + r.a, 0);
+    if (w >= h) {   // 直向一欄
+      const cw = s / h; let cy = y;
+      row.forEach((r) => { const rh = r.a / cw; out.push({ ...r, x, y: cy, w: cw, h: rh }); cy += rh; });
+      x += cw; w -= cw;
+    } else {
+      const rh = s / w; let cx = x;
+      row.forEach((r) => { const rw = r.a / rh; out.push({ ...r, x: cx, y, w: rw, h: rh }); cx += rw; });
+      y += rh; h -= rh;
+    }
+    rest = rest.slice(row.length);
+  }
+  return out;
+}
+function heatColor(v, cap) {
+  if (v == null) return "#2A2A30";
+  const t = Math.min(1, Math.abs(v) / cap);
+  return v >= 0 ? `rgba(229,57,53,${0.18 + t * 0.77})` : `rgba(46,160,90,${0.18 + t * 0.77})`;
+}
+function drawHeat() {
+  const box = $("#heat"), m = MK.market;
+  if (!box || !m) return;
+  const rows = (sub.heatMk === "tw" ? m.heat_tw : m.heat_us) || [];
+  if (!rows.length) { box.innerHTML = '<div class="empty">這個市場還沒有資料。</div>'; return; }
+  const col = 5 + sub.heatP, cap = [3, 6, 12, 25][sub.heatP];
+  const W = box.clientWidth || 360, H = Math.round(Math.min(620, Math.max(420, W * 1.25)));
+  box.style.height = H + "px";
+  const groups = {};
+  rows.forEach((r) => { (groups[r[2]] = groups[r[2]] || []).push(r); });
+  const secs = squarify(Object.entries(groups).map(([k, rs]) => ({ k, rs, v: rs.reduce((s, r) => s + (r[3] || 0), 0) })), 0, 0, W, H);
+  let html = "";
+  for (const s of secs) {
+    const lab = s.h > 34 && s.w > 40 ? 14 : 0;
+    html += `<div class="hsec" style="left:${s.x}px;top:${s.y}px;width:${s.w}px;height:${s.h}px">${lab ? `<div class="hlab">${esc(s.k)}</div>` : ""}</div>`;
+    const tiles = squarify(s.rs.map((r) => ({ r, v: r[3] || 0 })), s.x + 1, s.y + lab + 1, s.w - 2, s.h - lab - 2);
+    for (const t of tiles) {
+      const v = t.r[col], big = t.w > 44 && t.h > 30;
+      const name = sub.heatMk === "tw" ? t.r[1].split(" ").slice(1).join(" ") || t.r[0] : t.r[0];
+      html += `<button class="htile" data-ht="${esc(t.r[0])}" style="left:${t.x}px;top:${t.y}px;width:${Math.max(0, t.w - 1)}px;height:${Math.max(0, t.h - 1)}px;background:${heatColor(v, cap)}" aria-label="${esc(t.r[1])} ${v == null ? "" : v.toFixed(2) + "%"}">${big ? `<span>${esc(name)}</span><span>${v == null ? "" : (v > 0 ? "+" : "") + v.toFixed(1) + "%"}</span>` : ""}</button>`;
+    }
+  }
+  box.innerHTML = html;
+}
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-ht]");
+  if (!t || !MK.market) return;
+  const rows = sub.heatMk === "tw" ? MK.market.heat_tw : MK.market.heat_us;
+  const r = rows.find((x) => x[0] === t.dataset.ht);
+  if (!r) return;
+  $("#heatInfo").innerHTML = `<b>${esc(r[1])}</b>（${esc(r[0])}，${esc(r[2])}）收盤 ${fmtG(r[4])}　1 日 ${signed(r[5], 2, 1)}　1 週 ${signed(r[6], 1, 1)}　1 月 ${signed(r[7], 1, 1)}　3 月 ${signed(r[8], 1, 1)}`;
+});
+window.addEventListener("resize", () => { if (route() === "market" && sub.market === "quote") drawHeat(); });
+
+// 產業輪動：同 pages/7_產業輪動.py
+async function mkRot() {
+  const [m, etf] = await Promise.all([mkLoad("market"), mkLoad("etf")]);
+  if (!m || !(m.sectors || []).length) return noMarket();
+  const p = sub.rotP;
+  const list = m.sectors.slice().sort((a, b) => (b.ret[p] ?? -1e9) - (a.ret[p] ?? -1e9));
+  const mx = Math.max(1, ...list.map((s) => Math.abs(s.ret[p] || 0)));
+  const held = new Set(((D.holdings && D.holdings.positions) || []).map((x) => x.symbol));
+  const pick = sub.rotEtf;
+  const hold = pick && etf && etf.holdings ? etf.holdings[pick] || [] : [];
+  return `${mkSeg(["1 週", "1 個月", "3 個月", "6 個月", "1 年"].map((x) => [x, x]), p, "rotP")}
+    <div class="card">${list.map((s) => { const v = s.ret[p]; const wpc = Math.abs(v || 0) / mx * 50;
+      return `<button class="rotrow" data-mk="rotEtf:${esc(s.etf)}" aria-label="${esc(s.name)} ${v == null ? "" : v.toFixed(2) + "%"}"><span class="rn">${esc(s.name)}<i class="tiny muted"> ${esc(s.etf)}</i></span>
+        <span class="rb"><span style="${v >= 0 ? `left:50%;width:${wpc}%;background:var(--up)` : `left:${50 - wpc}%;width:${wpc}%;background:var(--down)`}"></span></span><span class="rv num">${signed(v, 1, 1)}</span></button>`; }).join("")}</div>
+    ${pick ? `<div class="sec"><h2>${esc((m.sectors.find((s) => s.etf === pick) || {}).name || "")}（${esc(pick)}）成分股</h2><button class="link small" data-mk="rotEtf:">收起</button></div>
+      ${hold.length ? `<div class="list">${hold.slice(0, 15).map((h) => `<div class="item"><span class="sym" style="width:64px;font-size:14px">${esc(h["代號"])}</span><span class="grow small">${esc(h["名稱"])}${held.has(h["代號"]) ? ' <span class="b b-new">我有持股</span>' : ""}</span><span class="num small">${(+h["權重"]).toFixed(1)}%</span></div>`).join("")}</div>`
+        : '<div class="empty small">這檔 ETF 還沒有成分股資料。</div>'}` : '<div class="note">點一個產業看 ETF 前幾大成分股，跟你的持股重疊的會標出來。</div>'}
+    <div class="note">${esc(mkStamp(m))}　區間報酬 = 往前 5／21／63／126／252 個交易日。</div>`;
+}
+
+// 法人籌碼：直接讀 data/institutional_latest.json、data/futures_latest.json（同 pages/5_法人籌碼.py）
+async function mkInst() {
+  const [inst, fut] = await Promise.all([mkLoad("inst"), mkLoad("fut")]);
+  if (!inst || !(inst.records || []).length) return '<div class="empty">還沒有法人資料。</div>';
+  const k = sub.instType, col = { 外資: "外資", 投信: "投信", 自營商: "自營商(自行)" }[k];
+  const rs = inst.records.filter((r) => typeof r[col] === "number");
+  const buy = rs.slice().sort((a, b) => b[col] - a[col]).slice(0, 20), sell = rs.slice().sort((a, b) => a[col] - b[col]).slice(0, 20);
+  const lots = (v) => `${v > 0 ? "+" : ""}${nf0.format(Math.round(v / 1000))} 張`;
+  const listOf = (arr) => `<div class="list">${arr.map((r, i) => `<div class="item" style="padding:9px 14px"><span class="tiny muted" style="width:18px">${i + 1}</span><span class="grow small">${esc(r["代號"])} ${esc(String(r["名稱"]).trim())}</span><span class="num small ${cls(r[col])}" style="font-weight:700">${lots(r[col])}</span></div>`).join("")}</div>`;
+  return `${fut ? `<div class="card"><div class="small muted">外資台指期（TX）未平倉 · ${esc(fut.date)}</div>
+      <div class="kv" style="margin-top:6px"><div><div class="l">淨多空未平倉</div><div class="v num ${cls(fut["外資淨多空未平倉口數"])}">${(fut["外資淨多空未平倉口數"] > 0 ? "+" : "") + nf0.format(fut["外資淨多空未平倉口數"])} 口</div></div>
+      <div><div class="l">今日淨交易</div><div class="v num ${cls(fut["外資淨多空交易口數"])}">${(fut["外資淨多空交易口數"] > 0 ? "+" : "") + nf0.format(fut["外資淨多空交易口數"])} 口</div></div>
+      <div><div class="l">多／空未平倉</div><div class="v num small">${nf0.format(fut["多方未平倉口數"])}／${nf0.format(fut["空方未平倉口數"])}</div></div></div></div>` : ""}
+    ${mkSeg([["外資", "外資"], ["投信", "投信"], ["自營商", "自營商"]], k, "instType")}
+    <div class="sec" style="margin-top:4px"><h2>${k}買超前 20</h2></div>${listOf(buy)}
+    <div class="sec"><h2>${k}賣超前 20</h2></div>${listOf(sell)}
+    <div class="note">資料日期 ${esc(inst.date)}，台股上市，每天 17:30 由雲端自動更新。自營商只算自行買賣（不含避險）。</div>`;
+}
+
+// 自選股＋個股對比：自選股清單＋目前持股的一年收盤（基準：S&P 500、Nasdaq）
+async function mkWatch() {
+  const m = await mkLoad("market");
+  const w = m && m.watch;
+  if (!w || !w.dates || !w.dates.length) return noMarket();
+  const ser = w.series, n = w.dates.length;
+  const ret = (s, o) => { const a = ser[s]; if (!a) return null; let i = n - 1; while (i >= 0 && a[i] == null) i--; let j = i - o; while (j > 0 && a[j] == null) j--; return i > 0 && j >= 0 && a[j] ? (a[i] / a[j] - 1) * 100 : null; };
+  const last = (s) => { const a = ser[s] || []; for (let i = a.length - 1; i >= 0; i--) if (a[i] != null) return a[i]; return null; };
+  const syms = Object.keys(ser).filter((s) => !s.startsWith("^"));
+  if (!sub.cmpSel) sub.cmpSel = (w.watchlist || []).filter((s) => ser[s]).slice(0, 3);
+  const heldSet = new Set(w.held || []), watchSet = new Set(w.watchlist || []);
+  const rows = syms.map((s) => ({ s, last: last(s), d1: ret(s, 1), w1: ret(s, 5), m1: ret(s, 21), m3: ret(s, 63), y1: ret(s, n - 1) }))
+    .sort((a, b) => (b.m1 ?? -1e9) - (a.m1 ?? -1e9));
+  return `<div class="sec" style="margin-top:4px"><h2>走勢對比</h2><span class="tiny muted">起點 = 100</span></div>
+    ${mkSeg([[21, "1 個月"], [63, "3 個月"], [126, "6 個月"], [n - 1, "1 年"]], sub.cmpP, "cmpP")}
+    <div class="card" style="padding:10px">${cmpChart(w, sub.cmpP)}</div>
+    <div class="note">勾選下面的代號加入對比（最多 6 檔）。灰色虛線是 S&P 500、Nasdaq。</div>
+    <div class="list">${rows.map((r) => `<label class="item" style="cursor:pointer"><input type="checkbox" class="cmpchk" value="${esc(r.s)}" ${sub.cmpSel.includes(r.s) ? "checked" : ""} style="width:20px;height:20px;accent-color:var(--gold)">
+      <div class="grow"><div class="row" style="gap:6px"><span class="sym" style="font-size:15px">${esc(r.s)}</span>${heldSet.has(r.s) ? '<span class="b b-na">持股</span>' : ""}${watchSet.has(r.s) ? '<span class="b b-na">自選</span>' : ""}</div>
+        <div class="tiny muted num">1 週 ${signed(r.w1, 1, 1)}　1 月 ${signed(r.m1, 1, 1)}　3 月 ${signed(r.m3, 1, 1)}　1 年 ${signed(r.y1, 1, 1)}</div></div>
+      <div style="text-align:right"><div class="num" style="font-weight:700">${fmtG(r.last)}</div><div class="num small">${signed(r.d1, 2, 1)}</div></div></label>`).join("")}</div>
+    <div class="note">${esc(mkStamp(m))}　要新增或刪除自選股，在 <a href="${ST_URL}${encodeURI("自選股清單")}" target="_blank" rel="noopener">Streamlit 的自選股清單</a>改，隔天這裡就會更新。查清單以外的代號用 <a href="${ST_URL}${encodeURI("個股對比")}" target="_blank" rel="noopener">個股對比</a>。</div>`;
+}
+const CMP_COLORS = ["#F2C230", "#5AA9FF", "#B27AFF", "#34D3C0", "#F472B6", "#FF8A3D"];
+function cmpChart(w, offset) {
+  const n = w.dates.length, start = Math.max(0, n - 1 - offset);
+  const lines = [...sub.cmpSel.map((s, i) => [s, CMP_COLORS[i % 6], false]), ["^GSPC", "#8A867D", true], ["^IXIC", "#6E6A62", true]].filter(([s]) => w.series[s]);
+  const W = 340, H = 200, pad = 6;
+  const norm = lines.map(([s, c, dash]) => {
+    const a = w.series[s].slice(start);
+    const b = a.find((v) => v != null);
+    return [s, c, dash, a.map((v) => (v == null || !b ? null : v / b * 100))];
+  });
+  const all = norm.flatMap((x) => x[3]).filter((v) => v != null);
+  if (!all.length) return '<div class="muted small">沒有資料</div>';
+  const lo = Math.min(...all, 100), hi = Math.max(...all, 100), span = hi - lo || 1, len = n - start;
+  const X = (i) => pad + i * (W - 2 * pad) / Math.max(1, len - 1), Y = (v) => H - pad - (v - lo) / span * (H - 2 * pad);
+  const paths = norm.map(([s, c, dash, a]) => {
+    let d = "", pen = false;
+    a.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? "L" : "M") + X(i).toFixed(1) + "," + Y(v).toFixed(1); pen = true; });
+    return `<path d="${d}" fill="none" stroke="${c}" stroke-width="${dash ? 1.3 : 2}" ${dash ? 'stroke-dasharray="4 3"' : ""}/>`;
+  }).join("");
+  const legend = norm.map(([s, c, , a]) => { const v = [...a].reverse().find((x) => x != null); return `<span><i style="background:${c}"></i>${esc(s.replace("^GSPC", "S&P 500").replace("^IXIC", "Nasdaq"))} ${v == null ? "" : `<span class="${cls(v - 100)}">${v >= 100 ? "+" : ""}${(v - 100).toFixed(1)}%</span>`}</span>`; }).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="走勢對比圖"><line x1="0" x2="${W}" y1="${Y(100).toFixed(1)}" y2="${Y(100).toFixed(1)}" stroke="#3A3A40" stroke-width="1"/>${paths}</svg>
+    <div class="legend" style="margin-top:6px">${legend}</div><div class="tiny muted" style="display:flex;justify-content:space-between"><span>${esc(w.dates[start])}</span><span>${esc(w.dates[n - 1])}</span></div>`;
+}
+document.addEventListener("change", (e) => {
+  if (!e.target.classList.contains("cmpchk")) return;
+  const s = e.target.value;
+  if (e.target.checked) { if (sub.cmpSel.length >= 6) { e.target.checked = false; return; } sub.cmpSel.push(s); }
+  else sub.cmpSel = sub.cmpSel.filter((x) => x !== s);
+  const card = e.target.closest("#mkBody").querySelector(".card");
+  if (card && MK.market) card.innerHTML = cmpChart(MK.market.watch, sub.cmpP);
+});
+
+// 抄底怪物：同 1_抄底怪物.py 的技術面篩選（期間高點到現在的跌幅、谷底反彈）。Rule of 30 基本面要即時抓財報，還在 Streamlit。
+async function mkBottom() {
+  const isTw = sub.botMk.startsWith("tw");
+  const [m, b] = await Promise.all([mkLoad("market"), mkLoad(isTw ? "btw" : "bus")]);
+  if (!b || !Object.keys(b.rows || {}).length) return noMarket();
+  return `${botControls()}<div id="botList"></div>
+    <div class="note">資料 ${esc(b.date || "-")} 收盤。跌幅 = 區間最高收盤到最新收盤，反彈 = 區間最低收盤到最新收盤。這裡只做技術面；要加 Rule of 30（營收年增＋淨利率 &gt; 30%）的基本面篩選，用 <a href="${ST_URL}" target="_blank" rel="noopener">Streamlit 的抄底怪物</a>。</div>`;
+}
+function botControls() {
+  return `<div id="botCtl">${mkSeg([["sp500", "S&P 500"], ["ndx", "Nasdaq 100"], ["us", "全美"], ["twse", "台灣上市"], ["tpex", "台灣上櫃"], ["twall", "台灣全部"]], sub.botMk, "botMk")}
+    ${mkSeg([5, 15, 30, 60, 90, 180].map((d) => [d, d + " 天"]), sub.botDays, "botDays")}
+    <div class="row" style="gap:10px;margin-bottom:8px"><label class="field" style="margin:0;flex:1">最少跌幅 %<input id="botDrop" type="number" inputmode="numeric" min="0" max="90" value="${sub.botDrop}"></label>
+      <label class="field" style="margin:0;flex:1">最少反彈 %<input id="botReb" type="number" inputmode="numeric" min="0" max="90" value="${sub.botReb}"></label></div></div>`;
+}
+async function drawBottom() {
+  const box = $("#botList");
+  if (!box) return;
+  const isTw = sub.botMk.startsWith("tw");
+  const [m, b] = await Promise.all([mkLoad("market"), mkLoad(isTw ? "btw" : "bus")]);
+  if (!b || !b.rows) { box.innerHTML = noMarket(); return; }
+  const wi = (b.windows || []).indexOf(sub.botDays);
+  if (wi < 0) { box.innerHTML = '<div class="empty">沒有這個天數的資料。</div>'; return; }
+  let syms = Object.keys(b.rows);
+  if (sub.botMk === "sp500") { const s = new Set((m && m.sp500) || []); syms = syms.filter((x) => s.has(x)); }
+  else if (sub.botMk === "ndx") { const s = new Set((m && m.ndx) || []); syms = syms.filter((x) => s.has(x)); }
+  else if (sub.botMk === "twse") syms = syms.filter((x) => (b.market || {})[x] === "上市");
+  else if (sub.botMk === "tpex") syms = syms.filter((x) => (b.market || {})[x] === "上櫃");
+  const res = [];
+  for (const s of syms) {
+    const r = b.rows[s], last = r[0], hi = r[1 + wi * 2], lo = r[2 + wi * 2];
+    if (!last || !hi || !lo) continue;
+    const drop = (last - hi) / hi * 100, reb = (last - lo) / lo * 100;
+    if (drop > -sub.botDrop || reb < sub.botReb) continue;
+    res.push({ s, last, drop, reb });
+  }
+  res.sort((a, c) => a.drop - c.drop);
+  if ((sub.botMk === "sp500" || sub.botMk === "ndx") && !syms.length) { box.innerHTML = '<div class="empty">成分股名單還沒產生，等雲端排程跑完。</div>'; return; }
+  const held = new Set(((D.holdings && D.holdings.positions) || []).map((x) => x.symbol));
+  box.innerHTML = `<div class="note">掃描 ${nf0.format(syms.length)} 檔，符合 ${nf0.format(res.length)} 檔${res.length > 200 ? "（只列跌最深的 200 檔）" : ""}</div>
+    ${res.length ? `<div class="list">${res.slice(0, 200).map((x, i) => `<div class="item" style="padding:9px 14px"><span class="tiny muted" style="width:22px">${i + 1}</span>
+      <div class="grow"><div class="row" style="gap:6px"><span class="sym" style="font-size:14px">${esc(isTw ? (b.names[x.s] || x.s) : x.s)}</span>${held.has(x.s) ? '<span class="b b-na">持股</span>' : ""}</div>${isTw ? "" : `<div class="tiny muted">${esc((b.names || {})[x.s] || "")}</div>`}</div>
+      <div style="text-align:right"><div class="num small"><span class="down" style="font-weight:700">${x.drop.toFixed(1)}%</span>　反彈 ${x.reb.toFixed(1)}%</div><div class="tiny muted num">${fmtG(x.last)}</div></div></div>`).join("")}</div>` : '<div class="empty">沒有股票符合條件，可以放寬跌幅或縮短天數。</div>'}`;
+}
+document.addEventListener("input", (e) => {
+  if (e.target.id !== "botDrop" && e.target.id !== "botReb") return;
+  const v = Math.max(0, Math.min(90, +e.target.value || 0));
+  if (e.target.id === "botDrop") sub.botDrop = v; else sub.botReb = v;
+  clearTimeout(drawBottom._t); drawBottom._t = setTimeout(drawBottom, 250);
+});
+
+function marketMore() {
+  const links = [["每日行情（可放大看個股）", "每日行情"], ["自選股清單（新增、刪除）", "自選股清單"], ["個股對比（任意代號）", "個股對比"], ["抄底怪物（含 Rule of 30）", ""], ["尋找職缺", "尋找職缺"]];
+  return `<div class="note">這些功能需要即時查 Yahoo 或寫入資料，還是在 Streamlit 網站做。</div>
+    <div class="list">${links.map(([label, path]) => `<a class="item" style="color:inherit" href="${ST_URL}${encodeURI(path)}" target="_blank" rel="noopener"><span class="grow">${label}</span><span style="color:var(--gold)">›</span></a>`).join("")}</div>`;
 }
 
 // ── 設定 ──────────────────────────────────────────────────
@@ -1141,6 +1407,7 @@ document.addEventListener("click", async (e) => {
 $("#settingsBtn").addEventListener("click", () => { location.hash = "#settings"; });
 $("#refreshBtn").addEventListener("click", async () => {
   Object.keys(cache).forEach((k) => delete cache[k]);
+  Object.keys(MK).forEach((k) => delete MK[k]);
   D._picks = null;
   $("#refreshBtn").style.opacity = ".4";
   await loadAll();

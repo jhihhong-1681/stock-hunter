@@ -40,7 +40,8 @@
 - 日曆分頁直接用 iframe 嵌 `portfolio-calendar/index.html`、`networth.html`，交易紀錄嵌 `journal.html`（跟 Streamlit 一樣用 `#api=&key=` 帶金鑰）。
 - 研究監控日誌、Hunting、待辦、未成交訂單「不追蹤」直接從瀏覽器呼叫阿紘的 Apps Script（`research_log_relay.gs`、`journal_relay.gs`）。網址和金鑰**不進 repo**：阿紘在 App 的「設定」貼一次 Streamlit secrets，只存那支手機的 localStorage（`jhihhong-1681.github.io` 這個網域共用，他其他 GitHub Pages 專案也讀得到）。Hunting／待辦的 key 格式跟 `utils/hunting.py` 完全一致，兩邊看到同一份。
 - 價格：瀏覽器抓不到 Yahoo，所以 `scripts/screen_universe.py` 每天順便寫 `data/last_close.json`（全美股普通股最新收盤＋前一日收盤，公開資料），App 用它算未成交訂單距限價、研究推薦漲跌幅。沒持有的期權沒有報價。
-- 第二版待做：市場分頁（每日行情、產業輪動、個股對比等）要另外由 GitHub Actions 先算好 JSON；目前先連到 Streamlit。「新建倉位待補紀錄」、研究推薦用 Yahoo 收盤驗證推薦價、只寫月份的期權合約查到期日，也還只在 Streamlit。
+- 市場分頁（2026-12-22 第二版）：行情（大盤＋S&P 500／台股上市櫃熱力圖）、產業輪動、法人籌碼、自選・對比、抄底怪物。資料由 GitHub Actions「App Market Data」（`.github/workflows/app_market.yml` → `scripts/build_app_market.py`，台北 06:20、14:10 週一到週五）寫 `data/app/market.json`、`data/app/bottom_tw.json`；美股抄底資料由選股掃描順便寫 `data/app/bottom_us.json`。產業 ETF 清單、熱力圖區間是從 `pages/7_產業輪動.py`、`pages/2_每日行情.py` 照抄的，**改那兩頁的清單時 `build_app_market.py` 要一起改**。法人籌碼直接讀 `data/institutional_latest.json`、`futures_latest.json`。
+- 還只在 Streamlit 的：「新建倉位待補紀錄」、研究推薦用 Yahoo 收盤驗證推薦價、只寫月份的期權合約查到期日、抄底怪物的 Rule of 30 基本面篩選、自選股清單的新增刪除、任意代號的個股對比、熱力圖放大看個股。
 
 ## 交易系統（`pages/12_交易系統.py` + `utils/trading_system.py` + `utils/fundamentals.py`）
 

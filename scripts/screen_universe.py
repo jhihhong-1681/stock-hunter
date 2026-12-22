@@ -114,6 +114,23 @@ def stab_metrics(vals):
 
 LAST_CLOSE: dict[str, list] = {}
 LAST_CLOSE_OUT = ROOT / "data" / "last_close.json"
+# 手機 App「抄底怪物」用：每檔在各天數區間（含今天共 N+1 根日線）的最高、最低收盤，App 依使用者選的天數算跌幅與反彈
+BOTTOM_WINDOWS = (5, 15, 30, 60, 90, 180)
+BOTTOM: dict[str, list] = {}
+BOTTOM_OUT = ROOT / "data" / "app" / "bottom_us.json"
+
+
+def _r4(x: float) -> float:
+    return float(f"{x:.4g}")
+
+
+def bottom_row(ser) -> list:
+    vals = [float(x) for x in ser.values[-(max(BOTTOM_WINDOWS) + 1):]]
+    row = [_r4(vals[-1])]
+    for w in BOTTOM_WINDOWS:
+        win = vals[-(w + 1):]
+        row += [_r4(max(win)), _r4(min(win))] if len(win) == w + 1 else [None, None]
+    return row
 
 
 def save_last_close() -> None:
@@ -125,6 +142,19 @@ def save_last_close() -> None:
                                              ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     except Exception as e:   # 不能讓這個附加輸出拖垮選股
         print(f"last_close.json 寫入失敗：{e}", flush=True)
+
+
+
+def save_bottom(universe: dict) -> None:
+    try:
+        BOTTOM_OUT.parent.mkdir(parents=True, exist_ok=True)
+        dates = sorted({v[2] for v in LAST_CLOSE.values()})
+        BOTTOM_OUT.write_text(json.dumps({"date": dates[-1] if dates else None, "windows": list(BOTTOM_WINDOWS),
+                                          "names": {k: universe.get(k, "") for k in sorted(BOTTOM)},
+                                          "rows": {k: v for k, v in sorted(BOTTOM.items())}},
+                                         ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    except Exception as e:
+        print(f"bottom_us.json 寫入失敗：{e}", flush=True)
 
 
 def scan_prices(universe: dict, rules: Rules, held: set):
@@ -150,6 +180,7 @@ def scan_prices(universe: dict, rules: Rules, held: set):
             ser = close[sym].dropna()
             if len(ser):   # 手機 App 用的全美股最新收盤（data/last_close.json），不影響篩選
                 LAST_CLOSE[sym] = [round(float(ser.iloc[-1]), 4), round(float(ser.iloc[-2]), 4) if len(ser) > 1 else None, str(ser.index[-1].date())]
+                BOTTOM[sym] = bottom_row(ser)
             if len(ser) < MIN_HISTORY:
                 continue
             stats["with_data"] += 1
@@ -394,6 +425,7 @@ def main():
     if stats["with_data"] < 1000:
         raise RuntimeError(f"價格資料太少（{stats['with_data']} 檔），不更新結果：{stats}")
     save_last_close()
+    save_bottom(universe)
     cands.sort(key=lambda c: (c["dd_vol"] or 0))          # 最超跌的先抓財報
     cache, n_fetch, n_failed = get_fundamentals(cands, today)
     pcache = get_profiles([c["symbol"] for c in cands], today)
