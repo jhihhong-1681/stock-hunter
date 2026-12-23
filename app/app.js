@@ -260,6 +260,17 @@ function estCard(e) {
     <div class="note">不用更新 Sheet，雲端用收盤價自動算；台北 13:30 的每日快照進來後改用 Sheet 數字。${notes.length ? "<br>" + esc(notes.join("；")) + "。" : ""}</div>
   </div>`;
 }
+// 每日快照第 4b 步的檢查（SNAPSHOT_TASK.md）：期權現值整批沒變、有 Firstrade 成交信但 Sheet 部位沒動
+function sheetAlert(h) {
+  const c = (h && h.sheetCheck) || {};
+  const md = (d) => String(d).slice(5).replace("-", "/");
+  const lines = [];
+  if (c.optionsAllUnchanged) lines.push(`期權現值全部跟上次快照一樣${c.optionsUnchangedDays > 1 ? `（已連續 ${c.optionsUnchangedDays} 個交易日）` : ""}，可能忘了更新。`);
+  if ((c.unreflectedTrades || []).length) lines.push(`Firstrade ${c.unreflectedTrades.map(md).join("、")} 有成交確認信，但 Sheet 的股數、現金、已實現損益${c.lastChange ? `從 ${md(c.lastChange)} 之後` : ""}都沒變。`);
+  if (!lines.length) return "";
+  return `<div class="card" style="border:1px solid var(--gold)"><div style="font-weight:700;margin-bottom:6px">你的 Sheet 可能沒更新（${esc(md(h.asOf || ""))} 快照）</div>
+    ${lines.map((l) => `<div class="small" style="margin-top:4px">${esc(l)}</div>`).join("")}</div>`;
+}
 function dayDiffTrading(a, b) {
   let n = 0;
   for (let d = new Date(a + "T00:00:00Z"); d < new Date(b + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + 1)) {
@@ -282,7 +293,7 @@ function viewHome() {
   const acts = [...urgent, ...others].slice(0, 5);
   const orders = pendingAlive([]).orders;
   const est = D.est && D.est.status === "estimate" && D.est.date > (lastD || "") ? D.est : null;
-  return `${est ? estCard(est) : ""}
+  return `${sheetAlert(h)}${est ? estCard(est) : ""}
   <div class="card hero">
     <div class="small muted">${est ? "Sheet 快照" : "最近一個交易日"}（${esc(lastD ? lastD.slice(5).replace("-", "/") : "-")}）損益</div>
     <div class="big num ${cls(last.delta)}">${last.delta == null ? "-" : (last.delta > 0 ? "+" : "") + fmtNT(last.delta)}
