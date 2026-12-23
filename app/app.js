@@ -96,17 +96,18 @@ async function fetchJSON(path) {
 }
 const D = { ready: false };
 async function loadAll() {
-  for (const k of ["PORTFOLIO_HISTORY", "HOLDINGS", "PENDING_ORDERS", "TRADES"]) delete window[k];
-  const [, , , , sig, scr, news, lc, est] = await Promise.all([
+  for (const k of ["PORTFOLIO_HISTORY", "HOLDINGS", "PENDING_ORDERS", "TRADES", "POSITIONS_HISTORY"]) delete window[k];
+  const [, , , , , sig, scr, news, lc, est] = await Promise.all([
     loadScript("portfolio-calendar/data.js"), loadScript("portfolio-calendar/holdings.js"),
     loadScript("portfolio-calendar/pending_orders.js"), loadScript("portfolio-calendar/trades.js"),
+    loadScript("portfolio-calendar/positions_history.js"),
     fetchJSON("data/trading_signals.json"), fetchJSON("data/screener.json"), fetchJSON("data/news_scores.json"), fetchJSON("data/last_close.json"),
     fetchJSON("data/app/portfolio_est.json"),
   ]);
   Object.assign(D, {
     history: window.PORTFOLIO_HISTORY || [], holdings: window.HOLDINGS || null,
     pending: window.PENDING_ORDERS || [], trades: window.TRADES || [],
-    sig, scr, news: news || {}, lastClose: (lc && lc.prices) || {}, lastCloseDate: lc && lc.date, est, ready: true,
+    sig, scr, news: news || {}, lastClose: (lc && lc.prices) || {}, lastCloseDate: lc && lc.date, est, posHist: window.POSITIONS_HISTORY || {}, ready: true,
   });
   D.daily = buildDaily(D.history);
 }
@@ -243,7 +244,7 @@ document.addEventListener("click", (e) => {
 // ── 總覽 ──────────────────────────────────────────────────
 // 美股收盤後雲端估算（scripts/build_app_market.py → data/app/portfolio_est.json）：
 // 最新快照的持股 × 收盤價，期權用 Option Prices 的成交價，再加快照之後 Firstrade 成交紀錄的正股買賣。13:30 快照進來後就不顯示。
-function estCard(e) {
+function estCard(e, last, lastD) {
   const notes = [];
   if ((e.missing || []).length) notes.push(`${e.missing.length} 檔抓不到收盤價，沿用快照數字`);
   if ((e.trades_applied || []).length) notes.push(`已算進快照後的 ${e.trades_applied.length} 筆正股成交`);
@@ -257,6 +258,7 @@ function estCard(e) {
       <div><div class="l">估算總資產</div><div class="v num">${fmtInt(e.total)}</div></div>
       <div><div class="l">現金</div><div class="v num">${fmtInt(e.cash)}</div></div>
     </div>
+    ${last && last.delta != null ? `<div class="small muted" style="margin-top:8px">前一份 Sheet 快照（${esc(String(lastD || "").slice(5).replace("-", "/"))}）：<span class="${cls(last.delta)}">${(last.delta > 0 ? "+" : "") + fmtNT(last.delta)}</span></div>` : ""}
     <div class="note">不用更新 Sheet，雲端用收盤價自動算；台北 13:30 的每日快照進來後改用 Sheet 數字。${notes.length ? "<br>" + esc(notes.join("；")) + "。" : ""}</div>
   </div>`;
 }
@@ -288,14 +290,17 @@ function viewHome() {
   const ym = (lastD || todayTaipei()).slice(0, 7), y = ym.slice(0, 4);
   const mRet = periodReturn(ym), yRet = periodReturn(y);
   const sig = D.sig || { actions: [] };
-  const urgent = (sig.actions || []).filter((a) => a.kind === "stop" || a.kind === "near");
-  const others = (sig.actions || []).filter((a) => a.kind === "add" || a.kind === "entry");
-  const acts = [...urgent, ...others].slice(0, 5);
+  const all = sig.actions || [];
+  // 已觸發止損的每天都一樣，收成一行（阿紘 12/23 選的）；新的提醒排在上面
+  const stops = all.filter((a) => a.kind === "stop");
+  const fresh = [...all.filter((a) => a.kind === "near"), ...all.filter((a) => a.kind === "add" || a.kind === "entry")];
+  const acts = fresh.slice(0, 5);
   const orders = pendingAlive([]).orders;
   const est = D.est && D.est.status === "estimate" && D.est.date > (lastD || "") ? D.est : null;
-  return `${sheetAlert(h)}${est ? estCard(est) : ""}
+  const md = (d) => (d ? d.slice(5).replace("-", "/") : "-");
+  const hero = est ? estCard(est, last, lastD) : `
   <div class="card hero">
-    <div class="small muted">${est ? "Sheet 快照" : "最近一個交易日"}（${esc(lastD ? lastD.slice(5).replace("-", "/") : "-")}）損益</div>
+    <div class="small muted">${esc(md(lastD))} 損益（Sheet 快照）</div>
     <div class="big num ${cls(last.delta)}">${last.delta == null ? "-" : (last.delta > 0 ? "+" : "") + fmtNT(last.delta)}
       <span style="font-size:16px">${last.pct == null ? "" : signed(last.pct, 2)}</span></div>
     <div class="kv" style="margin-top:10px">
@@ -308,33 +313,86 @@ function viewHome() {
       <div><div class="l">未實現</div><div class="v num">${t.unrealizedPL == null ? "-" : signedNT(t.unrealizedPL).replace("NT$", "")}</div></div>
       <div><div class="l">現金</div><div class="v num">${fmtInt(t.cash)}</div></div>
     </div>
-  </div>
+  </div>`;
+  const mv = movers(est);
+  const exp = expiringOptions(h, 7);
+  return `${sheetAlert(h)}${hero}
+  <div class="sec"><h2>持股誰動最大</h2><a href="#trade" data-sub="trade:hold">全部持股 ›</a></div>
+  ${mv.rows.length ? `<div class="list">${mv.rows.map((r) => `<div class="item"><div class="grow"><div style="font-size:14px;font-weight:600">${esc(r.label)}${r.isNew ? ' <span class="tiny muted">新部位</span>' : ""}</div>
+      <div class="tiny muted">現值 ${fmtInt(r.value)}</div></div>
+      <div style="text-align:right"><div class="num ${cls(r.delta)}" style="font-weight:700">${(r.delta > 0 ? "+" : "") + fmtNT(r.delta)}</div>
+      <div class="tiny num ${cls(r.delta)}">${r.pct == null ? "" : signed(r.pct, 1, 1)}</div></div></div>`).join("")}</div>
+    <div class="note">${esc(mv.note)}</div>` : `<div class="empty">${esc(mv.note || "還沒有可以比較的前一天資料")}</div>`}
   <div class="sec"><h2>今日行動</h2><a href="#trade">交易系統 ›</a></div>
-  ${acts.length ? `<div class="list">${acts.map((a) => `<div class="item"><div class="sym" style="width:60px;color:${a.kind === "stop" ? "#FF7043" : a.kind === "near" ? "#F5A623" : "var(--gold)"}">${esc(a.symbol)}</div>
-    <div class="grow"><div style="font-size:14px;font-weight:600">${esc(a.title.replace(a.symbol, "").trim())}</div><div class="tiny muted">${esc(a.detail)}</div></div></div>`).join("")}</div>
-    ${(sig.actions || []).length > acts.length ? `<div class="note">另外還有 ${(sig.actions || []).length - acts.length} 項，在交易頁的「今日」。</div>` : ""}`
+  ${acts.length || stops.length ? `<div class="list">${acts.map((a) => `<div class="item"><div class="sym" style="width:60px;color:${a.kind === "near" ? "#F5A623" : "var(--gold)"}">${esc(a.symbol)}</div>
+    <div class="grow"><div style="font-size:14px;font-weight:600">${esc(a.title.replace(a.symbol, "").trim())}</div><div class="tiny muted">${esc(a.detail)}</div></div></div>`).join("")}
+    ${stops.length ? `<a class="item" href="#trade" style="color:inherit"><div class="sym" style="width:60px;color:#FF7043">止損</div>
+      <div class="grow"><div style="font-size:14px;font-weight:600">持續止損中 ${stops.length} 檔</div><div class="tiny muted">${esc(stops.map((a) => a.symbol).join("、"))}</div></div></a>` : ""}</div>
+    ${fresh.length > acts.length ? `<div class="note">另外還有 ${fresh.length - acts.length} 項，在交易頁的「今日」。</div>` : ""}`
     : '<div class="empty">今天沒有需要處理的動作</div>'}
-  <div class="sec"><h2>研究與清單</h2><a href="#research">研究頁 ›</a></div>
-  <div id="homeResearch">${hasResearch() || hasJournal() ? '<div class="card muted small">讀取中…（第一次約 10～30 秒）</div>'
-    : `<div class="card small">研究監控日誌、Hunting、待辦要先在<a href="#settings">設定</a>貼一次金鑰。</div>`}</div>
+  <div class="sec"><h2>7 天內到期的期權</h2></div>
+  ${exp.length ? `<div class="list">${exp.map((o) => `<div class="item"><div class="grow"><div style="font-size:14px;font-weight:600">${esc(o.name)}</div>
+      <div class="tiny muted">現值 ${fmtInt(o.value)} · 損益 ${o.pct == null ? "-" : signed(o.pct, 0, 1)}</div></div>
+      <div style="text-align:right;font-weight:700;color:${o.dte <= 2 ? "#FF7043" : "#F5A623"}">${o.dte < 0 ? "已過到期日" : o.dte === 0 ? "今天到期" : `${o.dte} 天後到期`}</div></div>`).join("")}</div>`
+    : '<div class="empty">7 天內沒有到期的期權</div>'}
+  <div class="sec"><h2>Hunting 與待辦</h2><a href="#research" data-sub="research:lists">清單 ›</a></div>
+  <div id="homeResearch">${hasJournal() ? '<div class="card muted small">讀取中…</div>'
+    : `<div class="card small">Hunting、待辦要先在<a href="#settings">設定</a>貼一次金鑰。</div>`}</div>
   <div class="card row" style="justify-content:space-between"><div><div class="small muted">未成交訂單</div><div style="font-weight:700" id="homeOrders">${orders.length} 筆 · ${new Set(orders.map((o) => o.symbol)).size} 檔</div></div>
     <a class="btn sm" href="#research" data-sub="research:orders">查看</a></div>
-  <div class="note">快照 ${esc(h.asOf || "-")}（台北 13:30 從你的 Sheet 讀）· 交易系統價格 ${esc((D.sig && D.sig.price_date) || "-")} 收盤。</div>`;
+  <div class="note">快照 ${esc(h.asOf || "-")}（台北 13:30 從你的 Sheet 讀）· 交易系統價格 ${esc((D.sig && D.sig.price_date) || "-")} 收盤。研究監控日誌在研究頁。</div>`;
+}
+// 持股誰動最大（阿紘 12/23：照賺賠金額排）。有收盤後估算時用估算對快照；否則用 positions_history 最後兩天的損益差（跟 Sheet 一致）。
+function movers(est) {
+  const out = [];
+  let note = "";
+  if (est) {
+    for (const p of est.positions || []) {
+      if (p.value == null || p.prev == null) continue;
+      out.push({ label: p.type === "option" ? p.name : p.symbol, value: p.value, delta: p.value - p.prev, pct: p.prev ? ((p.value - p.prev) / p.prev) * 100 : null });
+    }
+    note = `${est.date.slice(5).replace("-", "/")} 收盤後估算，跟 ${String(est.base_date || "").slice(5).replace("-", "/")} 的 Sheet 快照比。`;
+  } else {
+    const ph = D.posHist || {};
+    const ds = Object.keys(ph).sort();
+    if (ds.length < 2) return { rows: [], note: "還沒有可以比較的前一天資料" };
+    const cur = ph[ds[ds.length - 1]], prev = ph[ds[ds.length - 2]];
+    const key = (p) => `${p.symbol}|${p.name}`;
+    const pm = new Map((prev.positions || []).map((p) => [key(p), p]));
+    const val = new Map(((D.holdings || {}).positions || []).map((p) => [key(p), p.value]));
+    for (const p of cur.positions || []) {
+      if (!val.has(key(p))) continue; // 今天平倉的不列
+      const q = pm.get(key(p));
+      const now = (p.pl || 0) + (p.realized || 0), was = q ? (q.pl || 0) + (q.realized || 0) : 0;
+      const v = val.get(key(p));
+      const d = now - was;
+      out.push({ label: p.name && /call|put/i.test(p.name) ? p.name : p.symbol, value: v, delta: d, pct: v - d ? (d / (v - d)) * 100 : null, isNew: !q });
+    }
+    note = `${ds[ds.length - 1].slice(5).replace("-", "/")} 對 ${ds[ds.length - 2].slice(5).replace("-", "/")}，用 Sheet 快照的損益差。`;
+  }
+  out.sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta));
+  return { rows: out.filter((r) => Math.abs(r.delta) >= 1).slice(0, 6), note };
+}
+// 7 天內到期的期權（阿紘 12/23：總覽只放快到期）
+function expiringOptions(h, days) {
+  const today = new Date(todayTaipei() + "T00:00:00Z");
+  const out = [];
+  for (const p of (h && h.positions) || []) {
+    if (p.type !== "option") continue;
+    const m = String(p.name || "").match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
+    if (!m) continue;
+    const yy = m[3].length === 2 ? 2000 + +m[3] : +m[3];
+    const exp = new Date(Date.UTC(yy, +m[1] - 1, +m[2]));
+    const dte = Math.round((exp - today) / 86400000);
+    if (dte <= days) out.push({ name: p.name, value: p.value, pct: p.pct, dte });
+  }
+  return out.sort((a, b) => a.dte - b.dte);
 }
 AFTER.home = async () => {
   const box = $("#homeResearch");
-  if (!box || !(hasResearch() || hasJournal())) return;
+  if (!box || !hasJournal()) return;
   const parts = [];
   try {
-    if (hasResearch()) {
-      const dates = await researchDates();
-      const [day] = dates.length ? await researchDays([dates[0]]) : [];
-      if (day) {
-        const buys = day.articles.filter((a) => /買進/.test((a.entryExit || {}).action || "")).length;
-        parts.push(`<a class="card" style="display:block;color:inherit" href="#research" data-sub="research:log"><div class="small muted">研究監控日誌 · ${esc(dayTitle(day.date))}</div>
-          <div style="font-size:18px;font-weight:800">${day.articles.length} 篇新文章</div><div class="small" style="color:var(--gold)">${buys} 篇有買進建議 ›</div></a>`);
-      }
-    }
     if (hasJournal()) {
       const keys = await removedKeys();
       const hunts = parsePrefixed(keys, "hunt|"), todos = parsePrefixed(keys, "todo|");
@@ -348,7 +406,7 @@ AFTER.home = async () => {
     }
     if (route() === "home" && $("#homeResearch")) $("#homeResearch").innerHTML = parts.join("") || "";
   } catch (e) {
-    if ($("#homeResearch")) $("#homeResearch").innerHTML = `<div class="err">研究資料讀取失敗：${esc(e.message)}</div>`;
+    if ($("#homeResearch")) $("#homeResearch").innerHTML = `<div class="err">清單讀取失敗：${esc(e.message)}</div>`;
   }
 };
 
