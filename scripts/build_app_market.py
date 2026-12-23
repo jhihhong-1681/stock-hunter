@@ -224,6 +224,18 @@ def holdings_meta() -> tuple[str | None, dict]:
     return (m.group(1) if m else None), (_js_obj(t.group(1)) if t else {})
 
 
+def after_close(est_date: str) -> bool:
+    """現在是不是在 est_date 美股收盤（美東 16:00）之後、下一個交易日開盤（09:30）之前。"""
+    from datetime import timedelta
+    from zoneinfo import ZoneInfo
+    now = datetime.now(ZoneInfo("America/New_York"))
+    close = datetime.fromisoformat(est_date + "T16:05").replace(tzinfo=ZoneInfo("America/New_York"))
+    nxt = close + timedelta(days=1)
+    while nxt.weekday() >= 5:
+        nxt += timedelta(days=1)
+    return close <= now < nxt.replace(hour=9, minute=30)
+
+
 def portfolio_estimate(closes: pd.DataFrame, est_date: str | None) -> dict:
     """不用等 Sheet：拿最新快照的持股，套美股收盤價（正股）和 Option Prices 的成交價（期權），
     再加上快照之後 Firstrade 成交紀錄裡的正股買賣，估出收盤後的總資產。13:30 的每日快照出來後以快照為準。"""
@@ -269,13 +281,24 @@ def portfolio_estimate(closes: pd.DataFrame, est_date: str | None) -> dict:
         n = shares.get(r["symbol"], 0)
         c = closes[r["symbol"]].dropna() if r["symbol"] in closes.columns else pd.Series(dtype=float)
         c = c[[str(d.date()) <= est_date for d in c.index]] if len(c) else c
-        if len(c) and str(c.index[-1].date()) == est_date:
-            r["price"] = r4(c.iloc[-1]); r["value"] = round(n * float(c.iloc[-1]) * USD_TWD)
+        px = float(c.iloc[-1]) if len(c) and str(c.index[-1].date()) == est_date else None
+        if px is None and after_close(est_date):
+            # Yahoo 的日線有時收盤後好幾個小時還沒有當天那根（指數有、個股沒有）；收盤後到隔天開盤前，報價就是當天收盤價
+            try:
+                px = float(yf.Ticker(r["symbol"]).fast_info["last_price"]); r["source"] = "quote"
+            except Exception as e:
+                print(f"  {r['symbol']} 報價：{e}", flush=True)
+        if px:
+            r["price"] = r4(px); r["value"] = round(n * px * USD_TWD)
         else:
             r["value"] = r.get("prev") or 0
             missing.append(r["symbol"])
         r["shares"] = n
     rows = [r for r in rows if not (r["type"] == "stock" and r.get("shares") == 0)]
+    stocks = [r for r in rows if r["type"] == "stock"]
+    if stocks and sum(r["symbol"] in missing for r in stocks) > len(stocks) * 0.3:
+        res.update({"status": "waiting", "missing": missing})
+        return res
     total = round(cash + sum(r["value"] for r in rows))
     base = totals.get("totalAssets")
     res.update({"status": "estimate", "total": total, "cash": round(cash),
