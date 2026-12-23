@@ -24,10 +24,12 @@ import yfinance as yf
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from utils.trading_system import read_positions  # noqa: E402
+from utils.trading_system import _js_obj, read_positions, read_trades  # noqa: E402
 
 OUT = ROOT / "data" / "app" / "market.json"
 OUT_TW = ROOT / "data" / "app" / "bottom_tw.json"
+OUT_EST = ROOT / "data" / "app" / "portfolio_est.json"
+USD_TWD = 31
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
 
 INDICES = {"^TWII": "台股加權", "^GSPC": "S&P 500", "^IXIC": "Nasdaq", "DIA": "道瓊ETF", "^SOX": "費城半導體"}
@@ -213,6 +215,76 @@ def taiwan() -> dict[str, tuple[str, str, str]]:
     return out
 
 
+def holdings_meta() -> tuple[str | None, dict]:
+    """holdings.js 的 asOf 與 totals（每日快照寫的，Sheet 的數字）。"""
+    import re
+    text = (ROOT / "portfolio-calendar" / "holdings.js").read_text(encoding="utf-8")
+    m = re.search(r'asOf:\s*"([0-9-]+)"', text)
+    t = re.search(r"totals:\s*(\{[^}]*\})", text)
+    return (m.group(1) if m else None), (_js_obj(t.group(1)) if t else {})
+
+
+def portfolio_estimate(closes: pd.DataFrame, est_date: str | None) -> dict:
+    """不用等 Sheet：拿最新快照的持股，套美股收盤價（正股）和 Option Prices 的成交價（期權），
+    再加上快照之後 Firstrade 成交紀錄裡的正股買賣，估出收盤後的總資產。13:30 的每日快照出來後以快照為準。"""
+    as_of, totals = holdings_meta()
+    res = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "date": est_date,
+           "base_date": as_of, "base_total": totals.get("totalAssets")}
+    if not est_date or not as_of or est_date <= as_of or totals.get("cash") is None:
+        res["status"] = "snapshot_current"
+        return res
+    opt = json.loads((ROOT / "data" / "option_prices.json").read_text(encoding="utf-8")).get("by_date", {}).get(est_date, {})
+    cash = float(totals["cash"])
+    rows, missing = [], []
+    shares = {}
+    for p in read_positions():
+        if p.get("type") == "option":
+            q = opt.get(f'{p["symbol"]}|{p["name"]}', {})
+            if q.get("price") is not None:
+                val = q["price"] * p["shares"] * USD_TWD
+            else:
+                val = p.get("value") or 0
+                missing.append(p["name"])
+            rows.append({"symbol": p["symbol"], "name": p["name"], "type": "option", "value": round(val),
+                         "prev": p.get("value"), "price": q.get("price")})
+        else:
+            shares[p["symbol"]] = shares.get(p["symbol"], 0) + (p.get("shares") or 0)
+            rows.append({"symbol": p["symbol"], "name": p["name"], "type": "stock", "prev": p.get("value")})
+    applied, skipped = [], []
+    for t in read_trades():
+        if not (as_of < t.get("date", "") <= est_date):
+            continue
+        if t.get("type") != "stock":
+            skipped.append(f'{t["date"]} {t.get("side")} {t.get("description") or t["symbol"]}')
+            continue
+        sign = 1 if t.get("side") == "買進" else -1
+        shares[t["symbol"]] = shares.get(t["symbol"], 0) + sign * t["qty"]
+        cash -= sign * t["qty"] * t["price"] * USD_TWD
+        applied.append(f'{t["date"]} {t["side"]} {t["symbol"]} {t["qty"]} 股 @ {t["price"]}')
+        if not any(r["symbol"] == t["symbol"] and r["type"] == "stock" for r in rows):
+            rows.append({"symbol": t["symbol"], "name": t["symbol"], "type": "stock", "prev": 0})
+    for r in rows:
+        if r["type"] != "stock":
+            continue
+        n = shares.get(r["symbol"], 0)
+        c = closes[r["symbol"]].dropna() if r["symbol"] in closes.columns else pd.Series(dtype=float)
+        c = c[[str(d.date()) <= est_date for d in c.index]] if len(c) else c
+        if len(c) and str(c.index[-1].date()) == est_date:
+            r["price"] = r4(c.iloc[-1]); r["value"] = round(n * float(c.iloc[-1]) * USD_TWD)
+        else:
+            r["value"] = r.get("prev") or 0
+            missing.append(r["symbol"])
+        r["shares"] = n
+    rows = [r for r in rows if not (r["type"] == "stock" and r.get("shares") == 0)]
+    total = round(cash + sum(r["value"] for r in rows))
+    base = totals.get("totalAssets")
+    res.update({"status": "estimate", "total": total, "cash": round(cash),
+                "change": None if base is None else total - base,
+                "pct": None if not base else round((total - base) / base * 100, 2),
+                "positions": rows, "missing": missing, "trades_applied": applied, "trades_skipped": skipped})
+    return res
+
+
 def main() -> None:
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     prev = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
@@ -224,7 +296,9 @@ def main() -> None:
     except Exception:
         watch = []
     held = sorted({p["symbol"] for p in read_positions() if not p.get("type")})
-    watch_syms = sorted(set(watch) | set(held))
+    as_of, _ = holdings_meta()
+    traded = {t["symbol"] for t in read_trades() if t.get("type") == "stock" and as_of and t.get("date", "") > as_of}
+    watch_syms = sorted(set(watch) | set(held) | traded)
     base = list(INDICES) + list(SECTOR_ETFS.values()) + watch_syms
     print(f"大盤／ETF／自選 {len(base)} 檔", flush=True)
     df = download(sorted(set(base)), "1y")
@@ -240,6 +314,16 @@ def main() -> None:
     w = closes[[s for s in watch_syms + ["^GSPC", "^IXIC"] if s in closes.columns]].dropna(how="all")
     out["watch"] = {"dates": [str(d.date()) for d in w.index], "watchlist": watch, "held": held,
                     "series": {s: [r4(x) for x in w[s].tolist()] for s in w.columns}}
+
+    # 1b. 收盤後估算總資產（不用等 Sheet；13:30 快照出來後 App 以快照為準）
+    try:
+        spx = series(df, "Close", "^GSPC")
+        est = portfolio_estimate(closes, str(spx.index[-1].date()) if len(spx) else None)
+        OUT_EST.write_text(json.dumps(est, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        print(f"估算：{est.get('date')} {est.get('status')} 總資產 {est.get('total')} 變動 {est.get('change')}，"
+              f"缺價 {est.get('missing')}，套用成交 {len(est.get('trades_applied', []))}、未計入 {est.get('trades_skipped')}", flush=True)
+    except Exception as e:
+        print(f"估算失敗：{e}", flush=True); out["errors"].append("收盤後估算失敗")
 
     # 2. S&P 500 熱力圖、Nasdaq 100 名單（抄底怪物的市場範圍）
     try:

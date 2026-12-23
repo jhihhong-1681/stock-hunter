@@ -97,15 +97,16 @@ async function fetchJSON(path) {
 const D = { ready: false };
 async function loadAll() {
   for (const k of ["PORTFOLIO_HISTORY", "HOLDINGS", "PENDING_ORDERS", "TRADES"]) delete window[k];
-  const [, , , , sig, scr, news, lc] = await Promise.all([
+  const [, , , , sig, scr, news, lc, est] = await Promise.all([
     loadScript("portfolio-calendar/data.js"), loadScript("portfolio-calendar/holdings.js"),
     loadScript("portfolio-calendar/pending_orders.js"), loadScript("portfolio-calendar/trades.js"),
     fetchJSON("data/trading_signals.json"), fetchJSON("data/screener.json"), fetchJSON("data/news_scores.json"), fetchJSON("data/last_close.json"),
+    fetchJSON("data/app/portfolio_est.json"),
   ]);
   Object.assign(D, {
     history: window.PORTFOLIO_HISTORY || [], holdings: window.HOLDINGS || null,
     pending: window.PENDING_ORDERS || [], trades: window.TRADES || [],
-    sig, scr, news: news || {}, lastClose: (lc && lc.prices) || {}, lastCloseDate: lc && lc.date, ready: true,
+    sig, scr, news: news || {}, lastClose: (lc && lc.prices) || {}, lastCloseDate: lc && lc.date, est, ready: true,
   });
   D.daily = buildDaily(D.history);
 }
@@ -240,6 +241,33 @@ document.addEventListener("click", (e) => {
 });
 
 // ── 總覽 ──────────────────────────────────────────────────
+// 美股收盤後雲端估算（scripts/build_app_market.py → data/app/portfolio_est.json）：
+// 最新快照的持股 × 收盤價，期權用 Option Prices 的成交價，再加快照之後 Firstrade 成交紀錄的正股買賣。13:30 快照進來後就不顯示。
+function estCard(e) {
+  const notes = [];
+  if ((e.missing || []).length) notes.push(`${e.missing.length} 檔抓不到收盤價，沿用快照數字`);
+  if ((e.trades_applied || []).length) notes.push(`已算進快照後的 ${e.trades_applied.length} 筆正股成交`);
+  if ((e.trades_skipped || []).length) notes.push(`${e.trades_skipped.length} 筆期權成交還沒算進去`);
+  const multi = e.base_date && e.date && dayDiffTrading(e.base_date, e.date) > 1;
+  return `<div class="card hero">
+    <div class="small muted">美股收盤後估算（${esc(e.date.slice(5).replace("-", "/"))}）${multi ? `・較 ${esc(e.base_date.slice(5).replace("-", "/"))}` : ""}</div>
+    <div class="big num ${cls(e.change)}">${e.change == null ? "-" : (e.change > 0 ? "+" : "") + fmtNT(e.change)}
+      <span style="font-size:16px">${e.pct == null ? "" : signed(e.pct, 2, 1)}</span></div>
+    <div class="kv" style="margin-top:10px">
+      <div><div class="l">估算總資產</div><div class="v num">${fmtInt(e.total)}</div></div>
+      <div><div class="l">現金</div><div class="v num">${fmtInt(e.cash)}</div></div>
+    </div>
+    <div class="note">不用更新 Sheet，雲端用收盤價自動算；台北 13:30 的每日快照進來後改用 Sheet 數字。${notes.length ? "<br>" + esc(notes.join("；")) + "。" : ""}</div>
+  </div>`;
+}
+function dayDiffTrading(a, b) {
+  let n = 0;
+  for (let d = new Date(a + "T00:00:00Z"); d < new Date(b + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + 1)) {
+    const w = new Date(d.getTime() + 86400000).getUTCDay();
+    if (w !== 0 && w !== 6) n++;
+  }
+  return n;
+}
 function viewHome() {
   const h = D.holdings || { totals: {} };
   const t = h.totals || {};
@@ -253,9 +281,10 @@ function viewHome() {
   const others = (sig.actions || []).filter((a) => a.kind === "add" || a.kind === "entry");
   const acts = [...urgent, ...others].slice(0, 5);
   const orders = pendingAlive([]).orders;
-  return `
+  const est = D.est && D.est.status === "estimate" && D.est.date > (lastD || "") ? D.est : null;
+  return `${est ? estCard(est) : ""}
   <div class="card hero">
-    <div class="small muted">最近一個交易日（${esc(lastD ? lastD.slice(5).replace("-", "/") : "-")}）損益</div>
+    <div class="small muted">${est ? "Sheet 快照" : "最近一個交易日"}（${esc(lastD ? lastD.slice(5).replace("-", "/") : "-")}）損益</div>
     <div class="big num ${cls(last.delta)}">${last.delta == null ? "-" : (last.delta > 0 ? "+" : "") + fmtNT(last.delta)}
       <span style="font-size:16px">${last.pct == null ? "" : signed(last.pct, 2)}</span></div>
     <div class="kv" style="margin-top:10px">

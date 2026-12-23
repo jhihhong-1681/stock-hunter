@@ -1,6 +1,6 @@
 name: App Market Data
 
-# 手機 App「市場」分頁的資料（scripts/build_app_market.py → data/app/market.json、data/app/bottom_tw.json）
+# 手機 App「市場」分頁的資料，加上總覽的收盤後估算（scripts/build_app_market.py → data/app/market.json、bottom_tw.json、portfolio_est.json）
 on:
   schedule:
     # 避開選股掃描（台北 13:30 快照後到約 15:00）和其他抓 Yahoo 的排程，同時抓容易被限流
@@ -41,6 +41,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/app/market.json data/app/bottom_tw.json
+          git add data/app/market.json data/app/bottom_tw.json data/app/portfolio_est.json
           git diff --staged --quiet || git commit -m "chore: app market data $(date -u +%Y-%m-%d)"
           for i in 1 2 3; do git pull --rebase origin main && git push && break || sleep 5; done
