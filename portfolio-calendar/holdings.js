@@ -46,7 +46,7 @@ window.HOLDINGS = {
     {symbol: "BBAI", name: "BBAI 01/15/27 2 Call", type: "option", shares: 1000, avgCost: 0.07, price: 0.07, underlyingPrice: 1.66, invested: 2170, value: 2170, pl: 0.0, pct: 0.0, realized: null, priceUnchangedDays: 0},
     {symbol: "MCD", name: "MCD 01/15/2027 310 Call", type: "option", shares: 100, avgCost: 0.6, price: 0.22, underlyingPrice: 283.91, invested: 1860, value: 682, pl: -1178.0, pct: -63.3, realized: null, priceUnchangedDays: 1, priceSource: "auto"},
     {symbol: "SYM", name: "SYM 01/15/27 40 Call", type: "option", shares: 100, avgCost: 0.6, price: 0.35, underlyingPrice: 34.03, invested: 1860, value: 1085, pl: -775.0, pct: -41.7, realized: null, priceUnchangedDays: 0},
-    {symbol: "SPY", name: "SPY 12/24/26 735 Call", type: "option", shares: null, avgCost: null, price: null, underlyingPrice: 728.7, invested: 1550, value: 1736, pl: 186.0, pct: 12.0, realized: null, priceUnchangedDays: 0},
+    {symbol: "SPY", name: "SPY 12/24/26 735 Call", type: "option", shares: 100, avgCost: 0.5, price: 0.56, underlyingPrice: 728.7, invested: 1550, value: 1736, pl: 186.0, pct: 12.0, realized: null, priceUnchangedDays: 0},
     {symbol: "KRE", name: "KRE 01/15/27 65 Call", type: "option", shares: 100, avgCost: 0.45, price: 0.27, underlyingPrice: 60.61, invested: 1395, value: 837, pl: -558.0, pct: -40.0, realized: null, priceUnchangedDays: 0}
   ],
   closedPositions: [
