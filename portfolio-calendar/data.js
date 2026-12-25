@@ -170,5 +170,5 @@ window.PORTFOLIO_HISTORY = [
   { date: "2026-12-21", total: 833406, basis: "total_assets" },
   { date: "2026-12-22", total: 811345, basis: "total_assets" },
   { date: "2026-12-23", total: 812885, basis: "total_assets" },
-  { date: "2026-12-24", total: 817774, basis: "total_assets" }
+  { date: "2026-12-24", total: 817556, basis: "total_assets" }
 ];
