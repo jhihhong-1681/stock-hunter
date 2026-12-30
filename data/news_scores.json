@@ -1,27 +1,284 @@
 {
  "_說明": "選股雷達的消息面評分（−10 ~ +10），由雲端每日排程（SNAPSHOT_TASK.md 的第 12b 步新聞評分）對量化分數前 20 名搜尋近期新聞後寫入。每筆附出處；沒評到的標的在頁面上顯示「消息面未評」，以中性分計算。veto 有值代表紅線（going concern、大量稀釋性增資、SEC 調查等），該檔會被排到最後。",
- "generated": "2026-12-17T06:00:00+00:00",
+ "generated": "2026-12-30T08:08:47+00:00",
  "scores": {
-  "KLIC": {
-   "score": -2,
-   "label": "利空",
-   "summary": "Needham 維持買進但目標價由$80降至$70；宣布季股息，無重大合約或指引變動",
+  "CRDO": {
+   "score": 0,
+   "label": "中性",
+   "summary": "近兩週無重大消息；12/23 董事會調整、CTO 依10b5-1計畫小額賣股",
    "events": [
     {
-     "type": "降評",
-     "date": "2026-12-09",
-     "text": "Needham 維持買進，目標價由$80降至$70",
-     "source": "https://www.gurufocus.com/news/9247397/klic-maintains-buy-at-needham-price-target-cut-to-70"
+     "type": "其他",
+     "date": "2026-12-23",
+     "text": "任命 Jeff Richardson 為獨立董事，共同創辦人 Job Lam 辭去董事（董事會調整）",
+     "source": "https://www.businesswire.com/news/home/20261223025366/en/Credo-Announces-Board-of-Directors-Changes-and-Appointment-of-Jeff-Richardson-as-Independent-Director"
     },
     {
      "type": "其他",
-     "date": "2026-12-11",
-     "text": "宣布每股$0.205季股息，2027/1/6發放",
-     "source": "https://www.stocktitan.net/news/KLIC/kulicke-soffa-declares-quarterly-dividend-of-0-bb4vrsemg30g.html"
+     "date": "2026-12-29",
+     "text": "CTO Cheng Chi Fung 依10b5-1計畫賣出27,500股（Form 4，小額例行）",
+     "source": "https://kalkine.com/news/announcements/credo-technology-cto-cheng-chi-fung-sells-27500-shares"
     }
    ],
    "veto": null,
-   "asof": "2026-12-17"
+   "asof": "2026-12-30"
+  },
+  "VIST": {
+   "score": 0,
+   "label": "中性",
+   "summary": "近兩週無重大消息，僅例行庫藏股買回公告（每日約3萬股）",
+   "events": [
+    {
+     "type": "其他",
+     "date": "2026-12-28",
+     "text": "每日例行買回 A 系列股票約3萬股（6-K）",
+     "source": "https://www.sec.gov/Archives/edgar/data/1762506/000119312526511260/d213932d6k.htm"
+    }
+   ],
+   "veto": null,
+   "asof": "2026-12-30"
+  },
+  "EGY": {
+   "score": 3,
+   "label": "利多",
+   "summary": "科特迪瓦 Baobab P26 新井初始日產約6,000桶（VAALCO淨1,650桶），鑽探成果正面，屬溫和利多",
+   "events": [
+    {
+     "type": "其他",
+     "date": "2026-12-23",
+     "text": "Baobab P26 井投產，初始產量約6,000桶/日（淨1,650），淨產層逾600公尺；下一口 P25 已開鑽",
+     "source": "https://www.globenewswire.com/news-release/2026/12/23/3426575/0/en/vaalco-energy-inc-announces-positive-drilling-update-in-c%C3%B4te-d-ivoire.html"
+    }
+   ],
+   "veto": null,
+   "asof": "2026-12-30"
+  },
+  "PGEN": {
+   "score": 0,
+   "label": "中性",
+   "summary": "近兩週無重大消息；僅12/22 JAMA 期刊回顧臨床應用、R&D Day 訂2027/1/6舉行",
+   "events": [],
+   "veto": null,
+   "asof": "2026-12-30"
+  },
+  "SIMO": {
+   "score": 0,
+   "label": "中性",
+   "summary": "近兩週無重大消息；股息調升與NVIDIA MGX生態系消息均早於14天窗口",
+   "events": [],
+   "veto": null,
+   "asof": "2026-12-30"
+  },
+  "CVI": {
+   "score": -3,
+   "label": "利空",
+   "summary": "12/15 完成 42 億美元收購 Marathon 兩座煉油廠，但同日摩根大通將目標價自 47 砍至 23 美元，Zacks 降至持有。",
+   "events": [
+    {
+     "type": "降評",
+     "date": "2026-12-15",
+     "text": "摩根大通維持 Underweight，目標價由 $47 降至 $23",
+     "source": "https://www.gurufocus.com/news/9257840/cvi-maintained-underweight-by-jp-morgan-price-target-cut-to-23"
+    },
+    {
+     "type": "其他",
+     "date": "2026-12-15",
+     "text": "完成收購 St. Paul Park 與 Mandan 煉油廠及行銷業務，總價約 $42 億",
+     "source": "https://www.sec.gov/Archives/edgar/data/0001376139/000137613926000054/exhibit991-acquisitionclos.htm"
+    },
+    {
+     "type": "降評",
+     "date": "2026-12-19",
+     "text": "Zacks Research 由強力買進降為持有",
+     "source": "https://www.marketbeat.com/instant-alerts/analyst-cvr-energy-nyse-cvi-stock-rating-lowered-by-zacks-research-2026-12-19/"
+    }
+   ],
+   "veto": null,
+   "asof": "2026-12-30"
+  },
+  "KLIC": {
+   "score": 0,
+   "label": "中性",
+   "summary": "近兩週無重大消息（僅例行股息與小額董事賣股）。",
+   "events": [],
+   "veto": null,
+   "asof": "2026-12-30"
+  },
+  "GIL": {
+   "score": 0,
+   "label": "中性",
+   "summary": "近兩週無重大消息（集體訴訟徵求公告多在 12/14 前，11/5 下修財測為舊聞）。",
+   "events": [],
+   "veto": null,
+   "asof": "2026-12-30"
+  },
+  "IONS": {
+   "score": -1,
+   "label": "中性",
+   "summary": "12/23 AZ 支付 3.74 億美元買斷 eplontersen（權利金下降），但花旗目標價由 100 砍至 65，律所宣布調查。",
+   "events": [
+    {
+     "type": "合約",
+     "date": "2026-12-23",
+     "text": "Akcea 與 AstraZeneca 修訂 eplontersen 合約，AZ 分兩期付 $3.74 億，權利金降至中個位數",
+     "source": "https://pharmaphorum.com/news/az-pays-ionis-374m-opt-out-wainua-alliance"
+    },
+    {
+     "type": "降評",
+     "date": "2026-12-29",
+     "text": "花旗維持 Buy，目標價由 $100 降至 $65",
+     "source": "https://www.gurufocus.com/news/9274216/ions-maintained-by-citigroup-pt-lowered-to-65"
+    },
+    {
+     "type": "訴訟",
+     "date": "2026-12-22",
+     "text": "Wolf Popper 律所宣布代投資人調查（非 SEC 調查）",
+     "source": "https://stockhouse.com/news/press-releases/2026/12/22/wolf-popper-llp-announces-investigation-on-behalf-of-ionis-pharmaceuticals-inc"
+    }
+   ],
+   "veto": null,
+   "asof": "2026-12-30"
+  },
+  "ALAB": {
+   "score": 3,
+   "label": "利多",
+   "summary": "12/16 Piper Sandler 首次評等 Overweight（目標價 $220），股價連兩日大漲，但 12/29 回跌；無公司重大公告。",
+   "events": [
+    {
+     "type": "其他",
+     "date": "2026-12-16",
+     "text": "Piper Sandler 啟動覆蓋，Overweight，目標價 $220",
+     "source": "https://www.gurufocus.com/news/9260187/astera-labs-alab-jumps-12-as-piper-sandler-initiates-at-overweight"
+    }
+   ],
+   "veto": null,
+   "asof": "2026-12-30"
+  },
+  "AGX": {
+   "score": 2,
+   "label": "利多",
+   "summary": "12/21 有報導提到擴大庫藏股，股價近週走強；但僅聚合媒體、無新合約或財報，且內部人持續賣超，輕微利多。",
+   "events": [
+    {
+     "type": "其他",
+     "date": "2026-12-21",
+     "text": "媒體報導 Argan 庫藏股計畫（據報最高 3 億美元，金額未能以公司公告驗證）引發估值爭論，股價升至約 357 美元",
+     "source": "https://journalarta.com/en/2026/12/21/argan-agx-rises-3-to-357-69-as-buyback-debate-splits-valuation-views/"
+    }
+   ],
+   "veto": null,
+   "asof": "2026-12-30"
+  },
+  "VICR": {
+   "score": 0,
+   "label": "中性",
+   "summary": "近兩週無重大消息",
+   "events": [],
+   "veto": null,
+   "asof": "2026-12-30"
+  },
+  "HLIT": {
+   "score": 0,
+   "label": "中性",
+   "summary": "近兩週無重大消息（上調全年營收指引的報導為 12/12，已超出 14 天範圍）",
+   "events": [],
+   "veto": null,
+   "asof": "2026-12-30"
+  },
+  "RSI": {
+   "score": 2,
+   "label": "利多",
+   "summary": "Craig Hallum 12/22 由持有升至買進、目標價 20 美元；Wells Fargo 12/18 目標價由 26 降至 21 但維持加碼，淨偏小利多。",
+   "events": [
+    {
+     "type": "其他",
+     "date": "2026-12-22",
+     "text": "Craig Hallum 將 RSI 評等由 Hold 升至 Buy，目標價 20 美元（升評）",
+     "source": "https://www.defenseworld.net/2026/12/22/rush-street-interactive-nysersi-stock-rating-raised-to-buy-at-craig-hallum.html"
+    },
+    {
+     "type": "降評",
+     "date": "2026-12-18",
+     "text": "Wells Fargo 目標價由 26 降至 21 美元，維持 Overweight（降目標價）",
+     "source": "https://www.gurufocus.com/news/9266805/rush-street-interactive-rsi-jumps-35-gf-score-75100"
+    }
+   ],
+   "veto": null,
+   "asof": "2026-12-30"
+  },
+  "PBR": {
+   "score": -1,
+   "label": "利空",
+   "summary": "12/22 公告將柴油／汽油定價策略檢討延至 2027/6，盤前股價跌約 3.7%；另有 P-82 平台抵達 Búzios 油田（2027 投產）。",
+   "events": [
+    {
+     "type": "其他",
+     "date": "2026-12-22",
+     "text": "董事會批准將燃油商業策略檢討延長最多六個月至 2027-06-30，盤前股價跌約 3.7%",
+     "source": "https://www.sec.gov/Archives/edgar/data/0001119639/000129281426005600/pbr20261222_6k1.htm"
+    },
+    {
+     "type": "其他",
+     "date": "2026-12-29",
+     "text": "P-82 生產平台抵達 Búzios 油田，預計 2027 年投產",
+     "source": "https://riotimesonline.com/petrobras-oil-platform-reaches-brazil-field"
+    }
+   ],
+   "veto": null,
+   "asof": "2026-12-30"
+  },
+  "FIS": {
+   "score": -2,
+   "label": "利空",
+   "summary": "12/17 Baird 將目標價由32降至24、12/18 Truist 也下修；股價近12個月低點，另任命新CFO（2027/1/18上任）",
+   "events": [
+    {
+     "type": "降評",
+     "date": "2026-12-17",
+     "text": "Baird 維持中立但目標價由$32降至$24",
+     "source": "https://www.gurufocus.com/news/9261984/fis-price-target-lowered-by-baird-to-24"
+    },
+    {
+     "type": "降評",
+     "date": "2026-12-18",
+     "text": "Truist 報導目標價下修（$31→$25，數字各來源不一）",
+     "source": "https://baseballnewssource.com/2026/12/22/weekly-research-analysts-ratings-updates-for-fidelity-national-information-services-fis/11389100.html"
+    }
+   ],
+   "veto": null,
+   "asof": "2026-12-30"
+  },
+  "WB": {
+   "score": 0,
+   "label": "中性",
+   "summary": "近兩週無重大消息",
+   "events": [],
+   "veto": null,
+   "asof": "2026-12-30"
+  },
+  "KMT": {
+   "score": 0,
+   "label": "中性",
+   "summary": "近兩週無重大消息（烏干達鎢供應協議、高盛降目標價皆在14天窗口外）",
+   "events": [],
+   "veto": null,
+   "asof": "2026-12-30"
+  },
+  "ADM": {
+   "score": 0,
+   "label": "中性",
+   "summary": "近兩週無重大消息（Barclays降目標價在窗口外）",
+   "events": [],
+   "veto": null,
+   "asof": "2026-12-30"
+  },
+  "CLMT": {
+   "score": 0,
+   "label": "中性",
+   "summary": "近兩週無重大消息（投資人日公告在窗口外）",
+   "events": [],
+   "veto": null,
+   "asof": "2026-12-30"
   },
   "NRIX": {
    "score": 3,
@@ -45,75 +302,6 @@
      "date": "2026-12-10",
      "text": "Needham重申買進，目標價$34",
      "source": "https://www.defenseworld.net/2026/12/10/nurix-therapeutics-nasdaqnrix-stock-keeps-buy-rating-at-needham-company-llc.html"
-    }
-   ],
-   "veto": null,
-   "asof": "2026-12-17"
-  },
-  "IONS": {
-   "score": -5,
-   "label": "利空",
-   "summary": "Tryngolza 銷售指引11/9大砍、律所發起投資人調查(非SEC)；Stifel 目標價$68砍至$32",
-   "events": [
-    {
-     "type": "降評",
-     "date": "2026-12-14",
-     "text": "Stifel維持持有，目標價由$68大砍至$32",
-     "source": "https://www.gurufocus.com/news/9255300/ions-price-target-cut-by-stifel-to-32-from-68"
-    },
-    {
-     "type": "訴訟",
-     "date": "2026-12-03",
-     "text": "Pomerantz等律所宣布代表投資人調查(非SEC、尚未提起集體訴訟)",
-     "source": "https://www.prnewswire.com/news-releases/ions-shareholder-investigation-suewallst-notifies-investors-of-potential-securities-claims-involving-ionis-pharmaceuticals-302934837.html"
-    },
-    {
-     "type": "其他",
-     "date": "2026-12-10",
-     "text": "8-K揭露修訂章程並提交普通股shelf登記",
-     "source": "https://last10k.com/sec-filings/ions/0001140361-26-047707.htm"
-    }
-   ],
-   "veto": null,
-   "asof": "2026-12-17"
-  },
-  "VICR": {
-   "score": -1,
-   "label": "中性",
-   "summary": "授權VPD專利予超大型雲端客戶，但 Needham 下修目標價、Zacks 降為持有",
-   "events": [
-    {
-     "type": "降評",
-     "date": "2026-12-03",
-     "text": "Zacks Research由強力買進降為持有",
-     "source": "https://www.defenseworld.net/2026/12/03/vicor-nasdaqvicr-cut-to-hold-at-zacks-research.html"
-    },
-    {
-     "type": "合約",
-     "date": "2026-12-01",
-     "text": "授權垂直供電專利予超大型雲端業者，Needham同日目標價$350降至$250",
-     "source": "https://www.marketbeat.com/instant-alerts/analyst-needham-company-llc-has-lowered-expectations-for-vicor-nasdaq-vicr-stock-price-2026-12-01/"
-    }
-   ],
-   "veto": null,
-   "asof": "2026-12-17"
-  },
-  "ALAB": {
-   "score": 4,
-   "label": "利多",
-   "summary": "12/15 Piper Sandler 以 Overweight、目標價$220 啟動評等，股價大漲；內部人持續賣股",
-   "events": [
-    {
-     "type": "其他",
-     "date": "2026-12-15",
-     "text": "Piper Sandler首次評等Overweight，目標價$220，股價單日漲約10~12%",
-     "source": "https://www.gurufocus.com/news/9260187/astera-labs-alab-jumps-12-as-piper-sandler-initiates-at-overweight"
-    },
-    {
-     "type": "其他",
-     "date": "2026-12-04",
-     "text": "董事出售信託持股8,333股，董事長信託亦申請賣股",
-     "source": "https://www.gurufocus.com/news/9235157/astera-labs-alab-stock-falls-8-as-chairmans-trusts-file-to-sell-shares"
     }
    ],
    "veto": null,
@@ -146,14 +334,6 @@
    "veto": null,
    "asof": "2026-12-17"
   },
-  "PGEN": {
-   "score": 0,
-   "label": "中性",
-   "summary": "近兩週無重大消息（僅宣布2027/1/6研發日）",
-   "events": [],
-   "veto": null,
-   "asof": "2026-12-17"
-  },
   "ERO": {
    "score": -4,
    "label": "利空",
@@ -183,14 +363,6 @@
    "veto": null,
    "asof": "2026-12-17"
   },
-  "HLIT": {
-   "score": 0,
-   "label": "中性",
-   "summary": "近兩週無重大消息",
-   "events": [],
-   "veto": null,
-   "asof": "2026-12-17"
-  },
   "LQDA": {
    "score": 0,
    "label": "中性",
@@ -204,54 +376,6 @@
    "label": "中性",
    "summary": "近兩週無重大新消息；僅分析師重申買進與內部人賣出",
    "events": [],
-   "veto": null,
-   "asof": "2026-12-17"
-  },
-  "AGX": {
-   "score": 6,
-   "label": "利多",
-   "summary": "FQ3營收年增64%、EPS大贏預期，回購上調至3億美元，JPM升目標價至720",
-   "events": [
-    {
-     "type": "財報",
-     "date": "2026-12-03",
-     "text": "FQ3營收年增64.4%、EPS 4.35 vs 預期3.10，盤後漲約9.5%",
-     "source": "https://www.gurufocus.com/news/9238679/argan-agx-q3-earnings-beat-revenue-up-644-shares-rise-after-hours"
-    },
-    {
-     "type": "其他",
-     "date": "2026-12-10",
-     "text": "回購額度由2億擴增至3億美元，並宣布每股0.70美元股息",
-     "source": "https://www.briefs.co/news/argan-boosts-buyback-authorization-to-300-million-adds-100-m/"
-    },
-    {
-     "type": "降評",
-     "date": "2026-12-04",
-     "text": "JPMorgan維持加碼、目標價700升至720",
-     "source": "https://www.gurufocus.com/news/9240384/agx-price-target-raised-to-720-by-jp-morgan-overweight-rating-kept"
-    }
-   ],
-   "veto": null,
-   "asof": "2026-12-17"
-  },
-  "SIMO": {
-   "score": 5,
-   "label": "利多",
-   "summary": "股息調升15%，管理層表示2027營收至少成長40%",
-   "events": [
-    {
-     "type": "其他",
-     "date": "2026-12-04",
-     "text": "年度現金股息提高15%至每ADS 2.30美元",
-     "source": "https://www.storagenewsletter.com/2026/12/04/silicon-motion-announces-annual-dividend-increase/"
-    },
-    {
-     "type": "指引",
-     "date": "2026-12-08",
-     "text": "投資人會議表示2027年營收至少成長40%",
-     "source": "https://za.investing.com/news/stock-market-news/silicon-motion-at-nasdaq-london-conference-diversification-drives-growth-93CH-4617576"
-    }
-   ],
    "veto": null,
    "asof": "2026-12-17"
   },
@@ -271,33 +395,6 @@
      "date": "2026-12-16",
      "text": "Luján de Cuyo煉油廠6.46億美元專案完工",
      "source": "https://www.riotimesonline.com/argentina-ypf-646-million-lujan-de-cuyo-diesel-upgrade/"
-    }
-   ],
-   "veto": null,
-   "asof": "2026-12-17"
-  },
-  "KMT": {
-   "score": -2,
-   "label": "利空",
-   "summary": "高盛、Jefferies 下修目標價至$25，僅烏干達鎢供應協議小幅利多",
-   "events": [
-    {
-     "type": "降評",
-     "date": "2026-12-15",
-     "text": "高盛維持賣出，目標價$30降至$25",
-     "source": "https://www.gurufocus.com/news/9257209/kmt-price-target-lowered-by-goldman-sachs-to-25-sell-rating-kept"
-    },
-    {
-     "type": "降評",
-     "date": "2026-12-04",
-     "text": "Jefferies維持持有，目標價$30降至$25",
-     "source": "https://www.marketbeat.com/instant-alerts/analyst-kennametal-nyse-kmt-stock-gets-price-target-reduction-from-jefferies-financial-group-2026-12-04/"
-    },
-    {
-     "type": "合約",
-     "date": "2026-12-09",
-     "text": "與烏干達KI3R Minerals簽多年期鎢承購協議",
-     "source": "https://www.prnewswire.com/news-releases/kennametal-announces-strategic-tungsten-agreement-in-uganda-to-diversify-its-global-supply-chain-302962256.html"
     }
    ],
    "veto": null,
@@ -392,267 +489,6 @@
    ],
    "veto": null,
    "asof": "2026-12-17"
-  },
-  "AXSM": {
-   "score": 0,
-   "label": "中性",
-   "summary": "近兩週無重大消息",
-   "events": [],
-   "veto": null,
-   "asof": "2026-12-09"
-  },
-  "STRL": {
-   "score": -1,
-   "label": "中性",
-   "summary": "Stifel 將目標價自595降至481但維持買進；12/1曾大漲、12/7大跌，無重大公司消息。",
-   "events": [
-    {
-     "type": "降評",
-     "date": "2026-12-08",
-     "text": "Stifel Nicolaus 目標價由595下調至481，維持買進",
-     "source": "https://www.marketbeat.com/instant-alerts/analyst-sterling-infrastructure-nasdaq-strl-stock-price-target-lowered-at-stifel-nicolaus-2026-12-08/"
-    }
-   ],
-   "veto": null,
-   "asof": "2026-12-09"
-  },
-  "WRD": {
-   "score": 0,
-   "label": "中性",
-   "summary": "近兩週無重大消息",
-   "events": [],
-   "veto": null,
-   "asof": "2026-12-09"
-  },
-  "ATLC": {
-   "score": 1,
-   "label": "中性",
-   "summary": "Wall Street Zen 升評至強力買進，其餘僅參加Jefferies會議與優先股配息，近一月股價跌約26%。",
-   "events": [
-    {
-     "type": "其他",
-     "date": "2026-12-07",
-     "text": "Wall Street Zen 將評級由買進升至強力買進",
-     "source": "https://www.marketbeat.com/instant-alerts/analyst-wall-street-zen-upgrades-atlanticus-nasdaq-atlc-to-strong-buy-2026-12-07/"
-    }
-   ],
-   "veto": null,
-   "asof": "2026-12-09"
-  },
-  "HBM": {
-   "score": 3,
-   "label": "利多",
-   "summary": "Copper World 銅礦（與三菱合資）12/8動土，推進美國大型銅礦，屬輕微利多。",
-   "events": [
-    {
-     "type": "其他",
-     "date": "2026-12-08",
-     "text": "Hudbay 與三菱宣布 Copper World 專案動土",
-     "source": "https://www.globenewswire.com/news-release/2026/12/08/3417843/0/en/hudbay-breaks-ground-on-copper-world-advances-next-major-u-s-copper-mine.html"
-    }
-   ],
-   "veto": null,
-   "asof": "2026-12-09"
-  },
-  "TGB": {
-   "score": 0,
-   "label": "中性",
-   "summary": "近兩週無重大消息",
-   "events": [],
-   "veto": null,
-   "asof": "2026-12-09"
-  },
-  "CLMT": {
-   "score": -2,
-   "label": "利空",
-   "summary": "高盛 12/2 將目標價由 57 砍至 34 美元（維持中立），股價一個月跌約 25%；公布 2027/1/26 投資人日",
-   "events": [
-    {
-     "type": "降評",
-     "date": "2026-12-02",
-     "text": "高盛維持中立，目標價由 57 降至 34 美元",
-     "source": "https://www.marketbeat.com/instant-alerts/analyst-calumet-nasdaq-clmt-stock-gets-price-target-trim-from-the-goldman-sachs-group-2026-12-02/"
-    },
-    {
-     "type": "其他",
-     "date": "2026-12-02",
-     "text": "宣布 2027/1/26 於紐約舉辦投資人日（中性消息）",
-     "source": "https://www.prnewswire.com/news-releases/calumet-to-host-investor-day-on-tuesday-january-26-2027-302954385.html"
-    }
-   ],
-   "veto": null,
-   "asof": "2026-12-09"
-  },
-  "ACAD": {
-   "score": 0,
-   "label": "中性",
-   "summary": "近兩週無重大消息",
-   "events": [],
-   "veto": null,
-   "asof": "2026-12-09"
-  },
-  "AA": {
-   "score": -3,
-   "label": "利空",
-   "summary": "BofA 目標價砍至 36 美元（劣於大盤）、Citi 與 B. Riley 同步降目標價、Argus 降至持有，鋁價近低點",
-   "events": [
-    {
-     "type": "降評",
-     "date": "2026-12-07",
-     "text": "BofA 目標價由 48 降至 36 美元維持劣於大盤；Citi 由 76 降至 56、B. Riley 由 80 降至 63 美元（確切日期為 12 月上旬，未確認）",
-     "source": "https://price-target.com/weekly/2026-12-07/"
-    },
-    {
-     "type": "降評",
-     "date": "2026-12-07",
-     "text": "Argus 將評等由買進降至持有，理由為鋁價處於數月低點（確切日期未確認）",
-     "source": "https://price-target.com/weekly/2026-12-07/"
-    },
-    {
-     "type": "其他",
-     "date": "2026-12-02",
-     "text": "Citi 會議上表示明年以整合 South32 資產與降債為優先、近期不加碼股東回報，重申全年展望",
-     "source": "https://www.investing.com/news/transcripts/alcoa-at-citi-chemicals-and-basic-materials-conference-growth-debt-and-deals-93CH-5061810"
-    }
-   ],
-   "veto": null,
-   "asof": "2026-12-09"
-  },
-  "PBR": {
-   "score": -2,
-   "label": "利空",
-   "summary": "摩根大通降評至中立、目標價降至 18 美元；公司將檢討 1,220 億美元五年投資計畫，另有 P-80 平台抵達。",
-   "events": [
-    {
-     "type": "降評",
-     "date": "2026-11-30",
-     "text": "摩根大通由 Overweight 降至 Neutral，目標價由 23.5 降至 18 美元，理由是現金回報前景轉弱",
-     "source": "https://www.marketbeat.com/instant-alerts/analyst-petroleo-brasileiro-sa-petrobras-nyse-pbr-stock-rating-cut-to-neutral-at-jpmorgan-chase-co-2026-11-30/"
-    },
-    {
-     "type": "其他",
-     "date": "2026-12-01",
-     "text": "宣布將檢討 2027-31 年 1,220 億美元投資計畫，Bloomberg 稱此舉罕見",
-     "source": "https://www.bloomberg.com/news/articles/2026-12-01/petrobras-eyes-rare-budget-review-as-turbulence-clouds-outlook"
-    },
-    {
-     "type": "其他",
-     "date": "2026-12-07",
-     "text": "P-80（Búzios 9）浮式平台抵達 Búzios 油田，預計 2027 年投產",
-     "source": "https://latintimes.com/petrobras-p80-platform-arrives-buzios-field-602363"
-    }
-   ],
-   "veto": null,
-   "asof": "2026-12-09"
-  },
-  "NAT": {
-   "score": 6,
-   "label": "利多",
-   "summary": "11/30 Q3 獲利回升並稱 Q4 為史上最強、股息升至 $0.32；12/1 董事買進約 140 萬美元股票。",
-   "events": [
-    {
-     "type": "財報",
-     "date": "2026-11-30",
-     "text": "Q3 淨利 $24.8M，預期 Q4 為公司史上最強季度、2026 為最強年度",
-     "source": "https://www.gurufocus.com/news/9229674/nordic-american-tankers-nat-posts-q3-profit-rebound-eyes-record-q4-rates"
-    },
-    {
-     "type": "其他",
-     "date": "2026-11-30",
-     "text": "宣布季股息 $0.32(前一季 $0.17；金額僅單一二手來源，待核對 6-K)",
-     "source": "https://www.thelincolnianonline.com/2026/11/30/nordic-american-tankers-limited-nysenat-raises-dividend-to-0-32-per-share.html"
-    },
-    {
-     "type": "其他",
-     "date": "2026-12-01",
-     "text": "董事 Alexander Hansson 買進 20 萬股，約 US$140 萬",
-     "source": "https://www.marketbeat.com/instant-alerts/insider-insider-buying-nordic-american-tankers-nyse-nat-director-acquires-200000-shares-of-stock-2026-12-01/"
-    }
-   ],
-   "veto": null,
-   "asof": "2026-12-03"
-  },
-  "VIST": {
-   "score": 1,
-   "label": "中性",
-   "summary": "持續執行庫藏股買回（11/27、12/1 各 3 萬股），規模小；近兩週無重大消息。",
-   "events": [
-    {
-     "type": "其他",
-     "date": "2026-12-01",
-     "text": "依 4/28 股東會授權買回 3 萬股 A 股，約 MXN 3,180 萬",
-     "source": "https://www.tipranks.com/news/company-announcements/vista-energy-announces-shareholders-meeting-to-discuss-strategic-acquisitions"
-    }
-   ],
-   "veto": null,
-   "asof": "2026-12-03"
-  },
-  "LAND": {
-   "score": 0,
-   "label": "中性",
-   "summary": "近兩週無重大消息",
-   "events": [],
-   "veto": null,
-   "asof": "2026-12-03"
-  },
-  "REPX": {
-   "score": -1,
-   "label": "利空",
-   "summary": "CEO Bobby Riley 11/25 以39.86美元賣股，屬輕微利空；11/19後無財報、指引或合約新消息。",
-   "events": [
-    {
-     "type": "其他",
-     "date": "2026-11-25",
-     "text": "CEO Bobby Riley 公開市場賣出股票，價格39.86美元(第三方轉述SEC申報，未確認是否預先排定)",
-     "source": "https://squawknews.com/news/996508-riley-exploration-permian-ceo-bobby-riley-reports-sale-of-25-000-shares"
-    }
-   ],
-   "veto": null,
-   "asof": "2026-12-03"
-  },
-  "CMPR": {
-   "score": 0,
-   "label": "中性",
-   "summary": "近兩週無重大消息。",
-   "events": [],
-   "veto": null,
-   "asof": "2026-12-03"
-  },
-  "ESE": {
-   "score": -1,
-   "label": "利空",
-   "summary": "JPMorgan 12/2 維持加碼但目標價由 350 降至 300 美元；11/19 財報在邊界日未計分。",
-   "events": [
-    {
-     "type": "降評",
-     "date": "2026-12-02",
-     "text": "JPMorgan 維持加碼，目標價由 350 降至 300 美元",
-     "source": "https://www.marketbeat.com/instant-alerts/analyst-esco-technologies-nyse-ese-given-new-30000-price-target-at-jpmorgan-chase-co-2026-12-02/"
-    }
-   ],
-   "veto": null,
-   "asof": "2026-12-03"
-  },
-  "MCHP": {
-   "score": 3,
-   "label": "利多",
-   "summary": "11/30 上調 12 月季營收指引並宣布分拆資料中心部門；分析師因估值壓縮小幅降目標價。",
-   "events": [
-    {
-     "type": "指引",
-     "date": "2026-11-30",
-     "text": "宣布分拆資料中心部門，並上調 12 月季營收指引",
-     "source": "https://www.manilatimes.net/2026/11/30/tmt-newswire/globenewswire/microchip-announces-intention-to-separate-its-data-center-solutions-business-unit-dcs-into-a-standalone-business-and-raises-revenue-guidance-for-december-2026-quarter/2479684"
-    },
-    {
-     "type": "降評",
-     "date": "2026-12-01",
-     "text": "Mizuho 目標價由 90 降至 85 美元，維持優於大盤",
-     "source": "https://www.investing.com/news/analyst-ratings/mizuho-cuts-microchip-technology-stock-price-target-to-85-on-spinoff-93CH-5058104"
-    }
-   ],
-   "veto": null,
-   "asof": "2026-12-03"
   }
  }
 }
