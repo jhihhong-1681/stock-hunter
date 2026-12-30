@@ -358,15 +358,22 @@ function movers(est) {
     if (ds.length < 2) return { rows: [], note: "還沒有可以比較的前一天資料" };
     const cur = ph[ds[ds.length - 1]], prev = ph[ds[ds.length - 2]];
     const key = (p) => `${p.symbol}|${p.name}`;
-    const pm = new Map((prev.positions || []).map((p) => [key(p), p]));
-    const val = new Map(((D.holdings || {}).positions || []).map((p) => [key(p), p.value]));
+    // 正股用代號比對（名稱寫法變了也算同一檔），期權用代號＋名稱（12/30 修：名稱被寫錯時不再當成新部位）
+    const isOpt = (p) => p.type === "option" || /\b(call|put)\b/i.test(p.name || "");
+    const holdNow = ((D.holdings || {}).positions || []);
+    const stockSyms = new Set(holdNow.filter((p) => p.type !== "option").map((p) => p.symbol));
+    const k2 = (p) => (stockSyms.has(p.symbol) && !(p.type === "option") && !holdNow.some((h) => h.type === "option" && key(h) === key(p)) ? `S|${p.symbol}` : key(p));
+    const kPrev = (p) => (stockSyms.has(p.symbol) && !isOpt(p) ? `S|${p.symbol}` : key(p));
+    const pm = new Map((prev.positions || []).map((p) => [kPrev(p), p]));
+    const val = new Map(holdNow.map((p) => [p.type === "option" ? key(p) : `S|${p.symbol}`, p]));
     for (const p of cur.positions || []) {
-      if (!val.has(key(p))) continue; // 今天平倉的不列
-      const q = pm.get(key(p));
+      const kk = k2(p);
+      if (!val.has(kk)) continue; // 今天平倉的不列
+      const q = pm.get(kk);
       const now = (p.pl || 0) + (p.realized || 0), was = q ? (q.pl || 0) + (q.realized || 0) : 0;
-      const v = val.get(key(p));
+      const hp = val.get(kk), v = hp.value;
       const d = now - was;
-      out.push({ label: p.name && /call|put/i.test(p.name) ? p.name : p.symbol, value: v, delta: d, pct: v - d ? (d / (v - d)) * 100 : null, isNew: !q });
+      out.push({ label: hp.type === "option" ? hp.name : p.symbol, value: v, delta: d, pct: v - d ? (d / (v - d)) * 100 : null, isNew: !q });
     }
     note = `${ds[ds.length - 1].slice(5).replace("-", "/")} 對 ${ds[ds.length - 2].slice(5).replace("-", "/")}，用 Sheet 快照的損益差。`;
   }

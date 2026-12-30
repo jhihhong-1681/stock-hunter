@@ -3837,19 +3837,19 @@ window.POSITIONS_HISTORY = {
   }
   ,"2026-12-29": {
     positions: [
-      {symbol: "ASTS", name: "ASTS 10/16/26 60 Call", pl: -92029.39, realized: null},
+      {symbol: "ASTS", name: "AST Spacemobile", pl: -92029.39, realized: null},
       {symbol: "SMR", name: "NuScale Power", pl: -73109.56, realized: -106338.51},
       {symbol: "RKLB", name: "Rocket Lab Corporation", pl: -23918.05, realized: 28585.1},
       {symbol: "MP", name: "MP Materials", pl: -14571.4, realized: -9693.7},
       {symbol: "FCX", name: "Freeport-McMoRan", pl: -3747.9, realized: null},
       {symbol: "TSM", name: "Taiwan Semiconductor", pl: -5072.84, realized: null},
-      {symbol: "NVDA", name: "NVDA 11/11/26 192.5 Call", pl: -5394.31, realized: null},
+      {symbol: "NVDA", name: "Nvidia", pl: -5394.31, realized: null},
       {symbol: "VIAV", name: "Viavi Solutions", pl: -6796.75, realized: null},
       {symbol: "NBIL", name: "2X Long NBIS", pl: -17670.0, realized: null},
       {symbol: "UUUU", name: "Energy Fuels", pl: -23239.15, realized: -12827.8},
       {symbol: "MDB", name: "MongoDB", pl: 1735.38, realized: null},
       {symbol: "GEV", name: "GE Vernova", pl: 2767.99, realized: null},
-      {symbol: "VRT", name: "VRT 10/16/26 260 Call", pl: 923.8, realized: 83750.22},
+      {symbol: "VRT", name: "Vertiv Holding", pl: 923.8, realized: 83750.22},
       {symbol: "MRCY", name: "Mercury Systems", pl: -1744.37, realized: null},
       {symbol: "HL", name: "Hecla Mining Company", pl: -1767.0, realized: null},
       {symbol: "LITE", name: "Lumentum Holdings", pl: 834.83, realized: null},

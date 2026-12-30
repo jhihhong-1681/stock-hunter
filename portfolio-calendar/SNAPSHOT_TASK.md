@@ -33,7 +33,7 @@ Firstrade 未成交訂單（`portfolio-calendar/pending_orders.js`）**不歸這
 - **總資產**：「總資產」那格的金額，去掉 NT$ 和逗號轉數字。
 - **持股明細（positions）**：只保留「總投入」和「現值」都有值的列。每列整理成
   `{ symbol, name, shares, avgCost, price, invested, value, pl, pct, realized }`（數字去掉 $、NT$、逗號、%；抓不到填 null），市場欄是「期權」的加 `type: "option"`。保持表格原本順序。
-  - 股票的 name：沿用上一份 `holdings.js` 裡同 symbol 的名稱寫法（例如 Sheet 寫 "FIVERR INTERNATIONAL"，holdings.js 一直用 "Fiverr International"），新代號才用你知道的正確公司名稱。名稱寫法不一致會讓 positions_history 的逐日比對失效。
+  - 股票的 name：沿用上一份 `holdings.js` 的 **positions 裡、同 symbol 而且不是 `type: "option"` 的那一筆**的名稱寫法（不要從 closedPositions 或期權列抓名稱；12/29 曾把 ASTS、VRT、NVDA 正股寫成已到期的舊期權名稱）。寫完檢查：股票列的 name 不可以含 Call、Put 或到期日。原規則：沿用同 symbol 的名稱寫法（例如 Sheet 寫 "FIVERR INTERNATIONAL"，holdings.js 一直用 "Fiverr International"），新代號才用你知道的正確公司名稱。名稱寫法不一致會讓 positions_history 的逐日比對失效。
   - **期權的 avgCost/price**：Sheet 上期權的成本均價永遠是空的，用換匯反推每股 USD 權利金：`avgCost = 總投入 ÷ 31 ÷ shares`、`price = 現值 ÷ 31 ÷ shares`，取到小數點後 4 位（31 是阿紘固定用的匯率，他說換了再改這裡）。
   - **期權的 underlyingPrice**：期權列的「現價」欄記的是**標的股票的現價**（阿紘手動維護、確認正確），直接去掉 $ 轉數字當 underlyingPrice，空白才留 null，不用上網查證。
 - **總計（totals）**：invested=Total總投入、value=Total總現值、unrealizedPL/unrealizedPct=未實現損益金額/%、realizedPL=已實現損益（這格是 Sheet 公式 `=SUM(N…)` 的結果，直接照抄，不要自己重新加總去「修正」它）、cash=現金金額（= 總資產 − 總現值，可用來核對）、totalAssets=總資產。
