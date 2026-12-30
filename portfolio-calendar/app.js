@@ -987,6 +987,7 @@ const THEME_MAP = {
   SOXL: "晶圓代工與CPU",
   SMCI: "AI-伺服器",
   VRT: "AI-資料中心電力散熱",
+  BE: "AI-資料中心電力散熱",
   NBIL: "AI-雲端算力",
   NBIS: "AI-雲端算力",
   VIAV: "光通訊與網通測試",
