@@ -1,0 +1,475 @@
+{
+ "generated": "2026-12-30T08:26:06+00:00",
+ "asof": "2026-12-29",
+ "note": "給 Duet 模擬帳戶 D：高分標的（總分≥72、通過、無紅線）30–60 天 call，價平到約 10% 價外；價格＝每股權利金 USD，last=收盤成交價，stale=當天沒成交；by_date 保留 10 個交易日；tracked=到期前每天續抓的合約",
+ "rules": {
+  "min_score": 72,
+  "dte": [
+   30,
+   60
+  ],
+  "strike_band": [
+   0.97,
+   1.12
+  ]
+ },
+ "candidates": [
+  {
+   "symbol": "YPF",
+   "total": 74.4,
+   "kind": "成熟型",
+   "price": 38.08,
+   "price_date": "2026-12-29"
+  },
+  {
+   "symbol": "PBR",
+   "total": 73.3,
+   "kind": "成熟型",
+   "price": 16.67,
+   "price_date": "2026-12-29"
+  },
+  {
+   "symbol": "WB",
+   "total": 72.8,
+   "kind": "成熟型",
+   "price": 5.02,
+   "price_date": "2026-12-29"
+  },
+  {
+   "symbol": "KMT",
+   "total": 72.7,
+   "kind": "成熟型",
+   "price": 25.06,
+   "price_date": "2026-12-29"
+  },
+  {
+   "symbol": "ADM",
+   "total": 72.6,
+   "kind": "成熟型",
+   "price": 62.57,
+   "price_date": "2026-12-29"
+  },
+  {
+   "symbol": "CLMT",
+   "total": 72.5,
+   "kind": "成熟型",
+   "price": 29.25,
+   "price_date": "2026-12-29"
+  },
+  {
+   "symbol": "EGY",
+   "total": 72.1,
+   "kind": "成長型",
+   "price": 4.75,
+   "price_date": "2026-12-29"
+  }
+ ],
+ "errors": [
+  "WB 沒有 30–60 天的到期日"
+ ],
+ "tracked": {
+  "ADM270219C00062500": {
+   "symbol": "ADM",
+   "expiry": "2027-02-19",
+   "strike": 62.5,
+   "first_seen": "2026-12-29"
+  },
+  "ADM270219C00065000": {
+   "symbol": "ADM",
+   "expiry": "2027-02-19",
+   "strike": 65.0,
+   "first_seen": "2026-12-29"
+  },
+  "ADM270219C00067500": {
+   "symbol": "ADM",
+   "expiry": "2027-02-19",
+   "strike": 67.5,
+   "first_seen": "2026-12-29"
+  },
+  "ADM270219C00070000": {
+   "symbol": "ADM",
+   "expiry": "2027-02-19",
+   "strike": 70.0,
+   "first_seen": "2026-12-29"
+  },
+  "CLMT270219C00029000": {
+   "symbol": "CLMT",
+   "expiry": "2027-02-19",
+   "strike": 29.0,
+   "first_seen": "2026-12-29"
+  },
+  "CLMT270219C00030000": {
+   "symbol": "CLMT",
+   "expiry": "2027-02-19",
+   "strike": 30.0,
+   "first_seen": "2026-12-29"
+  },
+  "CLMT270219C00031000": {
+   "symbol": "CLMT",
+   "expiry": "2027-02-19",
+   "strike": 31.0,
+   "first_seen": "2026-12-29"
+  },
+  "CLMT270219C00032000": {
+   "symbol": "CLMT",
+   "expiry": "2027-02-19",
+   "strike": 32.0,
+   "first_seen": "2026-12-29"
+  },
+  "EGY270219C00005000": {
+   "symbol": "EGY",
+   "expiry": "2027-02-19",
+   "strike": 5.0,
+   "first_seen": "2026-12-29"
+  },
+  "KMT270219C00025000": {
+   "symbol": "KMT",
+   "expiry": "2027-02-19",
+   "strike": 25.0,
+   "first_seen": "2026-12-29"
+  },
+  "PBR270129C00016500": {
+   "symbol": "PBR",
+   "expiry": "2027-01-29",
+   "strike": 16.5,
+   "first_seen": "2026-12-29"
+  },
+  "PBR270129C00017000": {
+   "symbol": "PBR",
+   "expiry": "2027-01-29",
+   "strike": 17.0,
+   "first_seen": "2026-12-29"
+  },
+  "PBR270129C00017500": {
+   "symbol": "PBR",
+   "expiry": "2027-01-29",
+   "strike": 17.5,
+   "first_seen": "2026-12-29"
+  },
+  "PBR270219C00017000": {
+   "symbol": "PBR",
+   "expiry": "2027-02-19",
+   "strike": 17.0,
+   "first_seen": "2026-12-29"
+  },
+  "PBR270219C00018000": {
+   "symbol": "PBR",
+   "expiry": "2027-02-19",
+   "strike": 18.0,
+   "first_seen": "2026-12-29"
+  },
+  "YPF270219C00037000": {
+   "symbol": "YPF",
+   "expiry": "2027-02-19",
+   "strike": 37.0,
+   "first_seen": "2026-12-29"
+  },
+  "YPF270219C00038000": {
+   "symbol": "YPF",
+   "expiry": "2027-02-19",
+   "strike": 38.0,
+   "first_seen": "2026-12-29"
+  },
+  "YPF270219C00039000": {
+   "symbol": "YPF",
+   "expiry": "2027-02-19",
+   "strike": 39.0,
+   "first_seen": "2026-12-29"
+  },
+  "YPF270219C00040000": {
+   "symbol": "YPF",
+   "expiry": "2027-02-19",
+   "strike": 40.0,
+   "first_seen": "2026-12-29"
+  },
+  "YPF270219C00041000": {
+   "symbol": "YPF",
+   "expiry": "2027-02-19",
+   "strike": 41.0,
+   "first_seen": "2026-12-29"
+  },
+  "YPF270219C00042000": {
+   "symbol": "YPF",
+   "expiry": "2027-02-19",
+   "strike": 42.0,
+   "first_seen": "2026-12-29"
+  }
+ },
+ "by_date": {
+  "2026-12-29": {
+   "ADM270219C00062500": {
+    "symbol": "ADM",
+    "expiry": "2027-02-19",
+    "strike": 62.5,
+    "last": 2.72,
+    "bid": null,
+    "ask": null,
+    "volume": 4.0,
+    "oi": 102.0,
+    "iv": 0.0,
+    "lastTrade": "2026-12-29",
+    "stale": false
+   },
+   "ADM270219C00065000": {
+    "symbol": "ADM",
+    "expiry": "2027-02-19",
+    "strike": 65.0,
+    "last": 1.65,
+    "bid": null,
+    "ask": null,
+    "volume": 11.0,
+    "oi": 99.0,
+    "iv": 0.0313,
+    "lastTrade": "2026-12-29",
+    "stale": false
+   },
+   "ADM270219C00067500": {
+    "symbol": "ADM",
+    "expiry": "2027-02-19",
+    "strike": 67.5,
+    "last": 1.02,
+    "bid": null,
+    "ask": null,
+    "volume": 21.0,
+    "oi": 79.0,
+    "iv": 0.0625,
+    "lastTrade": "2026-12-29",
+    "stale": false
+   },
+   "ADM270219C00070000": {
+    "symbol": "ADM",
+    "expiry": "2027-02-19",
+    "strike": 70.0,
+    "last": 0.54,
+    "bid": null,
+    "ask": null,
+    "volume": 33.0,
+    "oi": 377.0,
+    "iv": 0.0625,
+    "lastTrade": "2026-12-29",
+    "stale": false
+   },
+   "CLMT270219C00029000": {
+    "symbol": "CLMT",
+    "expiry": "2027-02-19",
+    "strike": 29.0,
+    "last": 2.8,
+    "bid": null,
+    "ask": null,
+    "volume": 1.0,
+    "oi": 161.0,
+    "iv": 0.0,
+    "lastTrade": "2026-12-28",
+    "stale": true
+   },
+   "CLMT270219C00030000": {
+    "symbol": "CLMT",
+    "expiry": "2027-02-19",
+    "strike": 30.0,
+    "last": 2.22,
+    "bid": null,
+    "ask": null,
+    "volume": 23.0,
+    "oi": 3735.0,
+    "iv": 0.0156,
+    "lastTrade": "2026-12-29",
+    "stale": false
+   },
+   "CLMT270219C00031000": {
+    "symbol": "CLMT",
+    "expiry": "2027-02-19",
+    "strike": 31.0,
+    "last": 1.65,
+    "bid": null,
+    "ask": null,
+    "volume": 5.0,
+    "oi": 17.0,
+    "iv": 0.0313,
+    "lastTrade": "2026-12-22",
+    "stale": true
+   },
+   "CLMT270219C00032000": {
+    "symbol": "CLMT",
+    "expiry": "2027-02-19",
+    "strike": 32.0,
+    "last": 1.7,
+    "bid": null,
+    "ask": null,
+    "volume": 5.0,
+    "oi": 44.0,
+    "iv": 0.0625,
+    "lastTrade": "2026-12-28",
+    "stale": true
+   },
+   "EGY270219C00005000": {
+    "symbol": "EGY",
+    "expiry": "2027-02-19",
+    "strike": 5.0,
+    "last": 0.2,
+    "bid": null,
+    "ask": null,
+    "volume": 22.0,
+    "oi": 58.0,
+    "iv": 0.0625,
+    "lastTrade": "2026-12-29",
+    "stale": false
+   },
+   "KMT270219C00025000": {
+    "symbol": "KMT",
+    "expiry": "2027-02-19",
+    "strike": 25.0,
+    "last": 1.82,
+    "bid": null,
+    "ask": null,
+    "volume": 1.0,
+    "oi": 1.0,
+    "iv": 0.0,
+    "lastTrade": "2026-12-29",
+    "stale": false
+   },
+   "PBR270129C00016500": {
+    "symbol": "PBR",
+    "expiry": "2027-01-29",
+    "strike": 16.5,
+    "last": 0.81,
+    "bid": null,
+    "ask": null,
+    "volume": 3.0,
+    "oi": 62.0,
+    "iv": 0.0,
+    "lastTrade": "2026-12-29",
+    "stale": false
+   },
+   "PBR270129C00017000": {
+    "symbol": "PBR",
+    "expiry": "2027-01-29",
+    "strike": 17.0,
+    "last": 0.54,
+    "bid": null,
+    "ask": null,
+    "volume": 48.0,
+    "oi": 1811.0,
+    "iv": 0.0313,
+    "lastTrade": "2026-12-29",
+    "stale": false
+   },
+   "PBR270129C00017500": {
+    "symbol": "PBR",
+    "expiry": "2027-01-29",
+    "strike": 17.5,
+    "last": 0.28,
+    "bid": null,
+    "ask": null,
+    "volume": 27.0,
+    "oi": 542.0,
+    "iv": 0.0625,
+    "lastTrade": "2026-12-28",
+    "stale": true
+   },
+   "PBR270219C00017000": {
+    "symbol": "PBR",
+    "expiry": "2027-02-19",
+    "strike": 17.0,
+    "last": 0.77,
+    "bid": null,
+    "ask": null,
+    "volume": 78.0,
+    "oi": 15856.0,
+    "iv": 0.0156,
+    "lastTrade": "2026-12-29",
+    "stale": false
+   },
+   "PBR270219C00018000": {
+    "symbol": "PBR",
+    "expiry": "2027-02-19",
+    "strike": 18.0,
+    "last": 0.41,
+    "bid": null,
+    "ask": null,
+    "volume": 308.0,
+    "oi": 4283.0,
+    "iv": 0.0625,
+    "lastTrade": "2026-12-29",
+    "stale": false
+   },
+   "YPF270219C00037000": {
+    "symbol": "YPF",
+    "expiry": "2027-02-19",
+    "strike": 37.0,
+    "last": 3.28,
+    "bid": null,
+    "ask": null,
+    "volume": null,
+    "oi": 73.0,
+    "iv": 0.0,
+    "lastTrade": "2026-12-23",
+    "stale": true
+   },
+   "YPF270219C00038000": {
+    "symbol": "YPF",
+    "expiry": "2027-02-19",
+    "strike": 38.0,
+    "last": 2.6,
+    "bid": null,
+    "ask": null,
+    "volume": 11.0,
+    "oi": 51.0,
+    "iv": 0.0,
+    "lastTrade": "2026-12-28",
+    "stale": true
+   },
+   "YPF270219C00039000": {
+    "symbol": "YPF",
+    "expiry": "2027-02-19",
+    "strike": 39.0,
+    "last": 1.88,
+    "bid": null,
+    "ask": null,
+    "volume": null,
+    "oi": 211.0,
+    "iv": 0.0156,
+    "lastTrade": "2026-12-21",
+    "stale": true
+   },
+   "YPF270219C00040000": {
+    "symbol": "YPF",
+    "expiry": "2027-02-19",
+    "strike": 40.0,
+    "last": 1.7,
+    "bid": null,
+    "ask": null,
+    "volume": 10.0,
+    "oi": 15.0,
+    "iv": 0.0313,
+    "lastTrade": "2026-12-28",
+    "stale": true
+   },
+   "YPF270219C00041000": {
+    "symbol": "YPF",
+    "expiry": "2027-02-19",
+    "strike": 41.0,
+    "last": 1.5,
+    "bid": null,
+    "ask": null,
+    "volume": 58.0,
+    "oi": 150.0,
+    "iv": 0.0625,
+    "lastTrade": "2026-12-29",
+    "stale": false
+   },
+   "YPF270219C00042000": {
+    "symbol": "YPF",
+    "expiry": "2027-02-19",
+    "strike": 42.0,
+    "last": 1.2,
+    "bid": null,
+    "ask": null,
+    "volume": 165.0,
+    "oi": 30.0,
+    "iv": 0.0625,
+    "lastTrade": "2026-12-29",
+    "stale": false
+   }
+  }
+ }
+}
