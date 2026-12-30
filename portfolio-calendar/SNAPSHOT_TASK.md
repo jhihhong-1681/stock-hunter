@@ -145,7 +145,9 @@ git push origin HEAD:main
 
 push 被拒（remote 有新 commit，例如 ETF 持股、法人資料、本機 Firstrade 排程的自動 commit）：`git fetch origin`，確認遠端新 commit 沒動到這四個檔案，就 `git pull --rebase origin main` 再 push，不要用 --force。rebase 真的衝突到這四個檔案就 `git rebase --abort`，放棄這次 push 並在結果摘要說明。驗證/權限類錯誤不要嘗試繞過，直接在結果摘要說明。
 
-### 12b. 選股雷達新聞評分（快照推上之後做；失敗或逾時不影響快照，跳過即可）
+### 12b. 選股雷達新聞評分（快照推上之後做；**每次都要做**，阿紘 2026-12-30 指示「以後都跑」；只有真的失敗才可跳過並說明原因，不可因為嫌麻煩或耗時而省略）
+
+執行提示：20 檔＋未登記公司類型的研究可以分成 4 個子 agent 並行（每個 5 檔、各自回傳 JSON，主 agent 統一寫檔），實測約 1 分鐘內完成。
 
 背景：交易系統頁的「🔭 選股」每檔有 0–100 的總分（基本面 40％、價格位置與止跌 35％、預期與資金 5％、**消息 20％**）。前三項由 GitHub Actions 每天算好（`data/screener.json`），消息面要靠這一步：對量化分數前幾名搜尋近期新聞、評分，寫進 `data/news_scores.json`，頁面會自動合併。
 
