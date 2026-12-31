@@ -351,7 +351,7 @@ def write_prices(syms: list[str]) -> int:
                 continue
             if len(k) < 20:
                 continue
-            rec = {"symbol": t, "d": [str(x.date()) for x in k.index]}
+            rec = {"symbol": t, "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "d": [str(x.date()) for x in k.index]}
             for col, short in (("Open", "o"), ("High", "h"), ("Low", "l"), ("Close", "c")):
                 rec[short] = [r4(x) for x in k[col].tolist()]
             (OUT_PRICES / f"{t}.json").write_text(json.dumps(rec, separators=(",", ":")), encoding="utf-8")

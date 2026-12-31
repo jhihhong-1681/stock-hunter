@@ -342,7 +342,7 @@ function viewStock(sym) {
       <div id="lwc" class="lwc"><div class="loading">載入日 K…</div></div>
       <div class="mk-legend"><span class="mk-b">▲ 買進</span><span class="mk-s">▼ 賣出</span><span class="mk-e">● 財報</span><span class="mk-p">■ Paradigm 日期</span></div>
       <div id="lwcDetail" class="note">點圖上的記號，下面會列出那天的買賣和日期。</div>
-      <p class="note lwc-attr">我的價位圖：<a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView Lightweight Charts™</a>，日 K 每天台北 07:10、16:20 更新。</p>
+      <p class="note lwc-attr"><span id="lwcStamp"></span>我的價位圖：<a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView Lightweight Charts™</a>，美股盤中約每 15 分鐘更新（Yahoo 報價本身延遲約 15 分鐘），收盤後每天台北 07:10、16:20 再整理一次。按右上重新整理就會讀最新的。</p>
     </section>
     ${up.length ? `<section aria-label="接下來的日期"><div class="hhead"><h2 class="hh">接下來的日期</h2></div><ul class="evl">${up.map((e) =>
       `<li class="${e.kind}"><b>${esc(mdOf(e.date))}</b><span>${e.kind === "pd" ? "Paradigm " : ""}${esc(e.label)}${e.note ? `　${esc(e.note)}` : ""}</span></li>`).join("")}</ul></section>` : ""}
@@ -375,6 +375,8 @@ AFTER.stock = async () => {
   if (!ok) { box.innerHTML = '<div class="empty">圖表元件載入失敗，請按右上重新整理。</div>'; return; }
   if (!px || !px.d || px.d.length < 2) { box.innerHTML = '<div class="empty">這檔還沒有日 K 資料。持股、自選、交易系統追蹤和選股雷達前 40 名每天會更新。</div>'; return; }
   box.innerHTML = "";
+  const st = $("#lwcStamp");
+  if (st && px.updated) st.textContent = `資料更新 ${fmtTaipei(px.updated, true)}（台北），最後一根 K 線 ${mdOf(px.d[px.d.length - 1])}。`;
   drawMyChart(box, sym, px);
 };
 function drawMyChart(box, sym, px) {
