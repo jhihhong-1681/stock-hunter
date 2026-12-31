@@ -208,3 +208,38 @@ details.more summary::before { content: "▸ "; } details.more[open] summary::be
 .quiet { font-size: 15px; color: var(--tx2); margin: 8px 2px; }
 .quiet a { text-decoration: underline; text-underline-offset: 3px; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--tx); outline-offset: 2px; border-radius: 4px; }
+
+/* 日曆頁：關鍵日期月曆（Paradigm 金色、財報灰色、今天外框） */
+.kd-wrap { padding: 8px 6px 20px; max-width: 760px; margin: 0 auto; }
+.kd-wrap .seg { margin: 0 -6px 6px; padding: 0 8px; }
+.kd-nav { display: flex; align-items: center; justify-content: space-between; margin: 2px 0 6px; }
+.kd-nav h2 { margin: 0; font-size: 18px; }
+.kd-nav .icon-btn { font-size: 28px; line-height: 1; color: var(--tx); }
+.kd-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.kd-wk div { text-align: center; font-size: 13px; color: var(--tx2); padding: 2px 0 4px; }
+.kd-c { min-height: 58px; background: var(--s1); border: 1px solid var(--line); border-radius: 8px; padding: 3px 2px 4px;
+  display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; overflow: hidden; color: var(--tx); font: inherit; }
+.kd-c.blank { background: none; border-color: transparent; }
+button.kd-c { cursor: pointer; }
+.kd-c.today { border: 2px solid var(--tx); }
+.kd-c.sel { background: var(--s2); }
+.kd-d { font-size: 13px; color: var(--tx2); line-height: 1.2; }
+.kd-c.today .kd-d { color: var(--tx); font-weight: 700; }
+.kd-ev { display: flex; flex-direction: column; line-height: 1.15; max-width: 100%; }
+.kd-ev b, .kd-ev i { font-size: 13px; font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: clip; letter-spacing: -0.02em; }
+.kd-ev b { font-weight: 700; }
+.kd-ev.pd b, .kd-ev.pd i { color: var(--gold); }
+.kd-ev.er b, .kd-ev.er i { color: var(--tx3); }
+.kd-ev.er b { font-weight: 600; }
+.kd-more { font-size: 13px; color: var(--tx); font-weight: 700; line-height: 1.2; }
+.kd-day { background: var(--s1); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-top: 10px; }
+.kd-day-h { font-weight: 700; margin-bottom: 4px; }
+.kd-day-r { display: flex; gap: 14px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.kd-day-r b { min-width: 72px; }
+.kd-day-r.pd { color: var(--gold); }
+.kd-day-r.er { color: var(--tx2); }
+.kd-und { margin: 12px 4px 0; font-size: 14px; line-height: 1.6; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.kd-und b { color: var(--tx); }
+.kd-und span { color: var(--gold); }
+.kd-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 12px 4px 0; font-size: 13px; color: var(--tx2); }
+.kd-legend .pd { color: var(--gold); } .kd-legend .er { color: var(--tx3); }

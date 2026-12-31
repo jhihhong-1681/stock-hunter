@@ -1,0 +1,26 @@
+{
+  "updated": "2026-12-31",
+  "note": "Paradigm 研究的關鍵日期（FDA 決定、顧問委員會、試驗數據…）。App 日曆分頁「關鍵日期」讀這個檔；財報日另外在 earnings_dates.json（GitHub Actions 自動寫）。日期為美東日期。",
+  "events": [
+    {"date": "2027-01-21", "symbol": "DYN", "event": "FDA", "source": "Paradigm", "analyst": "Ray Blanco", "note": "杜氏肌肉萎縮症藥 FDA 決定"},
+    {"date": "2027-01-29", "symbol": "PRAX", "event": "FDA", "source": "Paradigm", "analyst": "Ray Blanco", "note": "原發性顫抖藥 FDA 決定"},
+    {"date": "2027-02-08", "symbol": "BHVN", "event": "顧問", "source": "Paradigm", "analyst": "Ray Blanco", "note": "小腦萎縮症藥 FDA 顧問委員會"},
+    {"date": "2027-02-27", "symbol": "CGEM", "event": "FDA", "source": "Paradigm", "analyst": "Ray Blanco", "note": "肺癌藥 FDA 決定"},
+    {"date": "2027-02-28", "symbol": "PVLA", "event": "FDA", "source": "Paradigm", "analyst": "Ray Blanco", "note": "淋巴管畸形藥 FDA 決定"},
+    {"date": "2027-02-28", "symbol": "APMD", "event": "FDA", "source": "Paradigm", "analyst": "Ray Blanco", "note": "睡眠呼吸中止口服藥 FDA 決定"},
+    {"date": "2027-05-12", "symbol": "BLTE", "event": "FDA", "source": "Paradigm", "analyst": "Ray Blanco", "note": "黃斑部病變藥 FDA 決定（已延後 3 個月）"},
+    {"date": "2027-06-29", "symbol": "COGT", "event": "FDA", "source": "Paradigm", "analyst": "Ray Blanco", "note": "晚期肥大細胞增多症 FDA 決定"}
+  ],
+  "undated": [
+    {"symbol": "SDGR", "when": "2027 Q1", "event": "FDA", "source": "Paradigm", "analyst": "Ray Blanco", "note": "合作夥伴 Takeda 乾癬藥 FDA 決定"},
+    {"symbol": "COGT", "when": "2027 Q1", "event": "FDA", "source": "Paradigm", "analyst": "Ray Blanco", "note": "非晚期肥大細胞增多症，原訂 12/30 延後"},
+    {"symbol": "DYN", "when": "2027 Q1", "event": "數據", "source": "Paradigm", "analyst": "Ray Blanco", "note": "肌強直營養不良藥試驗數據"},
+    {"symbol": "ERAS", "when": "2027", "event": "數據", "source": "Paradigm", "analyst": "Ray Blanco", "note": "試驗數據"},
+    {"symbol": "RXRX", "when": "2027", "event": "數據", "source": "Paradigm", "analyst": "Ray Blanco", "note": "試驗數據"},
+    {"symbol": "GENB", "when": "2027", "event": "數據", "source": "Paradigm", "analyst": "Ray Blanco", "note": "試驗數據"},
+    {"symbol": "IAM", "when": "2027", "event": "數據", "source": "Paradigm", "analyst": "Ray Blanco", "note": "試驗數據"},
+    {"symbol": "PVLA", "when": "2027", "event": "數據", "source": "Paradigm", "analyst": "Ray Blanco", "note": "第二項適應症試驗數據"},
+    {"symbol": "ALT", "when": "2027", "event": "數據", "source": "Paradigm", "analyst": "Ray Blanco", "note": "試驗數據"},
+    {"symbol": "RVMD", "when": "2027", "event": "數據", "source": "Paradigm", "analyst": "Ray Blanco", "note": "試驗數據"}
+  ]
+}

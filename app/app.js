@@ -97,17 +97,18 @@ async function fetchJSON(path) {
 const D = { ready: false };
 async function loadAll() {
   for (const k of ["PORTFOLIO_HISTORY", "HOLDINGS", "PENDING_ORDERS", "TRADES", "POSITIONS_HISTORY"]) delete window[k];
-  const [, , , , , sig, scr, news, lc, est] = await Promise.all([
+  const [, , , , , sig, scr, news, lc, est, kd, ed] = await Promise.all([
     loadScript("portfolio-calendar/data.js"), loadScript("portfolio-calendar/holdings.js"),
     loadScript("portfolio-calendar/pending_orders.js"), loadScript("portfolio-calendar/trades.js"),
     loadScript("portfolio-calendar/positions_history.js"),
     fetchJSON("data/trading_signals.json"), fetchJSON("data/screener.json"), fetchJSON("data/news_scores.json"), fetchJSON("data/last_close.json"),
     fetchJSON("data/app/portfolio_est.json"),
+    fetchJSON("data/app/key_dates.json"), fetchJSON("data/app/earnings_dates.json"),
   ]);
   Object.assign(D, {
     history: window.PORTFOLIO_HISTORY || [], holdings: window.HOLDINGS || null,
     pending: window.PENDING_ORDERS || [], trades: window.TRADES || [],
-    sig, scr, news: news || {}, lastClose: (lc && lc.prices) || {}, lastCloseDate: lc && lc.date, est, posHist: window.POSITIONS_HISTORY || {}, ready: true,
+    sig, scr, news: news || {}, lastClose: (lc && lc.prices) || {}, lastCloseDate: lc && lc.date, est, posHist: window.POSITIONS_HISTORY || {}, keyDates: kd, earnDates: ed, ready: true,
   });
   D.daily = buildDaily(D.history);
 }
@@ -202,7 +203,9 @@ async function researchDays(dates) {
 const TABS = { home: "總覽", cal: "日曆", research: "研究", trade: "交易", market: "市場", settings: "設定" };
 const sub = { cal: "cal", research: "log", trade: "today", researchDays: 7 };
 function route() {
-  const tab = (location.hash.slice(1).split("/")[0]) || "home";
+  const parts = location.hash.slice(1).split("/");
+  const tab = parts[0] || "home";
+  if (location.hash !== route.h && (route.h = location.hash) && tab === "cal" && parts[1] === "kd") { sub.cal = "kd"; if (/^\d{4}-\d{2}$/.test(parts[2] || "")) sub.kdMonth = parts[2]; }
   return TABS[tab] ? tab : "home";
 }
 function setStamp() {
@@ -421,9 +424,87 @@ AFTER.home = async () => {
 // ── 日曆（直接嵌入原本的報酬日曆網站，功能完全一樣）────────────
 function viewCal() {
   const pages = { cal: "portfolio-calendar/index.html", net: "portfolio-calendar/networth.html" };
-  return `<div class="frame-wrap">${seg([["cal", "報酬日曆・持股"], ["net", "資產淨值"]], sub.cal, "sub").replace(/data-sub="/g, 'data-sub="cal:')}
+  const head = seg([["cal", "報酬日曆・持股"], ["net", "資產淨值"], ["kd", "關鍵日期"]], sub.cal, "sub").replace(/data-sub="/g, 'data-sub="cal:');
+  if (sub.cal === "kd") return `<div class="kd-wrap">${head}${viewKeyDates()}</div>`;
+  return `<div class="frame-wrap">${head}
     <iframe title="${sub.cal === "net" ? "資產淨值" : "報酬日曆"}" src="${BASE}${pages[sub.cal] || pages.cal}?v=${bust()}"></iframe></div>`;
 }
+
+// ── 關鍵日期月曆（2026-12-31）─────────────────────────────
+// Paradigm 研究的催化劑日期 data/app/key_dates.json（金色，Claude 排程從新文章補）
+// + 持股下次財報日 data/app/earnings_dates.json（灰色，GitHub Actions「Earnings Dates」每天抓）。
+// 每格只放代號和兩個字的事件，細節不顯示；★ = 目前有部位（holdings.js 任一部位的 symbol）。
+const KD_WHEN = { Q1: "第一季", Q2: "第二季", Q3: "第三季", Q4: "第四季", H1: "上半年", H2: "下半年" };
+function kdEvents() {
+  const held = new Set(((D.holdings && D.holdings.positions) || []).map((p) => String(p.symbol || "").toUpperCase()));
+  const out = [];
+  for (const e of (D.keyDates && D.keyDates.events) || []) if (e.date && e.symbol) out.push({ ...e, kind: "pd" });
+  for (const e of (D.earnDates && D.earnDates.events) || []) if (e.date && e.symbol) out.push({ ...e, event: e.event || "財報", kind: "er" });
+  out.forEach((e) => { e.symbol = String(e.symbol).toUpperCase(); e.held = held.has(e.symbol); });
+  out.sort((a, b) => (a.kind === b.kind ? (b.held - a.held) || a.symbol.localeCompare(b.symbol) : a.kind === "pd" ? -1 : 1));
+  const byDay = new Map();
+  for (const e of out) { if (!byDay.has(e.date)) byDay.set(e.date, []); byDay.get(e.date).push(e); }
+  return byDay;
+}
+function kdTag(e) {
+  return `<span class="kd-ev ${e.kind}"><b>${e.held ? "★" : ""}${esc(e.symbol)}</b><i>${esc(e.event)}</i></span>`;
+}
+function viewKeyDates() {
+  const today = todayTaipei();
+  const ym = sub.kdMonth || today.slice(0, 7);
+  const [y, m] = ym.split("-").map(Number);
+  const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
+  const ndays = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const byDay = kdEvents();
+  const pad = (n) => String(n).padStart(2, "0");
+  const cells = [];
+  for (let i = 0; i < first; i++) cells.push('<div class="kd-c blank"></div>');
+  for (let d = 1; d <= ndays; d++) {
+    const ds = `${y}-${pad(m)}-${pad(d)}`;
+    const evs = byDay.get(ds) || [];
+    const more = evs.length > 2 ? `<span class="kd-more">+${evs.length - 2}</span>` : "";
+    const c = ["kd-c", ds === today ? "today" : "", evs.length ? "has" : "", sub.kdDay === ds ? "sel" : ""].filter(Boolean).join(" ");
+    cells.push(evs.length
+      ? `<button class="${c}" data-kdday="${ds}" aria-label="${m}/${d} ${evs.length} 個事件"><span class="kd-d">${d}</span>${evs.slice(0, 2).map(kdTag).join("")}${more}</button>`
+      : `<div class="${c}"><span class="kd-d">${d}</span></div>`);
+  }
+  const shift = (k) => { const t = new Date(Date.UTC(y, m - 1 + k, 1)); return `${t.getUTCFullYear()}-${pad(t.getUTCMonth() + 1)}`; };
+  // 這天的清單（點有事件的日子才展開）
+  let dayList = "";
+  if (sub.kdDay && sub.kdDay.startsWith(ym) && byDay.get(sub.kdDay)) {
+    dayList = `<div class="kd-day"><div class="kd-day-h">${dayTitle(sub.kdDay)}</div>${byDay.get(sub.kdDay).map((e) =>
+      `<div class="kd-day-r ${e.kind}"><b>${e.held ? "★" : ""}${esc(e.symbol)}</b><span>${esc(e.event)}</span></div>`).join("")}</div>`;
+  }
+  // 日期未定：只列這個月份涵蓋得到的（2027 Q1 只在 1–3 月顯示，2027 整年 12 個月都顯示）
+  const groups = new Map();
+  for (const u of (D.keyDates && D.keyDates.undated) || []) {
+    const mt = String(u.when || "").match(/^(\d{4})(?:\s*([QH])([1-4]))?/);
+    if (!mt || Number(mt[1]) !== y) continue;
+    if (mt[2] === "Q" && Math.ceil(m / 3) !== Number(mt[3])) continue;
+    if (mt[2] === "H" && Math.ceil(m / 6) !== Number(mt[3])) continue;
+    const label = mt[2] ? KD_WHEN[mt[2] + mt[3]] : `${y} 年內`;
+    if (!groups.has(label)) groups.set(label, new Set());
+    groups.get(label).add(String(u.symbol).toUpperCase());
+  }
+  const undated = groups.size
+    ? `<div class="kd-und"><b>日期未定</b>${[...groups].map(([l, set]) => `<span>${l}：${[...set].map(esc).join("、")}</span>`).join("")}</div>` : "";
+  const er = D.earnDates && D.earnDates.updated ? `財報日 ${mdOf(D.earnDates.updated)} 更新` : "財報日還沒抓到";
+  return `<div class="kd-nav">
+      <button class="icon-btn" data-kdmonth="${shift(-1)}" aria-label="上個月">‹</button>
+      <h2>${y} 年 ${m} 月</h2>
+      <button class="icon-btn" data-kdmonth="${shift(1)}" aria-label="下個月">›</button>
+    </div>
+    <div class="kd-grid kd-wk">${WEEKDAY.map((w) => `<div>${w}</div>`).join("")}</div>
+    <div class="kd-grid">${cells.join("")}</div>
+    ${dayList}${undated}
+    <div class="kd-legend"><span class="pd">■ Paradigm</span><span class="er">■ 財報</span><span>★ 有部位</span><span>${er}</span></div>`;
+}
+document.addEventListener("click", (e) => {
+  const mb = e.target.closest("[data-kdmonth]");
+  if (mb) { sub.kdMonth = mb.dataset.kdmonth; sub.kdDay = null; render(); return; }
+  const db = e.target.closest("[data-kdday]");
+  if (db) { sub.kdDay = sub.kdDay === db.dataset.kdday ? null : db.dataset.kdday; render(); }
+});
 
 // ── 交易系統 ──────────────────────────────────────────────
 const WEIGHTS = { 基本面: 0.40, 價格: 0.35, 預期資金: 0.05, 消息: 0.20 };

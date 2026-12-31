@@ -1,6 +1,6 @@
 // 離線備援：一律先上網抓最新的（資料每天更新），抓不到才用上次存下的版本。
 // 研究監控日誌、交易紀錄走 Apps Script（script.google.com），不經過這裡、也不會被存下來。
-const CACHE = "sh-app-v2";
+const CACHE = "sh-app-v3";
 self.addEventListener("install", (e) => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(
   caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())
