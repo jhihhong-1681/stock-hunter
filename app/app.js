@@ -401,7 +401,18 @@ function drawMyChart(box, sym, px) {
     add(e.date, e.kind === "pd" ? { position: "aboveBar", shape: "square", color: "#F2C230", text: "P" } : { position: "aboveBar", shape: "circle", color: "#8A867D", text: "財" },
       `<li class="${e.kind}"><b>${esc(mdOf(e.date))}</b><span>${e.kind === "pd" ? "Paradigm " : ""}${esc(e.label)}${e.note ? `　${esc(e.note)}` : ""}</span></li>`);
   }
-  ser.setData([...bars, ...[...future].sort().map((d) => ({ time: d }))]);
+  // 未來的日期：補上每個平日的空白格，記號才會落在真正的距離上（不會擠在最後一根 K 線旁邊）
+  const pad = [];
+  if (future.size) {
+    const end = [...future].sort().pop();
+    for (let d = new Date(last + "T00:00:00Z"); ;) {
+      d.setUTCDate(d.getUTCDate() + 1);
+      const ds = d.toISOString().slice(0, 10);
+      if (ds > end) break;
+      if (d.getUTCDay() % 6 !== 0 || future.has(ds)) pad.push({ time: ds });
+    }
+  }
+  ser.setData([...bars, ...pad]);
   const seen = new Set();
   ser.setMarkers(marks.sort((a, b) => a.time.localeCompare(b.time)).filter((m) => { const k = m.time + m.text; return seen.has(k) ? false : seen.add(k); }));
   const s = ((D.sig && D.sig.stocks) || []).find((x) => x.symbol === sym);
@@ -411,7 +422,7 @@ function drawMyChart(box, sym, px) {
     if (price) ser.createPriceLine({ price, color, lineWidth: 2, lineStyle: style, axisLabelVisible: true, title });
   });
   const n = bars.length;
-  chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - 130), to: n + Math.min(future.size, 3) + 2 });
+  chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - 130), to: n + 12 });
   chart.subscribeClick((param) => {
     if (!param.time) return;
     const t = typeof param.time === "string" ? param.time : `${param.time.year}-${String(param.time.month).padStart(2, "0")}-${String(param.time.day).padStart(2, "0")}`;
