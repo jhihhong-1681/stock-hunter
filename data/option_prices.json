@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-30T08:26:04+00:00",
- "asof": "2026-12-29",
+ "generated": "2026-12-31T02:54:54+00:00",
+ "asof": "2026-12-30",
  "note": "價格＝每股權利金（USD），來源 yfinance；source: last=成交價, mid=買賣中間值, last_stale=成交價但已過時",
  "by_date": {
   "2026-11-30": {
@@ -3751,6 +3751,251 @@
     "bid": null,
     "ask": null,
     "lastTrade": "2026-12-29",
+    "stale": false
+   }
+  },
+  "2026-12-30": {
+   "PLAB|PLAB 01/15/27 22.5 Call": {
+    "price": 0.06,
+    "source": "last",
+    "last": 0.06,
+    "bid": 0.05,
+    "ask": 0.1,
+    "lastTrade": "2026-12-30",
+    "stale": false
+   },
+   "SPCX|SPCX 01/15/27 180 Call": {
+    "price": 0.15,
+    "source": "last",
+    "last": 0.15,
+    "bid": 0.13,
+    "ask": 0.18,
+    "lastTrade": "2026-12-30",
+    "stale": false
+   },
+   "RKT|RKT 03/19/27 13 Call": {
+    "price": 2.46,
+    "source": "last",
+    "last": 2.46,
+    "bid": 2.26,
+    "ask": 2.51,
+    "lastTrade": "2026-12-30",
+    "stale": false
+   },
+   "BMNR|BMNR 01/15/27 20 Call": {
+    "price": 0.03,
+    "source": "last",
+    "last": 0.03,
+    "bid": null,
+    "ask": 0.03,
+    "lastTrade": "2026-12-30",
+    "stale": false
+   },
+   "NOK|NOK 06/17/27 6 Call": {
+    "price": 2.6,
+    "source": "last",
+    "last": 2.6,
+    "bid": 2.55,
+    "ask": 2.68,
+    "lastTrade": "2026-12-30",
+    "stale": false
+   },
+   "FIVN|FIVN 04/16/27 27.5 Call": {
+    "price": 3.56,
+    "source": "last",
+    "last": 3.56,
+    "bid": 3.3,
+    "ask": 3.9,
+    "lastTrade": "2026-12-30",
+    "stale": false
+   },
+   "KGC|KGC 01/15/27 20 Call": {
+    "price": 0.11,
+    "source": "last",
+    "last": 0.11,
+    "bid": 0.05,
+    "ask": 0.12,
+    "lastTrade": "2026-12-30",
+    "stale": false
+   },
+   "ONDS|ONDS 03/19/27 6 Call": {
+    "price": 0.53,
+    "source": "last",
+    "last": 0.53,
+    "bid": 0.5,
+    "ask": 0.55,
+    "lastTrade": "2026-12-30",
+    "stale": false
+   },
+   "XLI|XLI 01/15/2027 185 Call": {
+    "price": 0.01,
+    "source": "last",
+    "last": 0.01,
+    "bid": null,
+    "ask": 0.01,
+    "lastTrade": "2026-12-30",
+    "stale": false
+   },
+   "GSK|GSK 02/19/27 50 Put": {
+    "price": 2.8,
+    "source": "last",
+    "last": 2.8,
+    "bid": 2.7,
+    "ask": 2.9,
+    "lastTrade": "2026-12-30",
+    "stale": false
+   },
+   "RCAT|RCAT 01/15/27 10 Call": {
+    "price": 0.01,
+    "source": "last",
+    "last": 0.01,
+    "bid": null,
+    "ask": 0.01,
+    "lastTrade": "2026-12-29",
+    "stale": false
+   },
+   "NVTS|NVTS 01/15/27 9 Call": {
+    "price": 0.04,
+    "source": "last",
+    "last": 0.04,
+    "bid": 0.04,
+    "ask": 0.1,
+    "lastTrade": "2026-12-30",
+    "stale": false
+   },
+   "VKTX|VKTX 02/19/27 35 Call": {
+    "price": 0.9,
+    "source": "last",
+    "last": 0.9,
+    "bid": 0.75,
+    "ask": 0.98,
+    "lastTrade": "2026-12-30",
+    "stale": false
+   },
+   "OXY|OXY 01/15/27 60 Call": {
+    "price": 0.03,
+    "source": "last",
+    "last": 0.03,
+    "bid": 0.03,
+    "ask": 0.04,
+    "lastTrade": "2026-12-30",
+    "stale": false
+   },
+   "CLF|CLF 03/19/27 10 Call": {
+    "price": 4.0,
+    "source": "last",
+    "last": 4.0,
+    "bid": 3.6,
+    "ask": 4.1,
+    "lastTrade": "2026-12-30",
+    "stale": false
+   },
+   "WMT|WMT 01/15/27 115 Put": {
+    "price": 0.28,
+    "source": "last",
+    "last": 0.28,
+    "bid": 0.21,
+    "ask": 0.28,
+    "lastTrade": "2026-12-30",
+    "stale": false
+   },
+   "SPY|SPY 12/31/26 750 Call": {
+    "price": 0.03,
+    "source": "last",
+    "last": 0.03,
+    "bid": 0.03,
+    "ask": 0.04,
+    "lastTrade": "2026-12-30",
+    "stale": false
+   },
+   "HIMS|HIMS 02/19/27 15 Call": {
+    "price": 0.6,
+    "source": "last",
+    "last": 0.6,
+    "bid": 0.49,
+    "ask": 0.73,
+    "lastTrade": "2026-12-30",
+    "stale": false
+   },
+   "RDW|RDW 01/15/27 8 Call": {
+    "price": 0.02,
+    "source": "last",
+    "last": 0.02,
+    "bid": null,
+    "ask": 0.1,
+    "lastTrade": "2026-12-30",
+    "stale": false
+   },
+   "TOST|TOST 03/19/27 40 Call": {
+    "price": 0.98,
+    "source": "last",
+    "last": 0.98,
+    "bid": 0.98,
+    "ask": 1.15,
+    "lastTrade": "2026-12-30",
+    "stale": false
+   },
+   "SOUN|SOUN 01/15/27 3.5 Call": {
+    "price": 0.03,
+    "source": "last",
+    "last": 0.03,
+    "bid": 0.02,
+    "ask": 0.04,
+    "lastTrade": "2026-12-30",
+    "stale": false
+   },
+   "WULF|WULF 01/15/27 18 Call": {
+    "price": 0.01,
+    "source": "last",
+    "last": 0.01,
+    "bid": null,
+    "ask": 0.01,
+    "lastTrade": "2026-12-30",
+    "stale": false
+   },
+   "MARA|MARA 01/15/27 7 Call": {
+    "price": 0.03,
+    "source": "last",
+    "last": 0.03,
+    "bid": 0.02,
+    "ask": 0.03,
+    "lastTrade": "2026-12-30",
+    "stale": false
+   },
+   "BBAI|BBAI 01/15/27 2 Call": {
+    "price": 0.03,
+    "source": "last",
+    "last": 0.03,
+    "bid": 0.02,
+    "ask": 0.04,
+    "lastTrade": "2026-12-30",
+    "stale": false
+   },
+   "MCD|MCD 01/15/2027 310 Call": {
+    "price": 0.21,
+    "source": "last",
+    "last": 0.21,
+    "bid": 0.14,
+    "ask": 0.24,
+    "lastTrade": "2026-12-30",
+    "stale": false
+   },
+   "SYM|SYM 01/15/27 40 Call": {
+    "price": 0.05,
+    "source": "last",
+    "last": 0.05,
+    "bid": 0.05,
+    "ask": 0.1,
+    "lastTrade": "2026-12-30",
+    "stale": false
+   },
+   "KRE|KRE 01/15/27 65 Call": {
+    "price": 0.1,
+    "source": "last",
+    "last": 0.1,
+    "bid": 0.1,
+    "ask": 0.14,
+    "lastTrade": "2026-12-30",
     "stale": false
    }
   }
