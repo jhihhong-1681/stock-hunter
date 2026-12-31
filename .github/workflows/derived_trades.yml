@@ -1,6 +1,6 @@
 name: Derived Trades
 
-# 從每日快照 holdings.js 的 git 歷史推算買賣點（scripts/derive_trades.py → data/app/trades_derived.json），
+# 從每日快照 holdings.js 的 git 歷史推算買賣點（scripts/derive_trades.py → data/app/trades_derived.json、options_closed.json），
 # 給 App 個股頁「我的價位圖」補 trades.js 之後的買賣記號。只用 git，不抓外部資料。
 on:
   push:
@@ -34,6 +34,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/app/trades_derived.json
+          git add data/app/trades_derived.json data/app/options_closed.json
           git diff --staged --quiet || git commit -m "chore: derived trades $(date -u +%Y-%m-%d)"
           for i in 1 2 3; do git pull --rebase origin main && git push && break || sleep 5; done

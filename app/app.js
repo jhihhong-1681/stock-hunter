@@ -294,7 +294,7 @@ function symTrades(sym) {   // 正股和期權都列；只有正股畫在 K 線�
   const der = (td.trades || []).filter((t) => t.symbol === sym && t.date > since);
   return [...real, ...der].sort((a, b) => a.date.localeCompare(b.date));
 }
-const isBuySide = (s) => /買|buy/i.test(s || "");
+const isBuySide = (s) => /買|buy/i.test(s || "") && !/賣出開倉/.test(s || "");
 function tvSlot(id) { return `<div class="tv" id="${id}"></div>`; }
 function mountTV(id, sym) {
   const el = document.getElementById(id);
@@ -352,9 +352,10 @@ function viewStock(sym) {
       : `<p class="quiet">這檔沒有買賣紀錄。</p>`}</section>`;
 }
 function tradeLi(x) {
-  const b = isBuySide(x.side);
-  const what = x.type === "option" ? esc(x.name || x.description || "期權") : `${fmtG(x.qty)} 股`;
-  return `<li><b>${esc(mdOf(x.date))}</b><span><span class="${b ? "up" : "down"}">${b ? "買進" : "賣出"}</span> ${what}${x.price ? ` @ $${fmtG(x.price)}` : ""}${x.est ? ' <span class="b b-na">推算</span>' : ""}</span></li>`;
+  const b = x.short ? x.side === "買回平倉" : isBuySide(x.side);
+  const word = x.short ? x.side : b ? "買進" : "賣出";
+  const what = x.type === "option" ? esc(x.name || x.description || "期權") + (x.spread ? `（${esc(x.spread)} 價差）` : "") : `${fmtG(x.qty)} 股`;
+  return `<li><b>${esc(mdOf(x.date))}</b><span><span class="${b ? "up" : "down"}">${word}</span> ${what}${x.price ? ` @ $${fmtG(x.price)}` : ""}${x.est ? ' <span class="b b-na">推算</span>' : ""}</span></li>`;
 }
 function loadLWC() {
   if (window.LightweightCharts) return Promise.resolve(true);
@@ -806,9 +807,9 @@ function candidateCard(c) {
 function viewTrade() {
   const sig = D.sig;
   if (!sig) return '<div class="empty">還沒有交易系統的計算結果（data/trading_signals.json）。</div>';
-  const items = [["today", "今日"], ["hold", "持股"], ["pick", "選股"], ["scan", "自選股"], ["opt", "期權檢查"], ["journal", "交易紀錄"]];
+  const items = [["today", "今日"], ["hold", "持股"], ["pick", "選股"], ["scan", "自選股"], ["opt", "期權檢查"], ["optrec", "期權成績"], ["journal", "交易紀錄"]];
   const head = seg(items, sub.trade, "sub").replace(/data-sub="/g, 'data-sub="trade:');
-  const body = { today: tradeToday, hold: tradeHold, pick: tradePick, scan: tradeScan, opt: tradeOpt, journal: tradeJournal }[sub.trade] || tradeToday;
+  const body = { today: tradeToday, hold: tradeHold, pick: tradePick, scan: tradeScan, opt: tradeOpt, optrec: tradeOptRec, journal: tradeJournal }[sub.trade] || tradeToday;
   return head + body();
 }
 function tradeToday() {
@@ -947,6 +948,7 @@ function tradeOpt() {
     <div id="optResult"></div>`;
 }
 AFTER.trade = async () => {
+  if (sub.trade === "optrec") return optRecAfter();
   if (sub.trade !== "opt") return;
   const f = sub.opt;
   const ids = ["symbol", "kind", "strike", "expiry", "premium", "qty", "spot", "high"];
@@ -1002,6 +1004,96 @@ function optCheck() {
       <div><div class="l">出場權利金</div><div class="v">$${(prem * 0.4).toFixed(2)}</div><div class="tiny muted">虧 60% 就出場</div></div></div></div>
     <div class="note">${esc(src)}　現價 $${fmtG(spot)}${high ? `，26 週高 $${fmtG(high)}` : ""}</div>`;
 }
+
+// ── 期權成績單（2026-12-31）────────────────────────────────
+// 已平倉期權：data/app/options_closed.json（scripts/derive_trades.py；損益照抄 Sheet 已平倉的已實現損益，價差單兩腳併成一筆）。
+// 來源（Paradigm／Oxford Club／Banyan Hill／自己研究）是付費電子報內容，不進公開 repo：在手機上比對
+// (1) 交易紀錄 Sheet 的「買進理由／來源」第一段，(2) 研究監控日誌的買進推薦（同代號、開倉前 21 天內，同合約優先）；都對不到算「未分類」。
+const OR_BUCKETS = [["≤7 天", 0, 7], ["8–30 天", 8, 30], ["31–90 天", 31, 90], ["90 天以上", 91, 1e9]];
+const OR_SRC = ["Paradigm", "Oxford Club", "Banyan Hill", "自己研究", "未分類"];
+const occOf = (r) => `${r.symbol}${r.expiry.slice(2, 4)}${r.expiry.slice(5, 7)}${r.expiry.slice(8, 10)}${r.cp}${String(Math.round((r.strike || 0) * 1000)).padStart(8, "0")}`;
+function srcLabel(text) {
+  const t = String(text || "");
+  if (/paradigm|altucher|blanco|james/i.test(t)) return "Paradigm";
+  if (/oxford/i.test(t)) return "Oxford Club";
+  if (/banyan/i.test(t)) return "Banyan Hill";
+  if (/自己|自行|own/i.test(t)) return "自己研究";
+  return null;
+}
+function conKey(sym, con) {   // 交易紀錄的合約「11/20/26 45C」→ 代號|到期日|履約價|C/P
+  const m = String(con || "").match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})\s*\$?([\d.]+)\s*(C|P|Call|Put)/i);
+  if (!m) return null;
+  const y = m[3].length === 2 ? 2000 + +m[3] : +m[3];
+  return `${sym}|${y}-${String(m[1]).padStart(2, "0")}-${String(m[2]).padStart(2, "0")}|${parseFloat(m[4])}|${m[5][0].toUpperCase()}`;
+}
+function orStats(rows) {
+  const n = rows.length, win = rows.filter((r) => r.realized > 0).length;
+  const inv = rows.reduce((a, r) => a + r.invested, 0), pl = rows.reduce((a, r) => a + r.realized, 0);
+  const avg = n ? rows.reduce((a, r) => a + (r.invested ? r.realized / r.invested : 0), 0) / n : null;
+  return { n, win: n ? win / n : null, avg, pl, inv };
+}
+function orRow(label, st) {
+  if (!st.n) return "";
+  return `<div class="item"><div class="grow"><div style="font-weight:700">${esc(label)}</div>
+    <div class="small muted">${st.n} 筆　勝率 ${(st.win * 100).toFixed(0)}%　平均報酬 ${signed(st.avg, 0)}　投入 ${fmtNT(st.inv)}</div></div>
+    <div class="num" style="font-weight:700;text-align:right">${signedNT(st.pl)}</div></div>`;
+}
+function tradeOptRec() {
+  return `<div id="orBody"><div class="loading">讀取已平倉期權…</div></div>`;
+}
+async function optRecAfter() {
+  const box = $("#orBody");
+  if (!box) return;
+  if (!cache.optClosed) cache.optClosed = await fetchJSON("data/app/options_closed.json");
+  const all = ((cache.optClosed || {}).trades || []).map((r) => ({ ...r }));
+  if (!all.length) { box.innerHTML = '<div class="empty">還沒有已平倉期權的資料（data/app/options_closed.json）。</div>'; return; }
+  // 來源比對
+  let jRows = [], rRows = [], warn = [];
+  try { if (hasJournal()) jRows = (await journalGet({})).rows || []; } catch (e) { warn.push("交易紀錄讀不到：" + e.message); }
+  try {
+    if (hasResearch()) rRows = buildRows(await researchDays((await researchDates()).slice(0, 200))).filter((r) => isBuy(r.action));
+  } catch (e) { warn.push("研究監控日誌讀不到：" + e.message); }
+  const jByCon = new Map(), jBySym = [];
+  for (const j of jRows) {
+    const sym = String(j.sym || "").toUpperCase(), lab = srcLabel(String(j.why || "").split(/[｜|\n]/)[0]);
+    if (!lab) continue;
+    const k = conKey(sym, j.con);
+    if (k) jByCon.set(k, lab); else jBySym.push({ sym, date: j.date, lab });
+  }
+  for (const r of all) {
+    const k = `${r.symbol}|${r.expiry}|${r.strike}|${r.cp}`;
+    let lab = jByCon.get(k);
+    if (!lab) { const j = jBySym.find((x) => x.sym === r.symbol && x.date && Math.abs(daysBetween(x.date, r.opened)) <= 3); if (j) lab = j.lab; }
+    if (!lab && rRows.length) {
+      const lo = Date.parse(r.opened) - 21 * 86400e3, hi = Date.parse(r.opened) + 2 * 86400e3;
+      const cand = rRows.filter((x) => x.ticker === r.symbol && Date.parse(x.published) >= lo && Date.parse(x.published) <= hi);
+      const best = cand.find((x) => x.symbol === occOf(r)) || cand.find((x) => /期權/.test(x.kind));
+      if (best) lab = { paradigm: "Paradigm", oxford: "Oxford Club", banyan: "Banyan Hill" }[best.site] || null;
+    }
+    r.src = lab || "未分類";
+  }
+  const unk = all.filter((r) => r.src === "未分類").length;
+  const tot = orStats(all);
+  const first = all.reduce((a, r) => (r.opened < a ? r.opened : a), all[0].opened);
+  const spreads = all.filter((r) => r.spread).length;
+  box.innerHTML = `<section class="hero" aria-label="期權成績總計" style="padding-top:4px">
+      <div class="hero-l">已平倉期權 ${tot.n} 筆（${esc(mdOf(first))} 起）</div>
+      <div class="hero-n num ${cls(tot.pl)}" style="font-size:clamp(32px,10vw,48px)">${(tot.pl > 0 ? "+" : "") + fmtNT(tot.pl)}</div>
+      <dl class="figs"><div><dt>勝率</dt><dd class="num">${(tot.win * 100).toFixed(0)}%</dd></div><div><dt>平均報酬</dt><dd class="num">${signed(tot.avg, 0)}</dd></div><div><dt>總投入</dt><dd class="num">${fmtInt(tot.inv)}</dd></div></dl>
+    </section>
+    <div class="hhead"><h2 class="hh">依來源</h2></div>
+    <div class="list">${OR_SRC.map((s) => orRow(s, orStats(all.filter((r) => r.src === s)))).join("")}</div>
+    <p class="note">${unk ? `${unk} 筆對不到來源，算「未分類」。` : "每一筆都對到來源。"}來源先看交易紀錄的「買進理由／來源」，再用研究監控日誌找開倉前 21 天內同代號的買進推薦（同合約優先）。${!hasJournal() || !hasResearch() ? "要先在<a href=\"#settings\">設定</a>貼金鑰才比對得到。" : ""}${warn.length ? esc(warn.join("；")) : ""}</p>
+    <div class="hhead"><h2 class="hh">依開倉時的到期天數</h2></div>
+    <div class="list">${OR_BUCKETS.map(([l, a, b]) => orRow(l, orStats(all.filter((r) => r.dte >= a && r.dte <= b)))).join("")}</div>
+    <p class="note">損益是 Sheet 已平倉的已實現損益（NT$），平均報酬是每筆報酬率的平均，勝率算損益大於 0 的筆數。${spreads ? `價差單兩腳併成 1 筆、用淨成本算（目前 ${spreads} 組，12/10 之後是從快照推算的）。` : ""}</p>
+    <div class="hhead"><h2 class="hh">最近 10 筆</h2></div>
+    <div class="list">${all.slice().sort((a, b) => b.closed.localeCompare(a.closed)).slice(0, 10).map((r) => `<div class="item"><div class="grow">
+      <div class="row" style="gap:8px"><span class="sym" data-sym="${esc(r.symbol)}" style="font-size:15px">${esc(r.name)}</span><span class="b b-na">${esc(r.src)}</span></div>
+      <div class="small muted">${esc(mdOf(r.opened))} 開倉・${r.dte} 天到期・投入 ${fmtNT(r.invested)}</div></div>
+      <div style="text-align:right"><div class="num" style="font-weight:700">${signedNT(r.realized)}</div><div class="small">${signed(r.invested ? r.realized / r.invested : null, 0)}</div></div></div>`).join("")}</div>`;
+}
+
 function tradeJournal() {
   if (!hasJournal()) return `<div class="card small">交易紀錄存在你的 Google Sheet，要先在<a href="#settings">設定</a>貼一次金鑰。</div>`;
   const c = getCfg();
