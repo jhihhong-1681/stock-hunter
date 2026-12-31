@@ -1,27 +1,27 @@
 {
  "_說明": "選股雷達的消息面評分（−10 ~ +10），由雲端每日排程（SNAPSHOT_TASK.md 的第 12b 步新聞評分）對量化分數前 20 名搜尋近期新聞後寫入。每筆附出處；沒評到的標的在頁面上顯示「消息面未評」，以中性分計算。veto 有值代表紅線（going concern、大量稀釋性增資、SEC 調查等），該檔會被排到最後。",
- "generated": "2026-12-30T08:08:47+00:00",
+ "generated": "2026-12-31T05:50:00+00:00",
  "scores": {
   "CRDO": {
    "score": 0,
    "label": "中性",
-   "summary": "近兩週無重大消息；12/23 董事會調整、CTO 依10b5-1計畫小額賣股",
+   "summary": "近兩週無重大消息；12/23 董事會調整，財報與目標價下修均早於14天窗口",
    "events": [
     {
      "type": "其他",
      "date": "2026-12-23",
-     "text": "任命 Jeff Richardson 為獨立董事，共同創辦人 Job Lam 辭去董事（董事會調整）",
+     "text": "任命 Jeff Richardson 為獨立董事，共同創辦人 Job Lam 辭去董事",
      "source": "https://www.businesswire.com/news/home/20261223025366/en/Credo-Announces-Board-of-Directors-Changes-and-Appointment-of-Jeff-Richardson-as-Independent-Director"
     },
     {
      "type": "其他",
      "date": "2026-12-29",
-     "text": "CTO Cheng Chi Fung 依10b5-1計畫賣出27,500股（Form 4，小額例行）",
+     "text": "CTO 依10b5-1計畫賣出27,500股（Form 4，小額例行）",
      "source": "https://kalkine.com/news/announcements/credo-technology-cto-cheng-chi-fung-sells-27500-shares"
     }
    ],
    "veto": null,
-   "asof": "2026-12-30"
+   "asof": "2026-12-31"
   },
   "VIST": {
    "score": 0,
@@ -31,12 +31,12 @@
     {
      "type": "其他",
      "date": "2026-12-28",
-     "text": "每日例行買回 A 系列股票約3萬股（6-K）",
+     "text": "例行買回 A 系列股票約3萬股（6-K）",
      "source": "https://www.sec.gov/Archives/edgar/data/1762506/000119312526511260/d213932d6k.htm"
     }
    ],
    "veto": null,
-   "asof": "2026-12-30"
+   "asof": "2026-12-31"
   },
   "EGY": {
    "score": 3,
@@ -54,20 +54,27 @@
    "asof": "2026-12-30"
   },
   "PGEN": {
-   "score": 0,
-   "label": "中性",
-   "summary": "近兩週無重大消息；僅12/22 JAMA 期刊回顧臨床應用、R&D Day 訂2027/1/6舉行",
-   "events": [],
+   "score": 1,
+   "label": "利多",
+   "summary": "12/22 JAMA期刊刊出PAPZIMEOS臨床應用回顧，屬輕微利多；無其他重大消息",
+   "events": [
+    {
+     "type": "其他",
+     "date": "2026-12-22",
+     "text": "JAMA Otolaryngology 刊出 PAPZIMEOS 用於成人RRP的臨床應用回顧",
+     "source": "https://www.biospace.com/press-releases/precigen-announces-jama-otolaryngology-review-integrating-papzimeos-into-adult-rrp-care-a-practical-framework-for-otolaryngologists"
+    }
+   ],
    "veto": null,
-   "asof": "2026-12-30"
+   "asof": "2026-12-31"
   },
   "SIMO": {
    "score": 0,
    "label": "中性",
-   "summary": "近兩週無重大消息；股息調升與NVIDIA MGX生態系消息均早於14天窗口",
+   "summary": "近兩週無重大消息；股息調升(12/4)與NVIDIA MGX消息均早於14天窗口",
    "events": [],
    "veto": null,
-   "asof": "2026-12-30"
+   "asof": "2026-12-31"
   },
   "CVI": {
    "score": -3,
@@ -99,10 +106,17 @@
   "KLIC": {
    "score": 0,
    "label": "中性",
-   "summary": "近兩週無重大消息（僅例行股息與小額董事賣股）。",
-   "events": [],
+   "summary": "近兩週無重大消息（僅例行股息與董事小額賣股）",
+   "events": [
+    {
+     "type": "其他",
+     "date": "2026-12-16",
+     "text": "董事Dignam賣出3,030股（約$17.9萬），金額小",
+     "source": "https://www.defenseworld.net/2026/12/21/insider-selling-kulicke-and-soffa-industries-nasdaqklic-director-sells-178648-80-in-stock.html"
+    }
+   ],
    "veto": null,
-   "asof": "2026-12-30"
+   "asof": "2026-12-31"
   },
   "GIL": {
    "score": 0,
@@ -113,14 +127,14 @@
    "asof": "2026-12-30"
   },
   "IONS": {
-   "score": -1,
-   "label": "中性",
-   "summary": "12/23 AZ 支付 3.74 億美元買斷 eplontersen（權利金下降），但花旗目標價由 100 砍至 65，律所宣布調查。",
+   "score": -2,
+   "label": "利空",
+   "summary": "花旗目標價由100砍至65、多家律所宣布投資人調查；12/23 AZ 付3.74億美元修訂 eplontersen 合約，但權利金降低。",
    "events": [
     {
      "type": "合約",
      "date": "2026-12-23",
-     "text": "Akcea 與 AstraZeneca 修訂 eplontersen 合約，AZ 分兩期付 $3.74 億，權利金降至中個位數",
+     "text": "Akcea 與 AstraZeneca 修訂 eplontersen 合約，AZ 分兩期付 $3.74 億，權利金降至中個位數（8-K 12/23 已確認有新協議）",
      "source": "https://pharmaphorum.com/news/az-pays-ionis-374m-opt-out-wainua-alliance"
     },
     {
@@ -131,43 +145,43 @@
     },
     {
      "type": "訴訟",
-     "date": "2026-12-22",
-     "text": "Wolf Popper 律所宣布代投資人調查（非 SEC 調查）",
-     "source": "https://stockhouse.com/news/press-releases/2026/12/22/wolf-popper-llp-announces-investigation-on-behalf-of-ionis-pharmaceuticals-inc"
+     "date": "2026-12-30",
+     "text": "Halper Sadeh 律所宣布調查是否違反受託義務（律所通告，非 SEC 調查；12/22 另有 Wolf Popper 通告）",
+     "source": "https://stockhouse.com/news/press-releases/2026/12/30/ions-stock-alert-halper-sadeh-llc-investigates-ionis-pharmaceuticals-inc-for"
     }
    ],
    "veto": null,
-   "asof": "2026-12-30"
+   "asof": "2026-12-31"
   },
   "ALAB": {
-   "score": 3,
+   "score": 2,
    "label": "利多",
-   "summary": "12/16 Piper Sandler 首次評等 Overweight（目標價 $220），股價連兩日大漲，但 12/29 回跌；無公司重大公告。",
+   "summary": "12/18 Wolfe Research 啟動覆蓋給 Outperform；無公司重大公告，股價因出口法案等外部因素震盪",
    "events": [
     {
      "type": "其他",
-     "date": "2026-12-16",
-     "text": "Piper Sandler 啟動覆蓋，Overweight，目標價 $220",
-     "source": "https://www.gurufocus.com/news/9260187/astera-labs-alab-jumps-12-as-piper-sandler-initiates-at-overweight"
+     "date": "2026-12-18",
+     "text": "Wolfe Research 啟動覆蓋，評等 Outperform",
+     "source": "https://www.watchlistnews.com/research-analysts-weekly-ratings-changes-for-astera-labs-alab/11353746.html"
     }
    ],
    "veto": null,
-   "asof": "2026-12-30"
+   "asof": "2026-12-31"
   },
   "AGX": {
-   "score": 2,
+   "score": 1,
    "label": "利多",
-   "summary": "12/21 有報導提到擴大庫藏股，股價近週走強；但僅聚合媒體、無新合約或財報，且內部人持續賣超，輕微利多。",
+   "summary": "近兩週無新合約或財報；12/21 有報導提及庫藏股擴大（公司12/10公告，已出窗口），輕微利多。",
    "events": [
     {
      "type": "其他",
      "date": "2026-12-21",
-     "text": "媒體報導 Argan 庫藏股計畫（據報最高 3 億美元，金額未能以公司公告驗證）引發估值爭論，股價升至約 357 美元",
+     "text": "媒體報導庫藏股計畫（公司12/10公告由2億增至3億美元）引發估值爭論，股價約357美元",
      "source": "https://journalarta.com/en/2026/12/21/argan-agx-rises-3-to-357-69-as-buyback-debate-splits-valuation-views/"
     }
    ],
    "veto": null,
-   "asof": "2026-12-30"
+   "asof": "2026-12-31"
   },
   "VICR": {
    "score": 0,
@@ -180,81 +194,100 @@
   "HLIT": {
    "score": 0,
    "label": "中性",
-   "summary": "近兩週無重大消息（上調全年營收指引的報導為 12/12，已超出 14 天範圍）",
+   "summary": "近兩週無重大消息（上調指引為11月Q3財報，12/12僅為文章回顧）",
    "events": [],
    "veto": null,
-   "asof": "2026-12-30"
+   "asof": "2026-12-31"
   },
   "RSI": {
    "score": 2,
    "label": "利多",
-   "summary": "Craig Hallum 12/22 由持有升至買進、目標價 20 美元；Wells Fargo 12/18 目標價由 26 降至 21 但維持加碼，淨偏小利多。",
+   "summary": "Craig Hallum 12/22 升評買進、目標價20美元；Wells Fargo 12/18 目標價降至21但維持加碼，哥倫比亞賭博稅案修正偏正面。",
    "events": [
     {
      "type": "其他",
      "date": "2026-12-22",
-     "text": "Craig Hallum 將 RSI 評等由 Hold 升至 Buy，目標價 20 美元（升評）",
+     "text": "Craig Hallum 將 RSI 由 Hold 升至 Buy，目標價 20 美元，因哥倫比亞修正賭博稅提案",
      "source": "https://www.defenseworld.net/2026/12/22/rush-street-interactive-nysersi-stock-rating-raised-to-buy-at-craig-hallum.html"
     },
     {
      "type": "降評",
      "date": "2026-12-18",
-     "text": "Wells Fargo 目標價由 26 降至 21 美元，維持 Overweight（降目標價）",
-     "source": "https://www.gurufocus.com/news/9266805/rush-street-interactive-rsi-jumps-35-gf-score-75100"
+     "text": "Wells Fargo 目標價由 26 降至 21 美元，維持 Overweight",
+     "source": "https://www.gurufocus.com/news/9264159/rsi-maintained-by-wells-fargo-at-overweight-pt-cut-to-21"
     }
    ],
    "veto": null,
-   "asof": "2026-12-30"
+   "asof": "2026-12-31"
   },
   "PBR": {
    "score": -1,
    "label": "利空",
-   "summary": "12/22 公告將柴油／汽油定價策略檢討延至 2027/6，盤前股價跌約 3.7%；另有 P-82 平台抵達 Búzios 油田（2027 投產）。",
+   "summary": "12/22 延長柴油／汽油定價策略檢討至2027/6、股價盤前跌約3.7%；12/18 股東仲裁第三度勝訴小幅抵銷。",
    "events": [
     {
      "type": "其他",
      "date": "2026-12-22",
-     "text": "董事會批准將燃油商業策略檢討延長最多六個月至 2027-06-30，盤前股價跌約 3.7%",
+     "text": "董事會批准將燃油商業策略檢討延長至 2027-06-30，盤前股價跌約 3.7%",
      "source": "https://www.sec.gov/Archives/edgar/data/0001119639/000129281426005600/pbr20261222_6k1.htm"
+    },
+    {
+     "type": "訴訟",
+     "date": "2026-12-18",
+     "text": "B3 仲裁庭作出第三件對 Petrobras 有利的最終仲裁裁決（少數股東求償被駁回）",
+     "source": "https://www.stocktitan.net/sec-filings/PBR/6-k-petrobras-petroleo-brasileiro-sa-current-report-foreign-issuer-f51be4e5edf4.html"
     },
     {
      "type": "其他",
      "date": "2026-12-29",
-     "text": "P-82 生產平台抵達 Búzios 油田，預計 2027 年投產",
+     "text": "P-82 生產平台抵達 Búzios 油田，預計2027年投產",
      "source": "https://riotimesonline.com/petrobras-oil-platform-reaches-brazil-field"
     }
    ],
    "veto": null,
-   "asof": "2026-12-30"
+   "asof": "2026-12-31"
   },
   "FIS": {
    "score": -2,
    "label": "利空",
-   "summary": "12/17 Baird 將目標價由32降至24、12/18 Truist 也下修；股價近12個月低點，另任命新CFO（2027/1/18上任）",
+   "summary": "Baird 目標價由32降至24、Truist 下修；新CFO 1/18上任；股價逼近52週低點",
    "events": [
     {
      "type": "降評",
      "date": "2026-12-17",
-     "text": "Baird 維持中立但目標價由$32降至$24",
+     "text": "Baird 維持中立，目標價由$32降至$24",
      "source": "https://www.gurufocus.com/news/9261984/fis-price-target-lowered-by-baird-to-24"
     },
     {
      "type": "降評",
      "date": "2026-12-18",
-     "text": "Truist 報導目標價下修（$31→$25，數字各來源不一）",
+     "text": "Truist 報導目標價下修（$31→$25，各來源數字不一，未完全證實）",
      "source": "https://baseballnewssource.com/2026/12/22/weekly-research-analysts-ratings-updates-for-fidelity-national-information-services-fis/11389100.html"
+    },
+    {
+     "type": "其他",
+     "date": "2026-12-21",
+     "text": "董事會任命 Peter Walker 為 CFO，2027/1/18 生效，代理CFO回任首席會計官",
+     "source": "https://simplywall.st/stocks/us/diversified-financials/nyse-fis/fidelity-national-information-services/news/fidelity-national-information-services-fis-could-be-26-under"
     }
    ],
    "veto": null,
-   "asof": "2026-12-30"
+   "asof": "2026-12-31"
   },
   "WB": {
-   "score": 0,
-   "label": "中性",
-   "summary": "近兩週無重大消息",
-   "events": [],
+   "score": -1,
+   "label": "利空",
+   "summary": "穆迪於12/23將微博信評展望由穩定調為負向（維持Baa2），無其他重大消息",
+   "events": [
+    {
+     "type": "其他",
+     "date": "2026-12-23",
+     "text": "Moody's 確認 Baa2 評等，展望調為負向",
+     "source": "https://cbonds.com/news/4248253/"
+    }
+   ],
    "veto": null,
-   "asof": "2026-12-30"
+   "asof": "2026-12-31"
   },
   "KMT": {
    "score": 0,
@@ -275,10 +308,10 @@
   "CLMT": {
    "score": 0,
    "label": "中性",
-   "summary": "近兩週無重大消息（投資人日公告在窗口外）",
+   "summary": "近兩週無重大消息（僅投資人會議公告與董事RSU例行歸屬）",
    "events": [],
    "veto": null,
-   "asof": "2026-12-30"
+   "asof": "2026-12-31"
   },
   "NRIX": {
    "score": 3,
@@ -358,10 +391,10 @@
   "LGN": {
    "score": 0,
    "label": "中性",
-   "summary": "近兩週無重大消息",
+   "summary": "近兩週無重大消息（Barclays 升評在12/16，已超出14天）",
    "events": [],
    "veto": null,
-   "asof": "2026-12-17"
+   "asof": "2026-12-31"
   },
   "LQDA": {
    "score": 0,
@@ -382,23 +415,29 @@
   "YPF": {
    "score": 2,
    "label": "利多",
-   "summary": "與迪士尼簽合作、6.46億美元柴油升級廠完工，皆屬輕微利多",
+   "summary": "提出230.7億美元Vaca Muerta RIGI計畫、YPF Luz收購風電場、Argentina LNG 2027投資計畫，皆屬輕微利多",
    "events": [
     {
+     "type": "其他",
+     "date": "2026-12-23",
+     "text": "YPF 依RIGI架構提交230.7億美元Vaca Muerta開發計畫；FIX 確認AAA(arg)評等",
+     "source": "https://www.riotimesonline.com/argentina-ypf-2027-capex-us8-billion-vaca-muerta-forecast/"
+    },
+    {
      "type": "合作",
-     "date": "2026-12-16",
-     "text": "與迪士尼宣布聯盟，加油站導入Disney+會員優惠",
-     "source": "https://riotimesonline.com/argentina-ypf-disney-alliance-service-stations"
+     "date": "2026-12-29",
+     "text": "YPF Luz 向Grenergy買下24MW Kosten風電場，產出已全數售出",
+     "source": "https://discoveryalert.com/news/ypf-luz-kosten-wind-farm-acquisition-december-2026/"
     },
     {
      "type": "其他",
-     "date": "2026-12-16",
-     "text": "Luján de Cuyo煉油廠6.46億美元專案完工",
-     "source": "https://www.riotimesonline.com/argentina-ypf-646-million-lujan-de-cuyo-diesel-upgrade/"
+     "date": "2026-12-30",
+     "text": "YPF與夥伴規劃2027年45億美元Argentina LNG支出，洽談3個新Vaca Muerta區塊",
+     "source": "https://el-fondo.com/en/news/ypf-and-partners-plan-45b-argentina-lng-outlay-in-2027"
     }
    ],
    "veto": null,
-   "asof": "2026-12-17"
+   "asof": "2026-12-31"
   },
   "SQM": {
    "score": 1,
@@ -443,31 +482,25 @@
    "asof": "2026-12-17"
   },
   "CAT": {
-   "score": -2,
+   "score": -5,
    "label": "利空",
-   "summary": "Nscale 暫停資料中心拖累股價、律所發投資人調查(非SEC)；Barclays 升評部分抵銷",
+   "summary": "多家律所公告已提起證券集體訴訟（涵蓋2026/1/29–12/9），主因Nscale事件與經銷商庫存指引落差；尚非SEC調查",
    "events": [
     {
-     "type": "其他",
-     "date": "2026-12-10",
-     "text": "Nscale因融資延遲暫停資料中心，CAT股價跌約8%",
-     "source": "https://247wallst.com/investing/2026/12/11/caterpillar-stock-plunges-8-as-an-ai-data-center-hits-pause/"
+     "type": "訴訟",
+     "date": "2026-12-29",
+     "text": "Pomerantz 宣布已向德州北區聯邦法院提起對CAT及高層的集體訴訟，首席原告期限2027/2/19",
+     "source": "https://globenewswire.com/news-release/2026/12/29/3428253/1087/en/pomerantz-law-firm-announces-the-filing-of-a-class-action-against-caterpillar-inc-and-certain-officers-cat.html"
     },
     {
      "type": "訴訟",
-     "date": "2026-12-15",
-     "text": "Pomerantz宣布代表投資人調查(非SEC)",
-     "source": "https://globenewswire.com/news-release/2026/12/15/3421789/1087/en/investor-alert-pomerantz-law-firm-investigates-claims-on-behalf-of-investors-of-caterpillar-inc-cat.html"
-    },
-    {
-     "type": "降評",
-     "date": "2026-12-16",
-     "text": "Barclays升評至超配，目標價$900降至$625",
-     "source": "https://www.investing.com/news/analyst-ratings/barclays-upgrades-caterpillar-stock-rating-cuts-price-target-to-625-93CH-5089385"
+     "date": "2026-12-30",
+     "text": "Kaplan Fox、Robbins 等律所接連發布首席原告提醒",
+     "source": "https://www.globenewswire.com/news-release/2026/12/30/3428579/32719/en/cat-class-action-notice-robbins-llp-reminds-investors-of-the-lead-plaintiff-deadline-in-the-caterpillar-inc-class-action-lawsuit.html"
     }
    ],
    "veto": null,
-   "asof": "2026-12-17"
+   "asof": "2026-12-31"
   },
   "FICO": {
    "score": -2,
@@ -489,6 +522,62 @@
    ],
    "veto": null,
    "asof": "2026-12-17"
+  },
+  "BRC": {
+   "score": 0,
+   "label": "中性",
+   "summary": "近兩週無重大消息；12/8 財報（已超過14天）不計，12/18 股價漲3.3%無明確催化。",
+   "events": [],
+   "veto": null,
+   "asof": "2026-12-31"
+  },
+  "ONTO": {
+   "score": 1,
+   "label": "中性",
+   "summary": "12/17 分析師日公布長期營收4B美元模型偏利多，但 Citi 12/22 看淡晶圓設備循環、股價單日跌8%，大致相抵。",
+   "events": [
+    {
+     "type": "其他",
+     "date": "2026-12-17",
+     "text": "分析師日公布長期模型：營收約40億美元、毛利率逾60%，當日股價漲10.6%",
+     "source": "https://www.gurufocus.com/news/9262953/onto-innovation-onto-up-106-and-still-undervalued"
+    },
+    {
+     "type": "降評",
+     "date": "2026-12-22",
+     "text": "Citi 下調晶圓設備展望，認為晶片循環進入後段，ONTO 單日跌8.1%（產業面利空）",
+     "source": "https://www.gurufocus.com/news/9267901/onto-innovation-onto-falls-7-as-citi-turns-cautious"
+    }
+   ],
+   "veto": null,
+   "asof": "2026-12-31"
+  },
+  "STRL": {
+   "score": 3,
+   "label": "利多",
+   "summary": "12/18 宣布以4.05億美元收購 Birdsong（Q1 2027 完成），12/23 董事買進約30萬美元；分析師動作為評級服務小幅降評。",
+   "events": [
+    {
+     "type": "合約",
+     "date": "2026-12-18",
+     "text": "宣布收購密西西比場地開發商 Birdsong Construction，4.05億美元（現金3.25億＋股票0.8億），預計2027Q1 完成",
+     "source": "https://www.sec.gov/Archives/edgar/data/874238/000087423826000128/a20261218ex991pressrelease.htm"
+    },
+    {
+     "type": "其他",
+     "date": "2026-12-23",
+     "text": "董事 B. Andrew Rose 以約 296.61 美元買進 1,000 股（約 US$29.7 萬）",
+     "source": "https://www.marketbeat.com/instant-alerts/insider-sterling-infrastructure-nasdaq-strl-director-buys-29661000-in-stock-2026-12-30/"
+    },
+    {
+     "type": "降評",
+     "date": "2026-12-26",
+     "text": "Wall Street Zen 由強力買進降至買進（評級服務，影響小）",
+     "source": "https://www.marketbeat.com/instant-alerts/analyst-sterling-infrastructure-nasdaq-strl-stock-gets-downgrade-from-wall-street-zen-2026-12-26/"
+    }
+   ],
+   "veto": null,
+   "asof": "2026-12-31"
   }
  }
 }
