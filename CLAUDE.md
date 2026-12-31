@@ -19,7 +19,7 @@
 - 資產淨值頁：`networth_data.js` 不是每日排程管的，只在阿紘說「同步資產淨值」時，讀 Sheet 底部月結表手動更新。
 - 這個網站一律用「靜態資料檔 + 從 Sheet 同步」的模式。**不要再加 Firestore 之類的線上即時編輯**（試過兩次，都造成資料不同步）。唯一例外是「交易紀錄」頁（`portfolio-calendar/journal.html` + `pages/11_交易紀錄.py`）：阿紘手動輸入的交易紀錄，經 `scripts/journal_relay.gs`（Apps Script）存進他自己的 Google Sheet，跟快照資料完全分開，不要混用。交易紀錄頁上方的「新建倉位待補紀錄」（`utils/journal_drafts.py`）只**讀**快照檔偵測新部位、對照研究監控日誌（`utils/research_log.py`）預填來源，阿紘在頁面確認後才寫進他的 Sheet；沒對到推薦的一律標「自己買」。
 - `app.js` 的 `THEME_MAP` 是持股「細分產業」分類（例如 太空-發射與太空基建、AI-記憶體、石油-油服、數位銀行…），`THEME_PARENT` 再把細分產業歸到大類（太空國防、AI與半導體、石油與能源…），主題曝險頁會兩層都顯示。新代號要分類時研究公司主業與未來布局後，歸入既有細分產業，真的沒有適合的才新增細分並同步補 `THEME_PARENT`。
-- 網站漲跌色用台股慣例：**紅漲綠跌**。
+- 網站漲跌色（報酬日曆、App）2026-12-31 阿紘改成國際慣例：**綠漲紅跌**（Streamlit 頁面沒改）。
 
 ## 處理 Sheet 資料的已知陷阱
 
@@ -45,6 +45,7 @@
 - 市場分頁（2026-12-22 第二版）：行情（大盤＋S&P 500／台股上市櫃熱力圖）、產業輪動、法人籌碼、自選・對比、抄底怪物。資料由 GitHub Actions「App Market Data」（`.github/workflows/app_market.yml` → `scripts/build_app_market.py`，台北 07:10、16:20 週一到週五，避開選股掃描以免一起被 Yahoo 限流）寫 `data/app/market.json`、`data/app/bottom_tw.json`；美股抄底資料由選股掃描順便寫 `data/app/bottom_us.json`。產業 ETF 清單、熱力圖區間是從 `pages/7_產業輪動.py`、`pages/2_每日行情.py` 照抄的，**改那兩頁的清單時 `build_app_market.py` 要一起改**。法人籌碼直接讀 `data/institutional_latest.json`、`futures_latest.json`。
 - 總覽的「美股收盤後估算」（2026-12-23）：阿紘不用更新 Sheet 也能早上就看到損益。同一支 `build_app_market.py` 拿最新 `holdings.js` 的持股 × 收盤價（正股），期權用 `data/option_prices.json` 當天的成交價，再加上 `holdings.js` asOf 之後 `trades.js` 的正股買賣（期權成交不算、只列出），算出總資產寫 `data/app/portfolio_est.json`。只在估算日期比 `data.js` 最後一天新時顯示；台北 13:30 快照進來後就以 Sheet 為準。股息、入金出金不算。Sheet 的正股現價本來就是 GOOGLEFINANCE，所以快照本身不靠阿紘手動更新股價。
 - 日曆分頁「關鍵日期」（2026-12-31）：原生月曆格，每格只放代號＋兩字事件。Paradigm 催化劑日期在 `data/app/key_dates.json`（金色；Duet 的 Claude 排程從新文章補，人工也可改），持股下次財報日在 `data/app/earnings_dates.json`（灰色；GitHub Actions「Earnings Dates」`scripts/fetch_earnings_dates.py`，yfinance，台北 04:40 每天）。深連結 `#cal/kd/2027-01`。
+- 看盤頁與個股頁（2026-12-31）：底部分頁 6 個，打開 App 預設是「看盤」（`#watch`）：持股★＋自選＋交易系統追蹤的代號橫滑，上面是 TradingView 官方免費 Advanced Chart 嵌入（報價來自 TradingView），下面兩行部位與下個日期。點任何代號（`.sym`、`data-sym`）進個股頁 `#stock/代號`：同一張官方圖＋「我的價位圖」（TradingView 開源 Lightweight Charts v4，jsDelivr 載入），畫均價（白）、下一批加碼價（金）、止損價（淺紫），記號：買／賣、財報、Paradigm 日期。日 K 由「App Market Data」的 `build_app_market.py` 寫 `data/app/prices/<代號>.json`（持股含期權標的、自選、交易系統追蹤、選股雷達 quant_score 前 40，兩年）。買賣點：`trades.js` 到它的最後一天，之後用 `data/app/trades_derived.json`（GitHub Actions「Derived Trades」`scripts/derive_trades.py`，holdings.js 推上就跑，比對每日快照股數變化推算，標「推算」，快照歷史從 2026-08-12 起）。
 - 還只在 Streamlit 的：「新建倉位待補紀錄」、研究推薦用 Yahoo 收盤驗證推薦價、只寫月份的期權合約查到期日、抄底怪物的 Rule of 30 基本面篩選、自選股清單的新增刪除、任意代號的個股對比、熱力圖放大看個股。
 
 ## 交易系統（`pages/12_交易系統.py` + `utils/trading_system.py` + `utils/fundamentals.py`）

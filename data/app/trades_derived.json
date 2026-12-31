@@ -1,0 +1,438 @@
+{
+"note": "從每日快照股數變化推算的買賣（est=true）；價格是估計值，日期是 Sheet 快照日期。trades.js 最後一天之前請用 trades.js。",
+"since": "2026-12-10",
+"first_snapshot": "2026-08-12",
+"last_snapshot": "2026-12-30",
+"trades": [
+{
+"date": "2026-12-11",
+"symbol": "SNPS",
+"type": "option",
+"name": "SNPS 12/11/26 500 Call",
+"qty": 200,
+"est": true,
+"side": "賣出",
+"price": 0.05
+},
+{
+"date": "2026-12-14",
+"symbol": "ORCL",
+"type": "option",
+"name": "ORCL 12/18/26 100 Put",
+"qty": 100,
+"est": true,
+"side": "買進",
+"price": 5.6
+},
+{
+"date": "2026-12-14",
+"symbol": "ORCL",
+"type": "option",
+"name": "ORCL 12/18/26 95 Put",
+"qty": 100,
+"est": true,
+"side": "買進",
+"price": 3.4
+},
+{
+"date": "2026-12-14",
+"symbol": "WMT",
+"type": "option",
+"name": "WMT 12/18/26 125 Put",
+"qty": 100,
+"est": true,
+"side": "賣出",
+"price": 2.15
+},
+{
+"date": "2026-12-14",
+"symbol": "FCX",
+"type": "stock",
+"name": null,
+"qty": 15,
+"est": true,
+"side": "買進",
+"price": 49.0989
+},
+{
+"date": "2026-12-14",
+"symbol": "VPG",
+"type": "stock",
+"name": null,
+"qty": 12,
+"est": true,
+"side": "賣出",
+"price": 47.83
+},
+{
+"date": "2026-12-15",
+"symbol": "MCD",
+"type": "option",
+"name": "MCD 01/15/2027 310 Call",
+"qty": 100,
+"est": true,
+"side": "買進",
+"price": 0.6
+},
+{
+"date": "2026-12-15",
+"symbol": "ORCL",
+"type": "option",
+"name": "ORCL 12/18/26 95 Put",
+"qty": 100,
+"est": true,
+"side": "賣出",
+"price": 4.7
+},
+{
+"date": "2026-12-15",
+"symbol": "GEV",
+"type": "stock",
+"name": null,
+"qty": 1,
+"est": true,
+"side": "買進",
+"price": 720.0
+},
+{
+"date": "2026-12-15",
+"symbol": "LITE",
+"type": "stock",
+"name": null,
+"qty": 1,
+"est": true,
+"side": "買進",
+"price": 600.0
+},
+{
+"date": "2026-12-16",
+"symbol": "CLF",
+"type": "option",
+"name": "CLF 03/19/27 10 Call",
+"qty": 100,
+"est": true,
+"side": "買進",
+"price": 1.7
+},
+{
+"date": "2026-12-16",
+"symbol": "NKE",
+"type": "option",
+"name": "NKE 12/18/26 35 Call",
+"qty": 100,
+"est": true,
+"side": "買進",
+"price": 0.8
+},
+{
+"date": "2026-12-16",
+"symbol": "ACN",
+"type": "stock",
+"name": null,
+"qty": 5,
+"est": true,
+"side": "買進",
+"price": 217.0
+},
+{
+"date": "2026-12-17",
+"symbol": "ANT",
+"type": "option",
+"name": "ANT 12/18/26 100 Put",
+"qty": 200,
+"est": true,
+"side": "賣出",
+"price": 0.025
+},
+{
+"date": "2026-12-17",
+"symbol": "CE",
+"type": "option",
+"name": "CE 12/18/26 55 Call",
+"qty": 100,
+"est": true,
+"side": "賣出",
+"price": 0.01
+},
+{
+"date": "2026-12-17",
+"symbol": "CLSK",
+"type": "option",
+"name": "CLSK 12/18/26 10 Call",
+"qty": 200,
+"est": true,
+"side": "賣出",
+"price": 0.01
+},
+{
+"date": "2026-12-17",
+"symbol": "KRE",
+"type": "option",
+"name": "KRE 01/15/27 65 Call",
+"qty": 100,
+"est": true,
+"side": "買進",
+"price": 0.45
+},
+{
+"date": "2026-12-17",
+"symbol": "MARA",
+"type": "option",
+"name": "MARA 01/15/27 7 Call",
+"qty": 700,
+"est": true,
+"side": "買進",
+"price": 0.1
+},
+{
+"date": "2026-12-17",
+"symbol": "ORCL",
+"type": "option",
+"name": "ORCL 12/18/26 100 Put",
+"qty": 100,
+"est": true,
+"side": "賣出",
+"price": 0.19
+},
+{
+"date": "2026-12-17",
+"symbol": "RGTI",
+"type": "option",
+"name": "RGTI 12/18/26 9 Put",
+"qty": 100,
+"est": true,
+"side": "賣出",
+"price": 0.03
+},
+{
+"date": "2026-12-17",
+"symbol": "RIOT",
+"type": "option",
+"name": "RIOT 12/18/26 25 Call",
+"qty": 10,
+"est": true,
+"side": "賣出",
+"price": 0.0097
+},
+{
+"date": "2026-12-17",
+"symbol": "SRPT",
+"type": "option",
+"name": "SRPT 12/18/26 17.5 Call",
+"qty": 100,
+"est": true,
+"side": "賣出",
+"price": 0.09
+},
+{
+"date": "2026-12-17",
+"symbol": "ACN",
+"type": "stock",
+"name": null,
+"qty": 5,
+"est": true,
+"side": "賣出",
+"price": 220.9
+},
+{
+"date": "2026-12-18",
+"symbol": "HIMS",
+"type": "option",
+"name": "HIMS 02/19/27 15 Call",
+"qty": 100,
+"est": true,
+"side": "買進",
+"price": 1.05
+},
+{
+"date": "2026-12-18",
+"symbol": "NKE",
+"type": "option",
+"name": "NKE 12/18/26 35 Call",
+"qty": 100,
+"est": true,
+"side": "賣出",
+"price": 0.86
+},
+{
+"date": "2026-12-18",
+"symbol": "WMT",
+"type": "option",
+"name": "WMT 01/15/27 115 Put",
+"qty": 200,
+"est": true,
+"side": "買進",
+"price": 0.7
+},
+{
+"date": "2026-12-21",
+"symbol": "SOUN",
+"type": "option",
+"name": "SOUN 01/15/27 3.5 Call",
+"qty": 1000,
+"est": true,
+"side": "買進",
+"price": 0.08
+},
+{
+"date": "2026-12-21",
+"symbol": "SYM",
+"type": "option",
+"name": "SYM 01/15/27 40 Call",
+"qty": 100,
+"est": true,
+"side": "買進",
+"price": 0.6
+},
+{
+"date": "2026-12-21",
+"symbol": "VKTX",
+"type": "option",
+"name": "VKTX 02/19/27 35 Call",
+"qty": 100,
+"est": true,
+"side": "買進",
+"price": 1.9
+},
+{
+"date": "2026-12-21",
+"symbol": "VZ",
+"type": "option",
+"name": "VZ 01/15/27 40 Call",
+"qty": 100,
+"est": true,
+"side": "賣出",
+"price": 10.1
+},
+{
+"date": "2026-12-22",
+"symbol": "BBAI",
+"type": "option",
+"name": "BBAI 01/15/27 2 Call",
+"qty": 1000,
+"est": true,
+"side": "買進",
+"price": 0.07
+},
+{
+"date": "2026-12-22",
+"symbol": "QQQ",
+"type": "option",
+"name": "QQQ 12/24/26 680 Call",
+"qty": 200,
+"est": true,
+"side": "買進",
+"price": 0.45
+},
+{
+"date": "2026-12-22",
+"symbol": "RDW",
+"type": "option",
+"name": "RDW 01/15/27 8 Call",
+"qty": 1000,
+"est": true,
+"side": "買進",
+"price": 0.1
+},
+{
+"date": "2026-12-22",
+"symbol": "SPY",
+"type": "option",
+"name": "SPY 12/24/26 735 Call",
+"qty": 100,
+"est": true,
+"side": "買進",
+"price": 0.5
+},
+{
+"date": "2026-12-22",
+"symbol": "TOST",
+"type": "option",
+"name": "TOST 03/19/27 40 Call",
+"qty": 100,
+"est": true,
+"side": "買進",
+"price": 1.0
+},
+{
+"date": "2026-12-23",
+"symbol": "QQQ",
+"type": "option",
+"name": "QQQ 12/24/26 680 Call",
+"qty": 200,
+"est": true,
+"side": "賣出",
+"price": 0.6
+},
+{
+"date": "2026-12-24",
+"symbol": "NOK",
+"type": "option",
+"name": "NOK 06/17/27 6 Call",
+"qty": 200,
+"est": true,
+"side": "買進",
+"price": 2.65
+},
+{
+"date": "2026-12-24",
+"symbol": "SPY",
+"type": "option",
+"name": "SPY 12/24/26 735 Call",
+"qty": 100,
+"est": true,
+"side": "賣出",
+"price": 1.53
+},
+{
+"date": "2026-12-24",
+"symbol": "SPY",
+"type": "option",
+"name": "SPY 12/31/26 750 Call",
+"qty": 200,
+"est": true,
+"side": "買進",
+"price": 0.6
+},
+{
+"date": "2026-12-28",
+"symbol": "ONDS",
+"type": "option",
+"name": "ONDS 03/19/27 6 Call",
+"qty": 200,
+"est": true,
+"side": "買進",
+"price": 1.375
+},
+{
+"date": "2026-12-29",
+"symbol": "GSK",
+"type": "option",
+"name": "GSK 02/19/27 50 Put",
+"qty": 100,
+"est": true,
+"side": "買進",
+"price": 2.5
+},
+{
+"date": "2026-12-29",
+"symbol": "BE",
+"type": "stock",
+"name": null,
+"qty": 2,
+"est": true,
+"side": "買進",
+"price": 214.0
+},
+{
+"date": "2026-12-30",
+"symbol": "SPY",
+"type": "option",
+"name": "SPY 01/04/27 745 Call",
+"qty": 500,
+"est": true,
+"side": "買進",
+"price": 0.2
+}
+]
+}

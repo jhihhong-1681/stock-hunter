@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import io
 import json
+import re
 import sys
 import time
 from datetime import datetime, timezone
@@ -29,6 +30,7 @@ from utils.trading_system import _js_obj, read_positions, read_trades  # noqa: E
 OUT = ROOT / "data" / "app" / "market.json"
 OUT_TW = ROOT / "data" / "app" / "bottom_tw.json"
 OUT_EST = ROOT / "data" / "app" / "portfolio_est.json"
+OUT_PRICES = ROOT / "data" / "app" / "prices"     # App「我的價位圖」的日 K：一檔一個檔
 USD_TWD = 31
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
 
@@ -308,6 +310,59 @@ def portfolio_estimate(closes: pd.DataFrame, est_date: str | None) -> dict:
     return res
 
 
+def chart_universe(watch_syms: list[str]) -> list[str]:
+    """看盤頁／個股頁會用到的代號：持股（含期權標的）、自選、交易系統追蹤、選股雷達前 40 名。"""
+    syms = set(watch_syms) | {p["symbol"] for p in read_positions()}
+    for f, key, top in (("trading_signals.json", "stocks", None), ("screener.json", "candidates", 40)):
+        try:
+            rows = json.loads((ROOT / "data" / f).read_text(encoding="utf-8")).get(key) or []
+            if top:
+                rows = sorted(rows, key=lambda r: -(r.get("quant_score") or 0))[:top]
+            syms |= {r["symbol"] for r in rows if r.get("symbol")}
+        except Exception:
+            pass
+    return sorted(s for s in syms if re.fullmatch(r"[A-Z][A-Z0-9.\-]{0,9}", s))
+
+
+def write_prices(syms: list[str]) -> int:
+    """兩年日 K（開高低收），寫 data/app/prices/<代號>.json：{"d":[日期...],"o":[],"h":[],"l":[],"c":[]}。
+    抓不到的代號保留上一次的檔，不刪。"""
+    OUT_PRICES.mkdir(parents=True, exist_ok=True)
+    n = 0
+    for i in range(0, len(syms), 50):
+        part = syms[i:i + 50]
+        df = None
+        for _ in range(2):
+            try:
+                df = yf.download(part, period="2y", interval="1d", progress=False, threads=True, auto_adjust=False)
+                if df is not None and not df.empty:
+                    break
+            except Exception as e:
+                print(f"  日K下載失敗：{e}", flush=True)
+            time.sleep(10)
+        if df is None or df.empty:
+            continue
+        if not isinstance(df.columns, pd.MultiIndex):
+            df.columns = pd.MultiIndex.from_product([df.columns, part])
+        for t in part:
+            try:
+                k = df[["Open", "High", "Low", "Close"]].xs(t, axis=1, level=1).dropna()
+            except KeyError:
+                continue
+            if len(k) < 20:
+                continue
+            rec = {"symbol": t, "d": [str(x.date()) for x in k.index]}
+            for col, short in (("Open", "o"), ("High", "h"), ("Low", "l"), ("Close", "c")):
+                rec[short] = [r4(x) for x in k[col].tolist()]
+            (OUT_PRICES / f"{t}.json").write_text(json.dumps(rec, separators=(",", ":")), encoding="utf-8")
+            n += 1
+        time.sleep(4)
+    have = sorted(f.stem for f in OUT_PRICES.glob("*.json") if f.stem != "index")
+    (OUT_PRICES / "index.json").write_text(json.dumps({"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                                       "symbols": have}, separators=(",", ":")), encoding="utf-8")
+    return n
+
+
 def main() -> None:
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     prev = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
@@ -347,6 +402,14 @@ def main() -> None:
               f"缺價 {est.get('missing')}，套用成交 {len(est.get('trades_applied', []))}、未計入 {est.get('trades_skipped')}", flush=True)
     except Exception as e:
         print(f"估算失敗：{e}", flush=True); out["errors"].append("收盤後估算失敗")
+
+    # 1c. 看盤頁／個股頁的日 K
+    try:
+        cu = chart_universe(watch_syms)
+        print(f"日K {len(cu)} 檔", flush=True)
+        print(f"日K 寫入 {write_prices(cu)} 檔", flush=True)
+    except Exception as e:
+        print(f"日K失敗：{e}", flush=True); out["errors"].append("個股日K沿用上一次")
 
     # 2. S&P 500 熱力圖、Nasdaq 100 名單（抄底怪物的市場範圍）
     try:

@@ -113,8 +113,8 @@ body {
   font-weight: 700;
 }
 
-.gain { color: #ff5c5c; }
-.loss { color: #2fbf6a; }
+.gain { color: #2fbf6a; }
+.loss { color: #ff5c5c; }
 .flat { color: #9aa0a8; }
 
 .weekday-row {
@@ -191,16 +191,16 @@ body {
 .cell.clickable:hover { outline: 1px solid rgba(255,255,255,0.25); }
 .cell.selected { outline: 2px solid #4da3ff; }
 
-/* 台股慣例：紅 = 賺錢(正), 綠 = 賠錢(負) */
-.lvl-gain-1 { background: #3a1414; color: #ffb3b3; }
-.lvl-gain-2 { background: #5c1717; color: #ffcccc; }
-.lvl-gain-3 { background: #8a1414; color: #ffe0e0; }
-.lvl-gain-4 { background: #b31212; color: #ffffff; }
+/* 國際慣例（2026-12-31 改）：綠 = 賺錢(正), 紅 = 賠錢(負) */
+.lvl-gain-1 { background: #123320; color: #b6f0cf; }
+.lvl-gain-2 { background: #0f4a2c; color: #cdf7e2; }
+.lvl-gain-3 { background: #0b6b3a; color: #e3fff0; }
+.lvl-gain-4 { background: #068a45; color: #ffffff; }
 
-.lvl-loss-1 { background: #123320; color: #b6f0cf; }
-.lvl-loss-2 { background: #0f4a2c; color: #cdf7e2; }
-.lvl-loss-3 { background: #0b6b3a; color: #e3fff0; }
-.lvl-loss-4 { background: #068a45; color: #ffffff; }
+.lvl-loss-1 { background: #3a1414; color: #ffb3b3; }
+.lvl-loss-2 { background: #5c1717; color: #ffcccc; }
+.lvl-loss-3 { background: #8a1414; color: #ffe0e0; }
+.lvl-loss-4 { background: #b31212; color: #ffffff; }
 
 .asset-section {
   margin-top: 24px;
@@ -465,8 +465,8 @@ body {
   border-left: 3px solid #3a3f4a;
 }
 
-.expiry-row.gain-border { border-left-color: #ff5c5c; }
-.expiry-row.loss-border { border-left-color: #2fbf6a; }
+.expiry-row.gain-border { border-left-color: #2fbf6a; }
+.expiry-row.loss-border { border-left-color: #ff5c5c; }
 
 .expiry-main {
   display: flex;
@@ -580,8 +580,8 @@ body {
   border-left: 3px solid #3a3f4a;
 }
 
-.holding-row.gain-border { border-left-color: #ff5c5c; }
-.holding-row.loss-border { border-left-color: #2fbf6a; }
+.holding-row.gain-border { border-left-color: #2fbf6a; }
+.holding-row.loss-border { border-left-color: #ff5c5c; }
 
 .holding-row .h-line1 {
   display: flex;
@@ -823,8 +823,8 @@ body {
   font-size: 13.5px;
 }
 
-.closed-row.gain-border { border-left-color: #ff5c5c; }
-.closed-row.loss-border { border-left-color: #2fbf6a; }
+.closed-row.gain-border { border-left-color: #2fbf6a; }
+.closed-row.loss-border { border-left-color: #ff5c5c; }
 
 .closed-row .cr-symbol {
   font-weight: 700;
@@ -873,8 +873,8 @@ body {
   border-radius: 4px;
   padding: 1px 5px;
 }
-.po-side.po-buy { color: #ff8a8a; background: rgba(255, 92, 92, 0.15); }
-.po-side.po-sell { color: #7ee787; background: rgba(47, 191, 106, 0.15); }
+.po-side.po-buy { color: #7ee787; background: rgba(47, 191, 106, 0.15); }
+.po-side.po-sell { color: #ff8a8a; background: rgba(255, 92, 92, 0.15); }
 .po-row .po-opt { margin-left: 0; }
 
 .po-repeat {

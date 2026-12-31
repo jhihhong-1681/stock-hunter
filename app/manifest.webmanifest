@@ -2,7 +2,7 @@
   "name": "阿紘的股票儀表板",
   "short_name": "股票儀表板",
   "lang": "zh-Hant",
-  "start_url": "./#home",
+  "start_url": "./#watch",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0B0B0C",

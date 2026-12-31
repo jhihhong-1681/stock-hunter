@@ -161,9 +161,9 @@ body {
   font-weight: 700;
 }
 
-/* 台股慣例：紅 = 賺錢(正), 綠 = 賠錢(負) */
-.gain-text { color: #d93025; font-weight: 700; }
-.loss-text { color: #188038; font-weight: 700; }
+/* 國際慣例（2026-12-31 改）：綠 = 賺錢(正), 紅 = 賠錢(負) */
+.gain-text { color: #188038; font-weight: 700; }
+.loss-text { color: #d93025; font-weight: 700; }
 
 .del-cell-btn {
   background: transparent;

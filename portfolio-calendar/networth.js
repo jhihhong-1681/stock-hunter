@@ -85,8 +85,8 @@ function renderChart(sorted) {
 
   const lastValue = values[n - 1];
   const firstValue = values[0];
-  // 跟報酬日曆的 ytdChart 同一組色票、同樣的台股慣例：漲(紅)=賺錢, 跌(綠)=賠錢。
-  const trendColor = lastValue >= firstValue ? "#ff5c5c" : "#2fbf6a";
+  // 跟報酬日曆的 ytdChart 同一組色票、同樣的國際慣例：漲(綠)=賺錢, 跌(紅)=賠錢。
+  const trendColor = lastValue >= firstValue ? "#2fbf6a" : "#ff5c5c";
 
   // 月份標籤：把 "2026/07/31" 這種格式轉成 "25/07" 這種短格式。
   function monthLabel(dateStr) {

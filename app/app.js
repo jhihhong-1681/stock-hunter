@@ -6,7 +6,7 @@
  *   - 全美股最新收盤：data/last_close.json（選股掃描順便寫的）
  *   - 研究監控日誌、Hunting、待辦、交易紀錄：阿紘自己的 Apps Script 中繼（scripts/research_log_relay.gs、scripts/journal_relay.gs）
  * repo 是公開的：中繼的網址和金鑰不在程式裡，阿紘在手機的「設定」貼一次，只存在那支手機的瀏覽器（localStorage）。
- * 漲跌顏色一律紅漲綠跌。
+ * 漲跌顏色一律綠漲紅跌（國際慣例，阿紘 2026-12-31 由紅漲綠跌改）。
  */
 "use strict";
 
@@ -55,7 +55,7 @@ function sparkline(vals, w = 96, h = 28) {
   if (!vals || vals.length < 3) return "";
   const lo = Math.min(...vals), hi = Math.max(...vals), span = hi - lo || 1;
   const pts = vals.map((v, i) => `${(i * (w - 2) / (vals.length - 1) + 1).toFixed(1)},${(h - 2 - (v - lo) / span * (h - 4)).toFixed(1)}`).join(" ");
-  const col = vals[vals.length - 1] >= vals[0] ? "#FF5A5A" : "#2FBF6A";
+  const col = vals[vals.length - 1] >= vals[0] ? "#2FBF6A" : "#FF5A5A";
   return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline fill="none" stroke="${col}" stroke-width="1.6" points="${pts}"/></svg>`;
 }
 
@@ -97,18 +97,19 @@ async function fetchJSON(path) {
 const D = { ready: false };
 async function loadAll() {
   for (const k of ["PORTFOLIO_HISTORY", "HOLDINGS", "PENDING_ORDERS", "TRADES", "POSITIONS_HISTORY"]) delete window[k];
-  const [, , , , , sig, scr, news, lc, est, kd, ed] = await Promise.all([
+  const [, , , , , sig, scr, news, lc, est, kd, ed, td, wl] = await Promise.all([
     loadScript("portfolio-calendar/data.js"), loadScript("portfolio-calendar/holdings.js"),
     loadScript("portfolio-calendar/pending_orders.js"), loadScript("portfolio-calendar/trades.js"),
     loadScript("portfolio-calendar/positions_history.js"),
     fetchJSON("data/trading_signals.json"), fetchJSON("data/screener.json"), fetchJSON("data/news_scores.json"), fetchJSON("data/last_close.json"),
     fetchJSON("data/app/portfolio_est.json"),
     fetchJSON("data/app/key_dates.json"), fetchJSON("data/app/earnings_dates.json"),
+    fetchJSON("data/app/trades_derived.json"), fetchJSON("data/watchlist.json"),
   ]);
   Object.assign(D, {
     history: window.PORTFOLIO_HISTORY || [], holdings: window.HOLDINGS || null,
     pending: window.PENDING_ORDERS || [], trades: window.TRADES || [],
-    sig, scr, news: news || {}, lastClose: (lc && lc.prices) || {}, lastCloseDate: lc && lc.date, est, posHist: window.POSITIONS_HISTORY || {}, keyDates: kd, earnDates: ed, ready: true,
+    sig, scr, news: news || {}, lastClose: (lc && lc.prices) || {}, lastCloseDate: lc && lc.date, est, posHist: window.POSITIONS_HISTORY || {}, keyDates: kd, earnDates: ed, tradesDerived: td, watchlist: Array.isArray(wl) ? wl : [], ready: true,
   });
   D.daily = buildDaily(D.history);
 }
@@ -200,13 +201,14 @@ async function researchDays(dates) {
 }
 
 // ── 路由與外框 ────────────────────────────────────────────
-const TABS = { home: "總覽", cal: "日曆", research: "研究", trade: "交易", market: "市場", settings: "設定" };
+const TABS = { watch: "看盤", stock: "個股", home: "總覽", cal: "日曆", research: "研究", trade: "交易", market: "市場", settings: "設定" };
 const sub = { cal: "cal", research: "log", trade: "today", researchDays: 7 };
 function route() {
   const parts = location.hash.slice(1).split("/");
-  const tab = parts[0] || "home";
+  const tab = parts[0] || "watch";
+  if (tab === "stock") { route.sym = decodeURIComponent(parts[1] || "").toUpperCase().replace(/[^A-Z0-9.\-]/g, ""); if (!route.sym) return "watch"; }
   if (location.hash !== route.h && (route.h = location.hash) && tab === "cal" && parts[1] === "kd") { sub.cal = "kd"; if (/^\d{4}-\d{2}$/.test(parts[2] || "")) sub.kdMonth = parts[2]; }
-  return TABS[tab] ? tab : "home";
+  return TABS[tab] ? tab : "watch";
 }
 function setStamp() {
   const h = D.holdings;
@@ -215,14 +217,15 @@ function setStamp() {
 }
 async function render() {
   const tab = route();
-  document.title = TABS[tab] + "｜股票儀表板";
-  $("#title").textContent = TABS[tab];
-  document.querySelectorAll(".tabbar a").forEach((a) => a.classList.toggle("on", a.dataset.tab === tab));
+  const name = tab === "stock" ? route.sym : TABS[tab];
+  document.title = name + "｜股票儀表板";
+  $("#title").textContent = name;
+  document.querySelectorAll(".tabbar a").forEach((a) => a.classList.toggle("on", a.dataset.tab === (tab === "stock" ? "watch" : tab)));
   const view = $("#view");
-  view.classList.toggle("full", tab === "cal");
+  view.classList.toggle("full", tab === "cal" || tab === "watch");
   if (!D.ready) { view.innerHTML = '<div class="loading">載入中…</div>'; return; }
   try {
-    view.innerHTML = ({ home: viewHome, cal: viewCal, research: viewResearch, trade: viewTrade, market: viewMarket, settings: viewSettings }[tab])();
+    view.innerHTML = ({ watch: viewWatch, stock: () => viewStock(route.sym), home: viewHome, cal: viewCal, research: viewResearch, trade: viewTrade, market: viewMarket, settings: viewSettings }[tab])();
   } catch (e) {
     console.error(e);
     view.innerHTML = `<div class="err">這頁顯示失敗：${esc(e.message)}</div>`;
@@ -243,6 +246,187 @@ document.addEventListener("click", (e) => {
     render();
     window.scrollTo(0, 0);
   }
+});
+
+
+// ── 看盤與個股頁（2026-12-31）─────────────────────────────
+// 上面是 TradingView 官方免費圖表（Advanced Chart 嵌入元件，報價來自 TradingView，可畫線、加指標、切週期）；
+// 個股頁下面是「我的價位圖」：TradingView 開源的 Lightweight Charts，日 K 來自 data/app/prices/<代號>.json
+// （GitHub Actions「App Market Data」每天台北 07:10、16:20 用 yfinance 寫），畫上均價／下一批加碼價／止損價和買賣點、財報日、Paradigm 關鍵日期。
+// 買賣點：trades.js（Firstrade 成交）到它的最後一天，之後用 data/app/trades_derived.json（從每日快照股數變化推算，標「推算」）。
+const LAST_SYM = "sh_last_sym";
+const UP_C = "#2FBF6A", DOWN_C = "#FF5A5A";     // 綠漲紅跌
+const LWC_URL = "https://cdn.jsdelivr.net/npm/lightweight-charts@4.2/dist/lightweight-charts.standalone.production.js";
+const okSym = (x) => /^[A-Z][A-Z0-9.\-]{0,9}$/.test(x || "");
+const heldStocks = () => ((D.holdings || {}).positions || []).filter((p) => p.type !== "option").sort((a, b) => (b.value || 0) - (a.value || 0));
+function chipSyms() {
+  const held = heldStocks().map((p) => p.symbol);
+  const rest = [...(D.watchlist || []), ...((D.sig && D.sig.stocks) || []).map((s) => s.symbol)];
+  const seen = new Set(held);
+  return { held: new Set(held), list: [...held, ...rest.filter((x) => okSym(x) && !seen.has(x) && seen.add(x))] };
+}
+function watchSym() {
+  const saved = localStorage.getItem(LAST_SYM);
+  if (okSym(saved)) return saved;
+  const h = heldStocks();
+  return h.length ? h[0].symbol : "SPY";
+}
+function symEvents(sym) {   // 財報日（灰）、Paradigm 關鍵日期（金）
+  const ev = [];
+  for (const e of ((D.earnDates || {}).events || [])) if (e.symbol === sym) ev.push({ date: e.date, kind: "er", label: e.event || "財報", note: "" });
+  for (const e of ((D.keyDates || {}).events || [])) if (e.symbol === sym && /^\d{4}-\d{2}-\d{2}$/.test(e.date || "")) ev.push({ date: e.date, kind: "pd", label: e.event, note: e.note || "" });
+  return ev.sort((a, b) => a.date.localeCompare(b.date));
+}
+function nextDateText(sym) {
+  const t = todayTaipei();
+  const e = symEvents(sym).find((x) => x.date >= t);
+  return e ? `下個日期：${e.kind === "pd" ? "Paradigm " : ""}${esc(e.label)} ${esc(mdOf(e.date))}` : "近期沒有財報或關鍵日期";
+}
+function posLine(sym) {
+  const p = heldStocks().find((x) => x.symbol === sym);
+  if (p) return `你的部位：${fmtG(p.shares)} 股｜均價 ${fmtG(p.avgCost)}｜<span class="num ${cls(p.pct)}">${signed(p.pct, 1, 1)}</span>`;
+  const lc = D.lastClose[sym];
+  return `沒有持股${lc ? `｜收盤 $${fmtG(lc[0])}` : ""}`;
+}
+function symTrades(sym) {   // 正股和期權都列；只有正股畫在 K 線上
+  const td = D.tradesDerived || {}, since = td.since || "";
+  const real = (D.trades || []).filter((t) => t.symbol === sym && (!since || t.date <= since)).map((t) => ({ ...t, est: false }));
+  const der = (td.trades || []).filter((t) => t.symbol === sym && t.date > since);
+  return [...real, ...der].sort((a, b) => a.date.localeCompare(b.date));
+}
+const isBuySide = (s) => /買|buy/i.test(s || "");
+function tvSlot(id) { return `<div class="tv" id="${id}"></div>`; }
+function mountTV(id, sym) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.innerHTML = `<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+    <div class="tradingview-widget-copyright"><a href="https://tw.tradingview.com/" rel="noopener nofollow" target="_blank"><span class="blue-text">追蹤 TradingView 上的所有市場</span></a></div></div>`;
+  const s = document.createElement("script");
+  s.type = "text/javascript"; s.async = true;
+  s.src = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
+  s.text = JSON.stringify({ autosize: true, symbol: sym, interval: "D", timezone: "Asia/Taipei", theme: "dark", style: "1", locale: "zh_TW",
+    backgroundColor: "#0B0B0C", gridColor: "rgba(42, 42, 48, 0.6)", allow_symbol_change: false, hide_side_toolbar: false, calendar: false,
+    withdateranges: true, save_image: false, support_host: "https://www.tradingview.com" });
+  el.querySelector(".tradingview-widget-container").appendChild(s);
+}
+function viewWatch() {
+  const sym = watchSym();
+  const { held, list } = chipSyms();
+  if (!list.includes(sym)) list.unshift(sym);
+  return `<div class="w-wrap"><div class="w-chips" role="tablist" aria-label="切換股票">${list.map((x) =>
+      `<button role="tab" aria-selected="${x === sym}" class="${x === sym ? "on" : ""}" data-wsym="${esc(x)}">${held.has(x) ? "★" : ""}${esc(x)}</button>`).join("")}</div>
+    ${tvSlot("tvMain")}
+    <a class="w-info" href="#stock/${encodeURIComponent(sym)}"><span class="grow"><span class="w-l1">${posLine(sym)}</span><span class="w-l2">${nextDateText(sym)}</span></span><span class="go">個股頁 ›</span></a></div>`;
+}
+AFTER.watch = async () => {
+  const sym = watchSym();
+  mountTV("tvMain", sym);
+  const on = $(".w-chips .on");
+  if (on) on.scrollIntoView({ block: "nearest", inline: "center" });
+};
+function viewStock(sym) {
+  const p = heldStocks().find((x) => x.symbol === sym);
+  const s = ((D.sig && D.sig.stocks) || []).find((x) => x.symbol === sym);
+  const pos = (s && s.position) || {};
+  const avg = pos["成本均價"] ?? (p && p.avgCost), add = pos["下一批加碼價"], stop = pos["止損價"];
+  const lines = [["均價", avg, "lv-avg"], ["下一批加碼", add, "lv-add"], ["止損", stop, "lv-stop"]].filter((x) => x[1]);
+  const td = D.tradesDerived || {};
+  const tr = symTrades(sym).slice(-12).reverse();
+  const t = todayTaipei();
+  const up = symEvents(sym).filter((e) => e.date >= t).slice(0, 4);
+  return `<div class="st-name">${esc((p && p.name) || (s && s.name) || "")}</div>
+    <p class="st-pos">${posLine(sym)}</p>
+    ${tvSlot("tvStock")}
+    <section aria-label="我的價位圖"><div class="hhead"><h2 class="hh">我的價位圖</h2><a href="#watch" data-wsym="${esc(sym)}">在看盤頁看</a></div>
+      ${lines.length ? `<div class="lv">${lines.map((x) => `<span class="${x[2]}"><i></i>${x[0]} $${fmtG(x[1])}</span>`).join("")}</div>` : `<p class="note">沒有持股，所以沒有均價、加碼價和止損價。</p>`}
+      <div id="lwc" class="lwc"><div class="loading">載入日 K…</div></div>
+      <div class="mk-legend"><span class="mk-b">▲ 買進</span><span class="mk-s">▼ 賣出</span><span class="mk-e">● 財報</span><span class="mk-p">■ Paradigm 日期</span></div>
+      <div id="lwcDetail" class="note">點圖上的記號，下面會列出那天的買賣和日期。</div>
+      <p class="note lwc-attr">我的價位圖：<a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView Lightweight Charts™</a>，日 K 每天台北 07:10、16:20 更新。</p>
+    </section>
+    ${up.length ? `<section aria-label="接下來的日期"><div class="hhead"><h2 class="hh">接下來的日期</h2></div><ul class="evl">${up.map((e) =>
+      `<li class="${e.kind}"><b>${esc(mdOf(e.date))}</b><span>${e.kind === "pd" ? "Paradigm " : ""}${esc(e.label)}${e.note ? `　${esc(e.note)}` : ""}</span></li>`).join("")}</ul></section>` : ""}
+    <section aria-label="買賣紀錄"><div class="hhead"><h2 class="hh">買賣紀錄</h2></div>
+    ${tr.length ? `<ul class="evl">${tr.map(tradeLi).join("")}</ul>
+      <p class="note">${td.since ? `${esc(mdOf(td.since))} 以前是 Firstrade 成交紀錄；之後標「推算」的是從每天的 Sheet 快照股數變化推算，價格是估計值，日期是快照日期。` : ""}</p>`
+      : `<p class="quiet">這檔沒有買賣紀錄。</p>`}</section>`;
+}
+function tradeLi(x) {
+  const b = isBuySide(x.side);
+  const what = x.type === "option" ? esc(x.name || x.description || "期權") : `${fmtG(x.qty)} 股`;
+  return `<li><b>${esc(mdOf(x.date))}</b><span><span class="${b ? "up" : "down"}">${b ? "買進" : "賣出"}</span> ${what}${x.price ? ` @ $${fmtG(x.price)}` : ""}${x.est ? ' <span class="b b-na">推算</span>' : ""}</span></li>`;
+}
+function loadLWC() {
+  if (window.LightweightCharts) return Promise.resolve(true);
+  if (!loadLWC.p) loadLWC.p = new Promise((resolve) => {
+    const s = document.createElement("script");
+    s.src = LWC_URL; s.onload = () => resolve(true); s.onerror = () => { loadLWC.p = null; resolve(false); };
+    document.head.appendChild(s);
+  });
+  return loadLWC.p;
+}
+AFTER.stock = async () => {
+  const sym = route.sym;
+  localStorage.setItem(LAST_SYM, sym);
+  mountTV("tvStock", sym);
+  const [ok, px] = await Promise.all([loadLWC(), fetchJSON(`data/app/prices/${encodeURIComponent(sym)}.json`)]);
+  const box = $("#lwc");
+  if (!box || route() !== "stock" || route.sym !== sym) return;
+  if (!ok) { box.innerHTML = '<div class="empty">圖表元件載入失敗，請按右上重新整理。</div>'; return; }
+  if (!px || !px.d || px.d.length < 2) { box.innerHTML = '<div class="empty">這檔還沒有日 K 資料。持股、自選、交易系統追蹤和選股雷達前 40 名每天會更新。</div>'; return; }
+  box.innerHTML = "";
+  drawMyChart(box, sym, px);
+};
+function drawMyChart(box, sym, px) {
+  const LW = window.LightweightCharts;
+  const chart = LW.createChart(box, { autoSize: true, layout: { background: { type: "solid", color: "#0B0B0C" }, textColor: "#A9A59B", fontSize: 13 },
+    grid: { vertLines: { color: "rgba(42,42,48,.6)" }, horzLines: { color: "rgba(42,42,48,.6)" } },
+    rightPriceScale: { borderColor: "#2A2A30" }, timeScale: { borderColor: "#2A2A30" }, crosshair: { mode: 0 },
+    localization: { locale: "zh-TW" } });
+  const ser = chart.addCandlestickSeries({ upColor: UP_C, downColor: DOWN_C, wickUpColor: UP_C, wickDownColor: DOWN_C, borderVisible: false });
+  const bars = px.d.map((d, i) => ({ time: d, open: px.o[i], high: px.h[i], low: px.l[i], close: px.c[i] })).filter((b) => b.open != null && b.close != null);
+  const last = bars[bars.length - 1].time, first = bars[0].time;
+  const snap = (d) => { let lo = 0, hi = bars.length - 1; if (d < first) return null; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (bars[m].time <= d) lo = m; else hi = m - 1; } return bars[lo].time; };
+  const marks = [], byDay = {};
+  const add = (d, m, info) => { const t = d > last ? d : snap(d); if (!t) return; (byDay[t] = byDay[t] || []).push(info); if (m) marks.push({ time: t, ...m }); };
+  const future = new Set();
+  const limit = new Date(Date.now() + 200 * 86400e3).toISOString().slice(0, 10);
+  for (const x of symTrades(sym)) {
+    const b = isBuySide(x.side);
+    add(x.date, x.type === "option" ? null : (b ? { position: "belowBar", shape: "arrowUp", color: UP_C, text: "買" } : { position: "aboveBar", shape: "arrowDown", color: DOWN_C, text: "賣" }), tradeLi(x));
+  }
+  for (const e of symEvents(sym)) {
+    if (e.date > limit) continue;
+    if (e.date > last) future.add(e.date);
+    add(e.date, e.kind === "pd" ? { position: "aboveBar", shape: "square", color: "#F2C230", text: "P" } : { position: "aboveBar", shape: "circle", color: "#8A867D", text: "財" },
+      `<li class="${e.kind}"><b>${esc(mdOf(e.date))}</b><span>${e.kind === "pd" ? "Paradigm " : ""}${esc(e.label)}${e.note ? `　${esc(e.note)}` : ""}</span></li>`);
+  }
+  ser.setData([...bars, ...[...future].sort().map((d) => ({ time: d }))]);
+  const seen = new Set();
+  ser.setMarkers(marks.sort((a, b) => a.time.localeCompare(b.time)).filter((m) => { const k = m.time + m.text; return seen.has(k) ? false : seen.add(k); }));
+  const s = ((D.sig && D.sig.stocks) || []).find((x) => x.symbol === sym);
+  const pos = (s && s.position) || {}, hp = heldStocks().find((x) => x.symbol === sym);
+  const avg = pos["成本均價"] ?? (hp && hp.avgCost);
+  [[avg, "#F5F3EE", "均價", 0], [pos["下一批加碼價"], "#F2C230", "加碼", 2], [pos["止損價"], "#D3A8FF", "止損", 2]].forEach(([price, color, title, style]) => {
+    if (price) ser.createPriceLine({ price, color, lineWidth: 2, lineStyle: style, axisLabelVisible: true, title });
+  });
+  const n = bars.length;
+  chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - 130), to: n + Math.min(future.size, 3) + 2 });
+  chart.subscribeClick((param) => {
+    if (!param.time) return;
+    const t = typeof param.time === "string" ? param.time : `${param.time.year}-${String(param.time.month).padStart(2, "0")}-${String(param.time.day).padStart(2, "0")}`;
+    const det = $("#lwcDetail");
+    if (det) det.innerHTML = byDay[t] ? `<ul class="evl">${byDay[t].join("")}</ul>` : `${esc(mdOf(t))} 沒有買賣或日期。`;
+  });
+}
+document.addEventListener("click", (e) => {
+  const w = e.target.closest("[data-wsym]");
+  if (w) { localStorage.setItem(LAST_SYM, w.dataset.wsym); if (route() === "watch") { e.preventDefault(); render(); } return; }
+  if (e.target.closest("a, input, button, select, label")) return;
+  const el = e.target.closest("[data-sym], .sym");
+  if (!el) return;
+  const sym = (el.dataset.sym || el.textContent || "").trim().replace(/^★/, "").toUpperCase();
+  if (okSym(sym)) location.hash = `#stock/${encodeURIComponent(sym)}`;
 });
 
 // ── 總覽 ──────────────────────────────────────────────────
@@ -340,7 +524,7 @@ function viewHome() {
     ${more ? `<p class="note">另外還有 ${more} 項，在交易頁的「今日」。</p>` : ""}</section>` : ""}
   <a class="plain-row" href="#research" data-sub="research:orders"><span class="grow"><span class="pr-t">未成交訂單</span><span class="pr-d" id="homeOrders">${ordersText(orders)}</span></span><span class="go">查看</span></a>
   <section aria-label="持股誰動最大"><div class="hhead"><h2 class="hh">持股誰動最大</h2><a href="#trade" data-sub="trade:hold">全部持股</a></div>
-  ${mv.rows.length ? `<ul class="movers">${mv.rows.map((r) => `<li><span class="mv-l"><span class="mv-s">${esc(r.label)}</span>${r.isNew ? '<span class="mv-new">新部位</span>' : ""}<span class="mv-v num">現值 ${fmtInt(r.value)}</span></span>
+  ${mv.rows.length ? `<ul class="movers">${mv.rows.map((r) => `<li><span class="mv-l"><span class="mv-s" data-sym="${esc(r.sym)}">${esc(r.label)}</span>${r.isNew ? '<span class="mv-new">新部位</span>' : ""}<span class="mv-v num">現值 ${fmtInt(r.value)}</span></span>
       <span class="mv-r"><span class="mv-d num ${cls(r.delta)}">${(r.delta > 0 ? "+" : "") + fmtNT(r.delta)}</span><span class="mv-p num ${cls(r.delta)}">${r.pct == null ? "" : signed(r.pct, 1, 1)}</span></span></li>`).join("")}</ul>
     <p class="note">${esc(mv.note)}</p>` : `<p class="quiet">${esc(mv.note || "還沒有可以比較的前一天資料")}</p>`}</section>
   <section aria-label="Hunting 與待辦"><div class="hhead"><h2 class="hh">Hunting 與待辦</h2><a href="#research" data-sub="research:lists">清單</a></div>
@@ -354,7 +538,7 @@ function movers(est) {
   if (est) {
     for (const p of est.positions || []) {
       if (p.value == null || p.prev == null) continue;
-      out.push({ label: p.type === "option" ? p.name : p.symbol, value: p.value, delta: p.value - p.prev, pct: p.prev ? ((p.value - p.prev) / p.prev) * 100 : null });
+      out.push({ sym: p.symbol, label: p.type === "option" ? p.name : p.symbol, value: p.value, delta: p.value - p.prev, pct: p.prev ? ((p.value - p.prev) / p.prev) * 100 : null });
     }
     note = `${est.date.slice(5).replace("-", "/")} 收盤後估算，跟 ${String(est.base_date || "").slice(5).replace("-", "/")} 的 Sheet 快照比。`;
   } else {
@@ -378,7 +562,7 @@ function movers(est) {
       const now = (p.pl || 0) + (p.realized || 0), was = q ? (q.pl || 0) + (q.realized || 0) : 0;
       const hp = val.get(kk), v = hp.value;
       const d = now - was;
-      out.push({ label: hp.type === "option" ? hp.name : p.symbol, value: v, delta: d, pct: v - d ? (d / (v - d)) * 100 : null, isNew: !q });
+      out.push({ sym: p.symbol, label: hp.type === "option" ? hp.name : p.symbol, value: v, delta: d, pct: v - d ? (d / (v - d)) * 100 : null, isNew: !q });
     }
     note = `${ds[ds.length - 1].slice(5).replace("-", "/")} 對 ${ds[ds.length - 2].slice(5).replace("-", "/")}，用 Sheet 快照的損益差。`;
   }
@@ -473,7 +657,7 @@ function viewKeyDates() {
   let dayList = "";
   if (sub.kdDay && sub.kdDay.startsWith(ym) && byDay.get(sub.kdDay)) {
     dayList = `<div class="kd-day"><div class="kd-day-h">${dayTitle(sub.kdDay)}</div>${byDay.get(sub.kdDay).map((e) =>
-      `<div class="kd-day-r ${e.kind}"><b>${e.held ? "★" : ""}${esc(e.symbol)}</b><span>${esc(e.event)}</span></div>`).join("")}</div>`;
+      `<div class="kd-day-r ${e.kind}" data-sym="${esc(e.symbol)}"><b>${e.held ? "★" : ""}${esc(e.symbol)}</b><span>${esc(e.event)}</span></div>`).join("")}</div>`;
   }
   // 日期未定：只列這個月份涵蓋得到的（2027 Q1 只在 1–3 月顯示，2027 整年 12 個月都顯示）
   const groups = new Map();
@@ -1338,7 +1522,7 @@ async function mkQuote() {
   return `<div class="list">${m.indices.map((x) => `<div class="item"><div class="grow"><div style="font-weight:700">${esc(x.name)}</div><div class="tiny muted">${esc(x.date)} · 1 週 ${signed(x.w1, 1, 1)} · 1 月 ${signed(x.m1, 1, 1)}</div></div>
       <div>${sparkline(x.spark, 70, 26)}</div><div style="text-align:right;min-width:86px"><div class="num" style="font-weight:700">${x.last.toLocaleString("en-US", { maximumFractionDigits: 2 })}</div><div class="num small">${signed(x.chg, 2, 1)}</div></div></div>`).join("")}</div>
     <div class="sec"><h2>產業熱力圖</h2></div>${heatControls()}
-    <div id="heat" class="heat" role="img" aria-label="產業熱力圖，紅漲綠跌"></div><div id="heatInfo" class="note">點一個方塊看細節。方塊大小＝成交金額，顏色紅漲綠跌。</div>
+    <div id="heat" class="heat" role="img" aria-label="產業熱力圖，綠漲紅跌"></div><div id="heatInfo" class="note">點一個方塊看細節。方塊大小＝成交金額，顏色綠漲紅跌。</div>
     <div class="note">${esc(mkStamp(m))}${(m.errors || []).length ? "　部分資料沒抓到：" + esc(m.errors.join("；")) : ""}</div>`;
 }
 function heatControls() {
@@ -1376,7 +1560,7 @@ function squarify(items, x, y, w, h) {   // items: [{v, ...}]，依面積比例�
 function heatColor(v, cap) {
   if (v == null) return "#2A2A30";
   const t = Math.min(1, Math.abs(v) / cap);
-  return v >= 0 ? `rgba(229,57,53,${0.18 + t * 0.77})` : `rgba(46,160,90,${0.18 + t * 0.77})`;
+  return v >= 0 ? `rgba(46,160,90,${0.18 + t * 0.77})` : `rgba(229,57,53,${0.18 + t * 0.77})`;
 }
 function drawHeat() {
   const box = $("#heat"), m = MK.market;

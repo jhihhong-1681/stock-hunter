@@ -178,7 +178,7 @@ function renderDayDetail(dateStr) {
   const rowsHtml = rowsToShow
     .map((r) => {
       const cls = r.contribution > 0 ? "gain" : r.contribution < 0 ? "loss" : "flat";
-      const barColor = r.contribution > 0 ? "#ff5c5c" : "#2fbf6a";
+      const barColor = r.contribution > 0 ? "#2fbf6a" : "#ff5c5c";
       const widthPct = maxAbs > 0 ? (Math.abs(r.contribution) / maxAbs) * 100 : 0;
       return `
         <div class="day-row">
@@ -415,7 +415,7 @@ function renderAssetChart() {
   const lastValue = values[n - 1];
   const firstValue = values[0];
   const trendCls = lastValue >= firstValue ? "gain" : "loss";
-  const trendColor = lastValue >= firstValue ? "#ff5c5c" : "#2fbf6a"; // 台股慣例：漲=紅, 跌=綠
+  const trendColor = lastValue >= firstValue ? "#2fbf6a" : "#ff5c5c"; // 國際慣例：漲=綠, 跌=紅（2026-12-31 改）
 
   // 找出統計口徑改變的那一天（例如從「只算美股」換成「總資產」），畫一條虛線標記，
   // 提醒這條線左右兩段的數字基準不一樣，不是真的跳漲/跳跌。
@@ -863,8 +863,8 @@ function renderYtdChart() {
   const areaPoints = `${xFor(0).toFixed(1)},${zeroY.toFixed(1)} ${points} ${xFor(n - 1).toFixed(1)},${zeroY.toFixed(1)}`;
 
   const lastPct = values[n - 1];
-  // 台股慣例：紅 = 賺錢(正), 綠 = 賠錢(負)，跟其他圖表統一
-  const lineColor = lastPct >= 0 ? "#ff5c5c" : "#2fbf6a";
+  // 國際慣例（2026-12-31 改）：綠 = 賺錢(正), 紅 = 賠錢(負)，跟其他圖表統一
+  const lineColor = lastPct >= 0 ? "#2fbf6a" : "#ff5c5c";
 
   let gridSvg = "";
   const gridCount = 4;
