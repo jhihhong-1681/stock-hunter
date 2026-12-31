@@ -1,1 +1,223 @@
-{"updated": null, "source": "yfinance", "events": [], "none": [], "failed": []}
+{
+ "updated": "2026-12-31",
+ "source": "yfinance",
+ "events": [
+  {
+   "date": "2027-01-12",
+   "symbol": "BMNR",
+   "event": "財報"
+  },
+  {
+   "date": "2027-01-14",
+   "symbol": "TSM",
+   "event": "財報"
+  },
+  {
+   "date": "2027-01-21",
+   "symbol": "FCX",
+   "event": "財報"
+  },
+  {
+   "date": "2027-01-27",
+   "symbol": "GEV",
+   "event": "財報"
+  },
+  {
+   "date": "2027-01-28",
+   "symbol": "NOK",
+   "event": "財報"
+  },
+  {
+   "date": "2027-02-01",
+   "symbol": "SYM",
+   "event": "財報"
+  },
+  {
+   "date": "2027-02-02",
+   "symbol": "LITE",
+   "event": "財報"
+  },
+  {
+   "date": "2027-02-02",
+   "symbol": "MRCY",
+   "event": "財報"
+  },
+  {
+   "date": "2027-02-03",
+   "symbol": "GSK",
+   "event": "財報"
+  },
+  {
+   "date": "2027-02-03",
+   "symbol": "VIAV",
+   "event": "財報"
+  },
+  {
+   "date": "2027-02-04",
+   "symbol": "BE",
+   "event": "財報"
+  },
+  {
+   "date": "2027-02-04",
+   "symbol": "VSAT",
+   "event": "財報"
+  },
+  {
+   "date": "2027-02-08",
+   "symbol": "CLF",
+   "event": "財報"
+  },
+  {
+   "date": "2027-02-09",
+   "symbol": "SPCX",
+   "event": "財報"
+  },
+  {
+   "date": "2027-02-10",
+   "symbol": "SNDK",
+   "event": "財報"
+  },
+  {
+   "date": "2027-02-10",
+   "symbol": "VKTX",
+   "event": "財報"
+  },
+  {
+   "date": "2027-02-10",
+   "symbol": "VRT",
+   "event": "財報"
+  },
+  {
+   "date": "2027-02-11",
+   "symbol": "MCD",
+   "event": "財報"
+  },
+  {
+   "date": "2027-02-11",
+   "symbol": "TOST",
+   "event": "財報"
+  },
+  {
+   "date": "2027-02-16",
+   "symbol": "HL",
+   "event": "財報"
+  },
+  {
+   "date": "2027-02-17",
+   "symbol": "KGC",
+   "event": "財報"
+  },
+  {
+   "date": "2027-02-17",
+   "symbol": "OXY",
+   "event": "財報"
+  },
+  {
+   "date": "2027-02-18",
+   "symbol": "WMT",
+   "event": "財報"
+  },
+  {
+   "date": "2027-02-22",
+   "symbol": "NVTS",
+   "event": "財報"
+  },
+  {
+   "date": "2027-02-22",
+   "symbol": "RKT",
+   "event": "財報"
+  },
+  {
+   "date": "2027-02-24",
+   "symbol": "NVDA",
+   "event": "財報"
+  },
+  {
+   "date": "2027-02-24",
+   "symbol": "PLAB",
+   "event": "財報"
+  },
+  {
+   "date": "2027-02-24",
+   "symbol": "RDW",
+   "event": "財報"
+  },
+  {
+   "date": "2027-02-25",
+   "symbol": "FIVN",
+   "event": "財報"
+  },
+  {
+   "date": "2027-02-25",
+   "symbol": "MARA",
+   "event": "財報"
+  },
+  {
+   "date": "2027-02-25",
+   "symbol": "MP",
+   "event": "財報"
+  },
+  {
+   "date": "2027-02-25",
+   "symbol": "RKLB",
+   "event": "財報"
+  },
+  {
+   "date": "2027-02-25",
+   "symbol": "SMR",
+   "event": "財報"
+  },
+  {
+   "date": "2027-02-25",
+   "symbol": "SOUN",
+   "event": "財報"
+  },
+  {
+   "date": "2027-02-25",
+   "symbol": "UUUU",
+   "event": "財報"
+  },
+  {
+   "date": "2027-02-25",
+   "symbol": "WULF",
+   "event": "財報"
+  },
+  {
+   "date": "2027-03-01",
+   "symbol": "ASTS",
+   "event": "財報"
+  },
+  {
+   "date": "2027-03-01",
+   "symbol": "HIMS",
+   "event": "財報"
+  },
+  {
+   "date": "2027-03-02",
+   "symbol": "BBAI",
+   "event": "財報"
+  },
+  {
+   "date": "2027-03-02",
+   "symbol": "MDB",
+   "event": "財報"
+  },
+  {
+   "date": "2027-03-22",
+   "symbol": "ONDS",
+   "event": "財報"
+  },
+  {
+   "date": "2027-03-31",
+   "symbol": "RCAT",
+   "event": "財報"
+  }
+ ],
+ "none": [
+  "KRE",
+  "NBIL",
+  "SPY",
+  "XLI"
+ ],
+ "failed": []
+}
