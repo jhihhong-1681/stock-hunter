@@ -44,6 +44,7 @@
 - 價格：瀏覽器抓不到 Yahoo，所以 `scripts/screen_universe.py` 每天順便寫 `data/last_close.json`（全美股普通股最新收盤＋前一日收盤，公開資料），App 用它算未成交訂單距限價、研究推薦漲跌幅。沒持有的期權沒有報價。
 - 市場分頁（2026-12-22 第二版）：行情（大盤＋S&P 500／台股上市櫃熱力圖）、產業輪動、法人籌碼、自選・對比、抄底怪物。資料由 GitHub Actions「App Market Data」（`.github/workflows/app_market.yml` → `scripts/build_app_market.py`，台北 07:10、16:20 週一到週五，避開選股掃描以免一起被 Yahoo 限流）寫 `data/app/market.json`、`data/app/bottom_tw.json`；美股抄底資料由選股掃描順便寫 `data/app/bottom_us.json`。產業 ETF 清單、熱力圖區間是從 `pages/7_產業輪動.py`、`pages/2_每日行情.py` 照抄的，**改那兩頁的清單時 `build_app_market.py` 要一起改**。法人籌碼直接讀 `data/institutional_latest.json`、`futures_latest.json`。
 - 總覽的「美股收盤後估算」（2026-12-23）：阿紘不用更新 Sheet 也能早上就看到損益。同一支 `build_app_market.py` 拿最新 `holdings.js` 的持股 × 收盤價（正股），期權用 `data/option_prices.json` 當天的成交價，再加上 `holdings.js` asOf 之後 `trades.js` 的正股買賣（期權成交不算、只列出），算出總資產寫 `data/app/portfolio_est.json`。只在估算日期比 `data.js` 最後一天新時顯示；台北 13:30 快照進來後就以 Sheet 為準。股息、入金出金不算。Sheet 的正股現價本來就是 GOOGLEFINANCE，所以快照本身不靠阿紘手動更新股價。
+- 日曆分頁「關鍵日期」（2026-12-31）：原生月曆格，每格只放代號＋兩字事件。Paradigm 催化劑日期在 `data/app/key_dates.json`（金色；Duet 的 Claude 排程從新文章補，人工也可改），持股下次財報日在 `data/app/earnings_dates.json`（灰色；GitHub Actions「Earnings Dates」`scripts/fetch_earnings_dates.py`，yfinance，台北 04:40 每天）。深連結 `#cal/kd/2027-01`。
 - 還只在 Streamlit 的：「新建倉位待補紀錄」、研究推薦用 Yahoo 收盤驗證推薦價、只寫月份的期權合約查到期日、抄底怪物的 Rule of 30 基本面篩選、自選股清單的新增刪除、任意代號的個股對比、熱力圖放大看個股。
 
 ## 交易系統（`pages/12_交易系統.py` + `utils/trading_system.py` + `utils/fundamentals.py`）
