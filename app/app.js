@@ -389,30 +389,16 @@ function drawMyChart(box, sym, px) {
   const snap = (d) => { let lo = 0, hi = bars.length - 1; if (d < first) return null; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (bars[m].time <= d) lo = m; else hi = m - 1; } return bars[lo].time; };
   const marks = [], byDay = {};
   const add = (d, m, info) => { const t = d > last ? d : snap(d); if (!t) return; (byDay[t] = byDay[t] || []).push(info); if (m) marks.push({ time: t, ...m }); };
-  const future = new Set();
-  const limit = new Date(Date.now() + 200 * 86400e3).toISOString().slice(0, 10);
   for (const x of symTrades(sym)) {
     const b = isBuySide(x.side);
     add(x.date, x.type === "option" ? null : (b ? { position: "belowBar", shape: "arrowUp", color: UP_C, text: "買" } : { position: "aboveBar", shape: "arrowDown", color: DOWN_C, text: "賣" }), tradeLi(x));
   }
   for (const e of symEvents(sym)) {
-    if (e.date > limit) continue;
-    if (e.date > last) future.add(e.date);
+    if (e.date > last) continue;   // 還沒到的日期 K 線上畫不出來（Lightweight Charts 會擠到最後一根），列在下面「接下來的日期」
     add(e.date, e.kind === "pd" ? { position: "aboveBar", shape: "square", color: "#F2C230", text: "P" } : { position: "aboveBar", shape: "circle", color: "#8A867D", text: "財" },
       `<li class="${e.kind}"><b>${esc(mdOf(e.date))}</b><span>${e.kind === "pd" ? "Paradigm " : ""}${esc(e.label)}${e.note ? `　${esc(e.note)}` : ""}</span></li>`);
   }
-  // 未來的日期：補上每個平日的空白格，記號才會落在真正的距離上（不會擠在最後一根 K 線旁邊）
-  const pad = [];
-  if (future.size) {
-    const end = [...future].sort().pop();
-    for (let d = new Date(last + "T00:00:00Z"); ;) {
-      d.setUTCDate(d.getUTCDate() + 1);
-      const ds = d.toISOString().slice(0, 10);
-      if (ds > end) break;
-      if (d.getUTCDay() % 6 !== 0 || future.has(ds)) pad.push({ time: ds });
-    }
-  }
-  ser.setData([...bars, ...pad]);
+  ser.setData(bars);
   const seen = new Set();
   ser.setMarkers(marks.sort((a, b) => a.time.localeCompare(b.time)).filter((m) => { const k = m.time + m.text; return seen.has(k) ? false : seen.add(k); }));
   const s = ((D.sig && D.sig.stocks) || []).find((x) => x.symbol === sym);
@@ -422,7 +408,7 @@ function drawMyChart(box, sym, px) {
     if (price) ser.createPriceLine({ price, color, lineWidth: 2, lineStyle: style, axisLabelVisible: true, title });
   });
   const n = bars.length;
-  chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - 130), to: n + 12 });
+  chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - 130), to: n + 4 });
   chart.subscribeClick((param) => {
     if (!param.time) return;
     const t = typeof param.time === "string" ? param.time : `${param.time.year}-${String(param.time.month).padStart(2, "0")}-${String(param.time.day).padStart(2, "0")}`;
