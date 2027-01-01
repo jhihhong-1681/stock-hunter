@@ -2,7 +2,7 @@
 "note": "從每日快照股數變化推算的買賣（est=true）；價格是估計值，日期是 Sheet 快照日期。trades.js 最後一天之前請用 trades.js。short=賣方腳（賣出開倉／買回平倉），spread=推算為同一組垂直價差。",
 "since": "2026-12-10",
 "first_snapshot": "2026-08-12",
-"last_snapshot": "2026-12-30",
+"last_snapshot": "2026-12-31",
 "trades": [
 {
 "date": "2026-12-11",
