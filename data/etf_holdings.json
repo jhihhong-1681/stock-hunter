@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "holdings": {
     "XLK": [
       {
@@ -473,52 +473,52 @@
       {
         "代號": "PEG",
         "名稱": "Public Service Enterprise Group Inc",
-        "權重": 10.9
+        "權重": 10.68
       },
       {
         "代號": "CEG",
         "名稱": "Constellation Energy Corp",
-        "權重": 9.73
+        "權重": 9.68
       },
       {
         "代號": "FORTUM.HE",
         "名稱": "Fortum Oyj",
-        "權重": 8.13
+        "權重": 8.18
       },
       {
         "代號": "CCO.TO",
         "名稱": "Cameco Corp",
-        "權重": 7.65
+        "權重": 7.76
       },
       {
         "代號": "1816.HK",
         "名稱": "CGN Power Co Ltd Class H",
-        "權重": 7.16
+        "權重": 7.29
       },
       {
         "代號": "BWXT",
         "名稱": "BWX Technologies Inc",
-        "權重": 6.7
+        "權重": 6.81
       },
       {
         "代號": "NXE.TO",
         "名稱": "NexGen Energy Ltd",
-        "權重": 5.7
+        "權重": 5.74
       },
       {
         "代號": "KAP",
         "名稱": "National Atomic Co Kazatomprom JSC GDR - Regulation S",
-        "權重": 5.15
+        "權重": 4.95
       },
       {
         "代號": "DML.TO",
         "名稱": "Denison Mines Corp",
-        "權重": 3.88
+        "權重": 3.96
       },
       {
         "代號": "OKLO",
         "名稱": "Oklo Inc Class A Shares",
-        "權重": 3.68
+        "權重": 3.77
       }
     ],
     "XLV": [
