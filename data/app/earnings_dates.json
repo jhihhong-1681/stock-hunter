@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "source": "yfinance",
  "events": [
   {
@@ -25,6 +25,11 @@
   {
    "date": "2027-01-28",
    "symbol": "NOK",
+   "event": "財報"
+  },
+  {
+   "date": "2027-01-28",
+   "symbol": "SNDK",
    "event": "財報"
   },
   {
@@ -70,11 +75,6 @@
   {
    "date": "2027-02-09",
    "symbol": "SPCX",
-   "event": "財報"
-  },
-  {
-   "date": "2027-02-10",
-   "symbol": "SNDK",
    "event": "財報"
   },
   {
