@@ -1,6 +1,6 @@
 {
- "generated": "2027-01-01T03:00:29+00:00",
- "asof": "2026-12-31",
+ "generated": "2027-01-02T02:48:54+00:00",
+ "asof": "2027-01-01",
  "note": "給 Duet 模擬帳戶 D：高分標的（總分≥72、通過、無紅線）30–60 天 call，價平到約 10% 價外；價格＝每股權利金 USD，last=收盤成交價，stale=當天沒成交；by_date 保留 10 個交易日；tracked=到期前每天續抓的合約",
  "rules": {
   "min_score": 72,
@@ -15,56 +15,72 @@
  },
  "candidates": [
   {
-   "symbol": "YPF",
-   "total": 74.4,
-   "kind": "成熟型",
-   "price": 38.03,
-   "price_date": "2026-12-30"
-  },
-  {
    "symbol": "PBR",
-   "total": 73.3,
+   "total": 75.3,
    "kind": "成熟型",
-   "price": 16.49,
-   "price_date": "2026-12-30"
+   "price": 16.53,
+   "price_date": "2026-12-31"
   },
   {
-   "symbol": "CLMT",
-   "total": 72.6,
+   "symbol": "WB",
+   "total": 75.1,
    "kind": "成熟型",
-   "price": 29.01,
-   "price_date": "2026-12-30"
+   "price": 5.13,
+   "price_date": "2026-12-31"
   },
   {
-   "symbol": "EGY",
-   "total": 72.4,
+   "symbol": "YPF",
+   "total": 73.9,
    "kind": "成熟型",
-   "price": 4.65,
-   "price_date": "2026-12-30"
+   "price": 38.41,
+   "price_date": "2026-12-31"
   },
   {
-   "symbol": "KMT",
-   "total": 72.2,
+   "symbol": "FLNG",
+   "total": 73.2,
    "kind": "成熟型",
-   "price": 24.29,
-   "price_date": "2026-12-30"
+   "price": 21.57,
+   "price_date": "2026-12-31"
   },
   {
    "symbol": "ADM",
-   "total": 72.1,
+   "total": 73.0,
    "kind": "成熟型",
-   "price": 62.02,
-   "price_date": "2026-12-30"
+   "price": 62.85,
+   "price_date": "2026-12-31"
   },
   {
-   "symbol": "REPX",
+   "symbol": "CLMT",
+   "total": 73.0,
+   "kind": "成熟型",
+   "price": 29.02,
+   "price_date": "2026-12-31"
+  },
+  {
+   "symbol": "LAND",
+   "total": 72.4,
+   "kind": "成熟型",
+   "price": 6.04,
+   "price_date": "2026-12-31"
+  },
+  {
+   "symbol": "EGY",
+   "total": 72.2,
+   "kind": "成熟型",
+   "price": 4.71,
+   "price_date": "2026-12-31"
+  },
+  {
+   "symbol": "FIS",
    "total": 72.0,
    "kind": "成熟型",
-   "price": 37.89,
-   "price_date": "2026-12-30"
+   "price": 23.98,
+   "price_date": "2026-12-31"
   }
  ],
- "errors": [],
+ "errors": [
+  "WB 沒有 30–60 天的到期日"
+ ],
  "tracked": {
   "ADM270219C00062500": {
    "symbol": "ADM",
@@ -203,6 +219,42 @@
    "expiry": "2027-02-19",
    "strike": 40.0,
    "first_seen": "2026-12-31"
+  },
+  "YPF270219C00043000": {
+   "symbol": "YPF",
+   "expiry": "2027-02-19",
+   "strike": 43.0,
+   "first_seen": "2027-01-01"
+  },
+  "FIS270219C00025000": {
+   "symbol": "FIS",
+   "expiry": "2027-02-19",
+   "strike": 25.0,
+   "first_seen": "2027-01-01"
+  },
+  "FLNG270219C00021000": {
+   "symbol": "FLNG",
+   "expiry": "2027-02-19",
+   "strike": 21.0,
+   "first_seen": "2027-01-01"
+  },
+  "FLNG270219C00022000": {
+   "symbol": "FLNG",
+   "expiry": "2027-02-19",
+   "strike": 22.0,
+   "first_seen": "2027-01-01"
+  },
+  "FLNG270219C00023000": {
+   "symbol": "FLNG",
+   "expiry": "2027-02-19",
+   "strike": 23.0,
+   "first_seen": "2027-01-01"
+  },
+  "FLNG270219C00024000": {
+   "symbol": "FLNG",
+   "expiry": "2027-02-19",
+   "strike": 24.0,
+   "first_seen": "2027-01-01"
   }
  },
  "by_date": {
@@ -1055,6 +1107,385 @@
     "iv": 0.4312,
     "lastTrade": "2026-12-31",
     "stale": false
+   }
+  },
+  "2027-01-01": {
+   "ADM270219C00062500": {
+    "symbol": "ADM",
+    "expiry": "2027-02-19",
+    "strike": 62.5,
+    "last": 3.0,
+    "bid": 2.85,
+    "ask": 3.2,
+    "volume": 10.0,
+    "oi": 102.0,
+    "iv": 0.3301,
+    "lastTrade": "2026-12-31",
+    "stale": true
+   },
+   "ADM270219C00065000": {
+    "symbol": "ADM",
+    "expiry": "2027-02-19",
+    "strike": 65.0,
+    "last": 1.9,
+    "bid": 1.6,
+    "ask": 2.0,
+    "volume": 44.0,
+    "oi": 99.0,
+    "iv": 0.3159,
+    "lastTrade": "2026-12-31",
+    "stale": true
+   },
+   "ADM270219C00067500": {
+    "symbol": "ADM",
+    "expiry": "2027-02-19",
+    "strike": 67.5,
+    "last": 1.1,
+    "bid": 1.0,
+    "ask": 1.15,
+    "volume": 307.0,
+    "oi": 114.0,
+    "iv": 0.3047,
+    "lastTrade": "2026-12-31",
+    "stale": true
+   },
+   "ADM270219C00070000": {
+    "symbol": "ADM",
+    "expiry": "2027-02-19",
+    "strike": 70.0,
+    "last": 0.57,
+    "bid": 0.5,
+    "ask": 0.65,
+    "volume": 13.0,
+    "oi": 377.0,
+    "iv": 0.3032,
+    "lastTrade": "2026-12-31",
+    "stale": true
+   },
+   "CLMT270219C00029000": {
+    "symbol": "CLMT",
+    "expiry": "2027-02-19",
+    "strike": 29.0,
+    "last": 2.5,
+    "bid": 2.1,
+    "ask": 2.8,
+    "volume": 5.0,
+    "oi": 161.0,
+    "iv": 0.5767,
+    "lastTrade": "2026-12-31",
+    "stale": true
+   },
+   "CLMT270219C00030000": {
+    "symbol": "CLMT",
+    "expiry": "2027-02-19",
+    "strike": 30.0,
+    "last": 2.0,
+    "bid": 1.65,
+    "ask": 2.15,
+    "volume": 22.0,
+    "oi": 3735.0,
+    "iv": 0.5474,
+    "lastTrade": "2026-12-31",
+    "stale": true
+   },
+   "CLMT270219C00031000": {
+    "symbol": "CLMT",
+    "expiry": "2027-02-19",
+    "strike": 31.0,
+    "last": 1.65,
+    "bid": 1.3,
+    "ask": 1.9,
+    "volume": 9.0,
+    "oi": 17.0,
+    "iv": 0.563,
+    "lastTrade": "2026-12-30",
+    "stale": true
+   },
+   "CLMT270219C00032000": {
+    "symbol": "CLMT",
+    "expiry": "2027-02-19",
+    "strike": 32.0,
+    "last": 1.3,
+    "bid": 1.05,
+    "ask": 1.65,
+    "volume": 18.0,
+    "oi": 44.0,
+    "iv": 0.5776,
+    "lastTrade": "2026-12-31",
+    "stale": true
+   },
+   "EGY270219C00005000": {
+    "symbol": "EGY",
+    "expiry": "2027-02-19",
+    "strike": 5.0,
+    "last": 0.2,
+    "bid": null,
+    "ask": 0.35,
+    "volume": 22.0,
+    "oi": 58.0,
+    "iv": 0.6797,
+    "lastTrade": "2026-12-29",
+    "stale": true
+   },
+   "KMT270219C00025000": {
+    "symbol": "KMT",
+    "expiry": "2027-02-19",
+    "strike": 25.0,
+    "last": 1.3,
+    "bid": 1.1,
+    "ask": 1.7,
+    "volume": 10.0,
+    "oi": 3.0,
+    "iv": 0.5796,
+    "lastTrade": "2026-12-31",
+    "stale": true
+   },
+   "PBR270129C00016500": {
+    "symbol": "PBR",
+    "expiry": "2027-01-29",
+    "strike": 16.5,
+    "last": 0.65,
+    "bid": 0.44,
+    "ask": 0.71,
+    "volume": 36.0,
+    "oi": 59.0,
+    "iv": 0.3809,
+    "lastTrade": "2026-12-31",
+    "stale": true
+   },
+   "PBR270129C00017000": {
+    "symbol": "PBR",
+    "expiry": "2027-01-29",
+    "strike": 17.0,
+    "last": 0.42,
+    "bid": 0.41,
+    "ask": 0.48,
+    "volume": 503.0,
+    "oi": 1811.0,
+    "iv": 0.3721,
+    "lastTrade": "2026-12-31",
+    "stale": true
+   },
+   "PBR270129C00017500": {
+    "symbol": "PBR",
+    "expiry": "2027-01-29",
+    "strike": 17.5,
+    "last": 0.29,
+    "bid": 0.23,
+    "ask": 0.32,
+    "volume": 893.0,
+    "oi": 542.0,
+    "iv": 0.3731,
+    "lastTrade": "2026-12-31",
+    "stale": true
+   },
+   "PBR270219C00016000": {
+    "symbol": "PBR",
+    "expiry": "2027-02-19",
+    "strike": 16.0,
+    "last": 1.19,
+    "bid": 1.14,
+    "ask": 1.24,
+    "volume": 65.0,
+    "oi": 6107.0,
+    "iv": 0.4004,
+    "lastTrade": "2026-12-31",
+    "stale": true
+   },
+   "PBR270219C00017000": {
+    "symbol": "PBR",
+    "expiry": "2027-02-19",
+    "strike": 17.0,
+    "last": 0.67,
+    "bid": 0.64,
+    "ask": 0.69,
+    "volume": 68.0,
+    "oi": 15856.0,
+    "iv": 0.3701,
+    "lastTrade": "2026-12-31",
+    "stale": true
+   },
+   "PBR270219C00018000": {
+    "symbol": "PBR",
+    "expiry": "2027-02-19",
+    "strike": 18.0,
+    "last": 0.34,
+    "bid": 0.32,
+    "ask": 0.36,
+    "volume": 371.0,
+    "oi": 4283.0,
+    "iv": 0.3623,
+    "lastTrade": "2026-12-31",
+    "stale": true
+   },
+   "REPX270219C00040000": {
+    "symbol": "REPX",
+    "expiry": "2027-02-19",
+    "strike": 40.0,
+    "last": 1.27,
+    "bid": 0.95,
+    "ask": 1.6,
+    "volume": 1.0,
+    "oi": 3.0,
+    "iv": 0.4356,
+    "lastTrade": "2026-12-31",
+    "stale": true
+   },
+   "YPF270219C00037000": {
+    "symbol": "YPF",
+    "expiry": "2027-02-19",
+    "strike": 37.0,
+    "last": 3.4,
+    "bid": 3.1,
+    "ask": 3.6,
+    "volume": 1.0,
+    "oi": 73.0,
+    "iv": 0.5161,
+    "lastTrade": "2026-12-31",
+    "stale": true
+   },
+   "YPF270219C00038000": {
+    "symbol": "YPF",
+    "expiry": "2027-02-19",
+    "strike": 38.0,
+    "last": 3.0,
+    "bid": 2.55,
+    "ask": 3.3,
+    "volume": 1.0,
+    "oi": 62.0,
+    "iv": 0.5542,
+    "lastTrade": "2026-12-31",
+    "stale": true
+   },
+   "YPF270219C00039000": {
+    "symbol": "YPF",
+    "expiry": "2027-02-19",
+    "strike": 39.0,
+    "last": 1.88,
+    "bid": 2.2,
+    "ask": 2.8,
+    "volume": null,
+    "oi": 211.0,
+    "iv": 0.5464,
+    "lastTrade": "2026-12-21",
+    "stale": true
+   },
+   "YPF270219C00040000": {
+    "symbol": "YPF",
+    "expiry": "2027-02-19",
+    "strike": 40.0,
+    "last": 1.7,
+    "bid": 1.6,
+    "ask": 2.6,
+    "volume": 10.0,
+    "oi": 15.0,
+    "iv": 0.583,
+    "lastTrade": "2026-12-28",
+    "stale": true
+   },
+   "YPF270219C00041000": {
+    "symbol": "YPF",
+    "expiry": "2027-02-19",
+    "strike": 41.0,
+    "last": 1.5,
+    "bid": 1.25,
+    "ask": 1.8,
+    "volume": 58.0,
+    "oi": 150.0,
+    "iv": 0.5029,
+    "lastTrade": "2026-12-29",
+    "stale": true
+   },
+   "YPF270219C00042000": {
+    "symbol": "YPF",
+    "expiry": "2027-02-19",
+    "strike": 42.0,
+    "last": 1.45,
+    "bid": 0.95,
+    "ask": 1.65,
+    "volume": 1.0,
+    "oi": 30.0,
+    "iv": 0.5325,
+    "lastTrade": "2026-12-31",
+    "stale": true
+   },
+   "YPF270219C00043000": {
+    "symbol": "YPF",
+    "expiry": "2027-02-19",
+    "strike": 43.0,
+    "last": 1.1,
+    "bid": 0.75,
+    "ask": 1.25,
+    "volume": null,
+    "oi": 41.0,
+    "iv": 0.5059,
+    "lastTrade": "2026-12-23",
+    "stale": true
+   },
+   "FIS270219C00025000": {
+    "symbol": "FIS",
+    "expiry": "2027-02-19",
+    "strike": 25.0,
+    "last": 1.16,
+    "bid": 1.1,
+    "ask": 1.4,
+    "volume": 82.0,
+    "oi": 23.0,
+    "iv": 0.522,
+    "lastTrade": "2026-12-31",
+    "stale": true
+   },
+   "FLNG270219C00021000": {
+    "symbol": "FLNG",
+    "expiry": "2027-02-19",
+    "strike": 21.0,
+    "last": 1.35,
+    "bid": 0.9,
+    "ask": 1.6,
+    "volume": 10.0,
+    "oi": 19.0,
+    "iv": 0.4165,
+    "lastTrade": "2026-12-22",
+    "stale": true
+   },
+   "FLNG270219C00022000": {
+    "symbol": "FLNG",
+    "expiry": "2027-02-19",
+    "strike": 22.0,
+    "last": 0.91,
+    "bid": 0.7,
+    "ask": 1.1,
+    "volume": 6.0,
+    "oi": 53.0,
+    "iv": 0.4097,
+    "lastTrade": "2026-12-31",
+    "stale": true
+   },
+   "FLNG270219C00023000": {
+    "symbol": "FLNG",
+    "expiry": "2027-02-19",
+    "strike": 23.0,
+    "last": 0.5,
+    "bid": 0.2,
+    "ask": 0.65,
+    "volume": 16.0,
+    "oi": 56.0,
+    "iv": 0.3799,
+    "lastTrade": "2026-12-31",
+    "stale": true
+   },
+   "FLNG270219C00024000": {
+    "symbol": "FLNG",
+    "expiry": "2027-02-19",
+    "strike": 24.0,
+    "last": 0.4,
+    "bid": 0.05,
+    "ask": 0.75,
+    "volume": 10.0,
+    "oi": 96.0,
+    "iv": 0.5103,
+    "lastTrade": "2026-12-29",
+    "stale": true
    }
   }
  }
